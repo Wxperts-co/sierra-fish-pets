@@ -104,10 +104,10 @@ export default function BlogsContainer({ initialCategory, posts: propPosts }: Bl
         onCategoryChange={setActiveCategory}
       />
 
-      {/* Auto-published Soro SEO Blog Widget */}
-      <div className="container mx-auto px-4 pb-12">
+      {/* Auto-published Soro SEO Blog Widget (Temporarily deactivated - uncomment when needed) */}
+      {/* <div className="container mx-auto px-4 pb-12">
         <SoroBlogWidget />
-      </div>
+      </div> */}
       <DynamicSemanticAccordion pageKey={activeCategory === "all" ? "blogs" : `/blogs/category/${activeCategory}`} />
     </main>
   );

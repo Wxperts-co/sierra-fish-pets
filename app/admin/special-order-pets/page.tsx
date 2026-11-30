@@ -1,15 +1,21 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import axios from "axios";
 import {
   Plus, Edit2, Trash2, Fish, Search, X, Check, Eye, RefreshCw, Sparkles,
+  Upload, Download, FileSpreadsheet, Loader2, Bird, ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
 import DataGrid from "@/components/admin/common/PersistentDataGrid";
 import { showErrorToast } from "@/lib/toast";
 import ActionsDropdown from "@/components/admin/common/ActionsDropdown";
+import {
+  downloadSpecialOrderTemplate,
+  exportSpecialOrderPetsToExcel,
+  importSpecialOrderPetsFromExcel,
+} from "@/lib/export/specialOrderPetsExport";
 
 interface SpecialOrderPet {
   _id?: string;
@@ -30,6 +36,42 @@ const CATEGORY_STYLES: Record<string, string> = {
   bird: "text-amber-700 bg-amber-50 border-amber-200",
 };
 
+const SUGGESTED_TYPES: Record<string, string[]> = {
+  bird: [
+    "Parrots & Macaws",
+    "Conures",
+    "Cockatiels",
+    "Parakeets & Budgies",
+    "Canaries & Finches",
+    "Lovebirds & Parrotlets",
+    "Cockatoos & Poicephalus",
+    "Doves & Pigeons",
+    "Softbills & Exotic Birds",
+  ],
+  reptile: [
+    "Bearded Dragons",
+    "Leopard Geckos",
+    "Crested Geckos",
+    "Ball Pythons & Boas",
+    "Colubrids (Corn, King, Milk)",
+    "Chameleons",
+    "Tortoises (Russian, Sulcata, Greek)",
+    "Aquatic Turtles",
+    "Monitors & Tegus",
+    "Skinks",
+    "Amphibians & Tree Frogs",
+  ],
+  fish: [
+    "African Cichlids",
+    "South American Cichlids",
+    "Discus & Wild Angels",
+    "Rare Freshwater Tropicals",
+    "Plecos & Catfish",
+    "Saltwater Marine Fish",
+    "Corals & Invertebrates",
+  ],
+};
+
 export default function AdminSpecialOrderPetsPage() {
   const [pets, setPets] = useState<SpecialOrderPet[]>([]);
   const [loading, setLoading] = useState(true);
@@ -42,6 +84,9 @@ export default function AdminSpecialOrderPetsPage() {
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
   const [viewingPet, setViewingPet] = useState<SpecialOrderPet | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [isImporting, setIsImporting] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [formData, setFormData] = useState({
     id: "",
@@ -133,6 +178,39 @@ export default function AdminSpecialOrderPetsPage() {
       showErrorToast("Image upload failed");
     } finally {
       setUploading(false);
+    }
+  };
+
+  const handleImportExcel = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    try {
+      setIsImporting(true);
+      const res = await importSpecialOrderPetsFromExcel(file);
+      alert(res.message || "Import completed successfully!");
+      fetchPets();
+    } catch (err: any) {
+      console.error("Failed to import special order pets:", err);
+      showErrorToast(
+        err?.response?.data?.message || err?.message || "Failed to import special order pets"
+      );
+    } finally {
+      setIsImporting(false);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+    }
+  };
+
+  const handleExportExcel = () => {
+    try {
+      setIsExporting(true);
+      exportSpecialOrderPetsToExcel(pets);
+    } catch (err: any) {
+      showErrorToast(err.message || "Failed to export pets");
+    } finally {
+      setIsExporting(false);
     }
   };
 
@@ -286,12 +364,59 @@ export default function AdminSpecialOrderPetsPage() {
           </p>
         </div>
 
-        <Button
-          onClick={handleOpenCreate}
-          className="bg-[#005AA9] hover:bg-[#00407a] text-white rounded-2xl px-6 py-2.5 text-xs font-bold shadow-md transition-all shrink-0 cursor-pointer"
-        >
-          <Plus className="w-4 h-4 mr-2" /> Add Special Order Pet
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={downloadSpecialOrderTemplate}
+            className="border-slate-200 text-slate-700 hover:bg-slate-50 rounded-2xl px-3.5 py-2 text-xs font-bold shadow-xs cursor-pointer"
+            title="Download an Excel template prefilled with bird, reptile and fish categories"
+          >
+            <Download className="w-3.5 h-3.5 mr-1.5 text-slate-500" />
+            Template
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            disabled={isImporting}
+            onClick={() => fileInputRef.current?.click()}
+            className="border-blue-200 text-[#005AA9] hover:bg-blue-50 rounded-2xl px-3.5 py-2 text-xs font-bold shadow-xs cursor-pointer"
+          >
+            {isImporting ? (
+              <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+            ) : (
+              <Upload className="w-3.5 h-3.5 mr-1.5" />
+            )}
+            {isImporting ? "Importing..." : "Upload Excel / CSV"}
+          </Button>
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".xlsx,.xls,.csv"
+            onChange={handleImportExcel}
+            className="hidden"
+          />
+
+          <Button
+            type="button"
+            variant="outline"
+            disabled={isExporting || pets.length === 0}
+            onClick={handleExportExcel}
+            className="border-slate-200 text-slate-700 hover:bg-slate-50 rounded-2xl px-3.5 py-2 text-xs font-bold shadow-xs cursor-pointer"
+          >
+            <FileSpreadsheet className="w-3.5 h-3.5 mr-1.5 text-emerald-600" />
+            Export Excel
+          </Button>
+
+          <Button
+            onClick={handleOpenCreate}
+            className="bg-[#005AA9] hover:bg-[#00407a] text-white rounded-2xl px-4 py-2 text-xs font-bold shadow-md transition-all shrink-0 cursor-pointer"
+          >
+            <Plus className="w-4 h-4 mr-1.5" /> Add Pet
+          </Button>
+        </div>
       </div>
 
       {/* Filter & Search Bar */}
@@ -372,12 +497,25 @@ export default function AdminSpecialOrderPetsPage() {
                   </label>
                   <select
                     value={formData.category}
-                    onChange={(e: any) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-xs font-medium focus:outline-none focus:border-[#005AA9]"
+                    onChange={(e: any) => {
+                      const newCat = e.target.value as "fish" | "reptile" | "bird";
+                      const defaultType =
+                        newCat === "bird"
+                          ? "Conures"
+                          : newCat === "reptile"
+                          ? "Bearded Dragons"
+                          : "Discus & Wild Angels";
+                      setFormData({
+                        ...formData,
+                        category: newCat,
+                        type: defaultType,
+                      });
+                    }}
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-xs font-bold focus:outline-none focus:border-[#005AA9]"
                   >
-                    <option value="fish">Fish</option>
-                    <option value="reptile">Reptile</option>
-                    <option value="bird">Bird</option>
+                    <option value="bird">🐦 Bird</option>
+                    <option value="reptile">🦎 Reptile</option>
+                    <option value="fish">🐠 Fish</option>
                   </select>
                 </div>
 
@@ -388,11 +526,46 @@ export default function AdminSpecialOrderPetsPage() {
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Freshwater Fish"
+                    list="special-order-type-suggestions"
+                    placeholder={
+                      formData.category === "bird"
+                        ? "e.g. Conures, Cockatiels..."
+                        : formData.category === "reptile"
+                        ? "e.g. Bearded Dragons, Geckos..."
+                        : "e.g. Discus, Rare Tropicals..."
+                    }
                     value={formData.type}
                     onChange={(e) => setFormData({ ...formData, type: e.target.value })}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-xs font-medium focus:outline-none focus:border-[#005AA9]"
                   />
+                  <datalist id="special-order-type-suggestions">
+                    {(SUGGESTED_TYPES[formData.category] || []).map((t) => (
+                      <option key={t} value={t} />
+                    ))}
+                  </datalist>
+                </div>
+              </div>
+
+              {/* Quick Type Selection Chips */}
+              <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                  Popular {formData.category.toUpperCase()} Categories (click to select):
+                </span>
+                <div className="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto">
+                  {(SUGGESTED_TYPES[formData.category] || []).map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => setFormData((prev) => ({ ...prev, type: t }))}
+                      className={`text-[10px] px-2.5 py-1 rounded-md font-semibold transition-all cursor-pointer ${
+                        formData.type === t
+                          ? "bg-[#005AA9] text-white shadow-xs"
+                          : "bg-white border border-slate-200 text-slate-600 hover:border-blue-300 hover:text-[#005AA9]"
+                      }`}
+                    >
+                      {t}
+                    </button>
+                  ))}
                 </div>
               </div>
 

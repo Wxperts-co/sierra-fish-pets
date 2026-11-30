@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Gift Cards: Digital & Physical | Sierra Fish & Pets Renton",
   description:
-    "Buy digital e-gift cards and traditional mail gift cards for pet lovers, fish hobbyists, and aquarium setups at Sierra Fish & Pets in Renton, WA.",
+    "Purchase digital e-gift cards and physical gift cards powered by Factor4 for seamless in-store use at Sierra Fish & Pets in Renton, WA.",
   keywords: [
     "pet gift cards renton wa",
     "aquarium gift card",

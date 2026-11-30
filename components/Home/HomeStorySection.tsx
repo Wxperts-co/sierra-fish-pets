@@ -190,7 +190,7 @@ export default function HomeStorySection() {
               {/* Store Location & Call CTA Box */}
               <div className="bg-gradient-to-br from-[#002244] to-[#005AA9] rounded-2xl p-6 text-white shadow-md space-y-4">
                 <p className="text-xs sm:text-sm leading-relaxed text-blue-100">
-                  Come see the cichlid wall for yourself, ask us anything about your own tank, or call <strong className="text-white">(425) 226-3215</strong> to check what&apos;s in stock before you drive over.
+                  Come see the Aquatic Section for yourself, ask us anything about your own tank, or call <strong className="text-white">(425) 226-3215</strong> to check what&apos;s in stock before you drive over.
                 </p>
                 <div className="pt-2 border-t border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-semibold">
                   <div className="flex items-center gap-2">

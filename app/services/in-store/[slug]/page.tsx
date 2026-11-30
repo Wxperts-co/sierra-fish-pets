@@ -20,6 +20,7 @@ import {
   Compass,
   Users,
   Footprints,
+  AlertTriangle,
 } from "lucide-react";
 import servicesData from "@/data/services.json";
 import AeoDirectAnswerSnippet from "@/components/common/AeoDirectAnswerSnippet";
@@ -472,8 +473,16 @@ export default async function ServiceDetailPage({
                         Pet Nail & Wing Trimming Services at Sierra Fish & Pets
                       </h1>
                       <p className="text-base md:text-lg text-slate-600 font-normal leading-relaxed">
-                        Keep your feathered and four-legged companions comfortable, healthy, and safe with professional nail and wing trims at Sierra Fish & Pets.
+                        Keep your feathered and small animal companions comfortable, healthy, and safe with professional nail and wing trims at Sierra Fish & Pets.
                       </p>
+
+                      {/* Current Service Scope Notice */}
+                      <div className="bg-amber-50 border border-amber-200/90 rounded-2xl p-4 flex items-start gap-3 shadow-xs">
+                        <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                        <div className="text-xs sm:text-sm text-amber-900 leading-relaxed font-medium">
+                          <strong>Service Scope Update:</strong> Nail trimming services are currently offered exclusively for <strong>Birds and Small Pets</strong> (such as guinea pigs, rabbits, and small animals). Please note that <strong>we do not offer nail trims for dogs at this time</strong>.
+                        </div>
+                      </div>
                     </div>
 
                     {/* Why Regular Trimming Matters */}
@@ -488,19 +497,10 @@ export default async function ServiceDetailPage({
                       <div className="grid grid-cols-1 gap-4">
                         <div className="p-5 bg-white border border-slate-200 shadow-sm rounded-2xl space-y-1 hover:border-blue-300 transition-all">
                           <h4 className="font-bold text-base text-[#005AA9]">
-                            Nail Trims for Dogs & Cats
+                            Nail Trims for Birds & Small Pets
                           </h4>
                           <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                            Overgrown nails can cause pain, change a pet&apos;s natural gait, and lead to joint strain or ingrown nails over time. Regular trims keep paws healthy, protect your floors, and prevent accidental scratches.
-                          </p>
-                        </div>
-
-                        <div className="p-5 bg-white border border-slate-200 shadow-sm rounded-2xl space-y-1 hover:border-blue-300 transition-all">
-                          <h4 className="font-bold text-base text-[#005AA9]">
-                            Nail Trims for Birds & Small Animals
-                          </h4>
-                          <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                            Long claws can catch on cage wire, toys, or carpet, risking painful tears. Proper length ensures a firm, comfortable grip on perches and surfaces.
+                            Long claws on birds, rabbits, guinea pigs, and small animals can catch on cage wire, perches, toys, or carpet, risking painful tears. Proper length ensures a firm, comfortable grip on perches and surfaces.
                           </p>
                         </div>
 
@@ -510,6 +510,15 @@ export default async function ServiceDetailPage({
                           </h4>
                           <p className="text-sm text-slate-600 leading-relaxed font-normal">
                             Gentle wing trims help prevent accidental escapes, high-velocity collisions with windows or walls, and dangerous falls inside the home, while still allowing birds to land safely.
+                          </p>
+                        </div>
+
+                        <div className="p-5 bg-slate-50 border border-slate-200 rounded-2xl space-y-1">
+                          <h4 className="font-bold text-base text-slate-700">
+                            Notice: Dog Nail Trims Paused
+                          </h4>
+                          <p className="text-sm text-slate-500 leading-relaxed font-normal">
+                            Nail trimming for dogs is currently paused and not available at this time. We apologize for any inconvenience.
                           </p>
                         </div>
                       </div>
@@ -756,7 +765,7 @@ export default async function ServiceDetailPage({
                             2. Astro Loyalty Program
                           </h4>
                           <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                            Buy 10 or 12 bags of participating premium pet food or treats and get 1 Bag FREE! Purchases are tracked 100% digitally in-store via Astro Loyalty. Track progress on the free Astro mobile app.
+                            Buy 10 or 12 bags of participating premium pet food or treats and get 1 Bag FREE! Also qualifies you for ASTRO OFFERS (look for the &ldquo;Pink Signs&rdquo; in-store for vendor discounts). Purchases are tracked 100% digitally in-store via Astro Loyalty.
                           </p>
                         </div>
                       </div>
@@ -835,7 +844,7 @@ export default async function ServiceDetailPage({
                         href="/contact-us"
                         className="w-full flex items-center justify-center gap-2 bg-[#005AA9] hover:bg-[#004b8d] text-white py-3.5 rounded-2xl font-bold transition-all shadow-md shadow-blue-500/20"
                       >
-                        Book a Tour
+                        {isStoreTours ? "Book a Tour" : "Contact Us"}
                         <ArrowRight className="w-4 h-4" />
                       </Link>
                     </div>

@@ -226,17 +226,139 @@ export default function SpecialOrderAnimalsPage() {
 
       <AeoDirectAnswerSnippet pageKey="/special-order-animals" />
 
+      {/* Category Overview Guide: Birds, Reptiles & Fish */}
+      <section className="pt-8">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <div className="text-center max-w-2xl mx-auto mb-6">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#005AA9] bg-blue-50 border border-blue-100 px-3.5 py-1.5 rounded-full">
+              Ethical Sourcing &amp; Special Ordering
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-3 tracking-tight">
+              Special Order Categories We Provide
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              Through certified ethical breeders, aviary specialists, and quarantine facilities, we regularly source specific varieties across these pet categories:
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Birds Category Card */}
+            <div className="bg-white rounded-3xl p-6 border border-amber-200/80 shadow-xs flex flex-col justify-between hover:border-amber-300 transition-all">
+              <div>
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700">
+                    <Bird className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-extrabold text-lg text-slate-900">
+                      Special Order Birds
+                    </h3>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
+                      Ethical Aviaries
+                    </span>
+                  </div>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                  Hand-fed companion birds and aviary species raised under responsible social standards:
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    "Conures (Green Cheek, Sun, Pineapple)",
+                    "Cockatiels (Pied, Pearl, Lutino)",
+                    "Parrots & Macaws",
+                    "Canaries & Finches (Gouldian, Zebra)",
+                    "Parakeets & English Budgies",
+                    "Lovebirds & Parrotlets",
+                    "Cockatoos & Poicephalus",
+                  ].map((item) => (
+                    <span
+                      key={item}
+                      className="text-[11px] font-semibold bg-amber-50/70 border border-amber-200/60 text-amber-900 px-2.5 py-1 rounded-lg"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveCategory("bird");
+                    handleOpenModal(null);
+                  }}
+                  className="text-xs font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1 cursor-pointer"
+                >
+                  Request Special Order Bird <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Reptiles Category Card */}
+            <div className="bg-white rounded-3xl p-6 border border-emerald-200/80 shadow-xs flex flex-col justify-between hover:border-emerald-300 transition-all">
+              <div>
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-extrabold text-lg text-slate-900">
+                      Special Order Reptiles
+                    </h3>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                      Captive-Bred Specialists
+                    </span>
+                  </div>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                  Captive-bred reptiles, geckos, and chelonians from responsible domestic breeders:
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    "Bearded Dragons (Citrus, Hypo, Leatherback)",
+                    "Leopard Geckos & African Fat-Tails",
+                    "Crested Geckos & Gargoyle Geckos",
+                    "Ball Pythons & Boas (Selected Morphs)",
+                    "Corn, King & Milk Snakes",
+                    "Chameleons (Veiled, Panther)",
+                    "Tortoises (Russian, Greek, Hermann's)",
+                  ].map((item) => (
+                    <span
+                      key={item}
+                      className="text-[11px] font-semibold bg-emerald-50/70 border border-emerald-200/60 text-emerald-900 px-2.5 py-1 rounded-lg"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveCategory("reptile");
+                    handleOpenModal(null);
+                  }}
+                  className="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1 cursor-pointer"
+                >
+                  Request Special Order Reptile <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Unlisted Species Request Banner Card */}
       <section className="pt-8">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="bg-gradient-to-r from-[#003d73] to-[#005AA9] text-white rounded-3xl p-8 shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
-             
               <h3 className="text-2xl font-black mb-2">
-                Looking For A Specific Fish or Pet Not Listed?
+                Looking For A Specific Pet, Morph, or Live Fish?
               </h3>
               <p className="text-xs md:text-sm text-blue-100/90 font-light max-w-xl">
-                We work directly with certified fish importers and ethical breeders nationwide. Tell us what species, size, or morph you need and we will fetch pricing for you!
+                We work directly with certified breeders and ethical distributors nationwide. Tell us what category, species, size, or morph you need and we will check availability and pricing for you!
               </p>
             </div>
             <button
@@ -249,8 +371,34 @@ export default function SpecialOrderAnimalsPage() {
         </div>
       </section>
 
+      {/* Category Filter Tabs */}
+      <section className="pt-8">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-white p-2 rounded-2xl sm:rounded-full border border-slate-200 shadow-xs max-w-xl mx-auto">
+            {[
+              { id: "all", label: "All Animals" },
+              { id: "bird", label: "🐦 Birds" },
+              { id: "reptile", label: "🦎 Reptiles" },
+              { id: "fish", label: "🐠 Live Fish" },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveCategory(tab.id as any)}
+                className={`px-4 sm:px-5 py-2 rounded-xl sm:rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                  activeCategory === tab.id
+                    ? "bg-[#005AA9] text-white shadow-md shadow-blue-500/20 scale-105"
+                    : "text-slate-600 hover:text-[#005AA9] hover:bg-slate-50"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Grid of Special Order Pets */}
-      <section className="pt-10">
+      <section className="pt-6">
         <div className="container mx-auto px-6 max-w-6xl">
           {loading ? (
             <div className="flex flex-col items-center justify-center py-20 text-slate-400">
@@ -362,18 +510,41 @@ export default function SpecialOrderAnimalsPage() {
               {!submitted ? (
                 <form onSubmit={handleSubmitInquiry} className="space-y-4">
                   {isCustomRequest && (
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                        Requested Animal / Fish Species Name *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="e.g. Discus Wild Blue, Peacock Cichlid, Green Tree Python..."
-                        value={formData.customSpecies}
-                        onChange={(e) => setFormData({ ...formData, customSpecies: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:border-[#005AA9]"
-                      />
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                          Animal Category *
+                        </label>
+                        <select
+                          value={activeCategory === "all" ? "bird" : activeCategory}
+                          onChange={(e: any) => setActiveCategory(e.target.value)}
+                          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold focus:outline-none focus:border-[#005AA9]"
+                        >
+                          <option value="bird">🐦 Bird (Conures, Parrots, Cockatiels, Canaries...)</option>
+                          <option value="reptile">🦎 Reptile (Bearded Dragons, Geckos, Snakes, Tortoises...)</option>
+                          <option value="fish">🐠 Live Fish (Discus, Cichlids, Rare Tropicals...)</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                          Requested Animal / Species Name *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          placeholder={
+                            activeCategory === "bird"
+                              ? "e.g. Green Cheek Conure, Pearl Cockatiel, Sun Conure..."
+                              : activeCategory === "reptile"
+                              ? "e.g. Bearded Dragon Hypo Morph, Crested Gecko, Russian Tortoise..."
+                              : "e.g. Wild Blue Discus, Frontosa Cichlid, Zebra Pleco..."
+                          }
+                          value={formData.customSpecies}
+                          onChange={(e) => setFormData({ ...formData, customSpecies: e.target.value })}
+                          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:border-[#005AA9]"
+                        />
+                      </div>
                     </div>
                   )}
 

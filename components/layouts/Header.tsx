@@ -451,10 +451,13 @@ export default function Header() {
                 }
 
                 if (item.type === "link") {
+                  const isExternal = item.href?.startsWith("http");
                   return (
                     <Link
                       href={item.href}
                       key={item.label}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
                       className={cn(
                         "relative px-2.5 xl:px-3.5 py-3 text-sm xl:text-base font-semibold tracking-wide whitespace-nowrap transition-colors duration-150 after:absolute after:bottom-0 after:left-2.5 xl:after:left-3.5 after:right-2.5 xl:after:right-3.5 after:h-[2px] after:scale-x-0 after:rounded-full after:bg-cyan-300 after:transition-transform after:duration-200 hover:after:scale-x-100",
                         useWhiteText
@@ -604,6 +607,8 @@ export default function Header() {
                                           ) : (
                                             <Link
                                               href={subItem.href}
+                                              target={subItem.href?.startsWith("http") ? "_blank" : undefined}
+                                              rel={subItem.href?.startsWith("http") ? "noopener noreferrer" : undefined}
                                               onClick={() => {
                                                 setActiveDropdown(null);
                                                 setActiveSubmenu(null);
@@ -623,10 +628,13 @@ export default function Header() {
                           }
 
                           // Standard Link
+                          const isExternal = menuItem.href?.startsWith("http");
                           return (
                             <Link
                               key={idx}
                               href={menuItem.href}
+                              target={isExternal ? "_blank" : undefined}
+                              rel={isExternal ? "noopener noreferrer" : undefined}
                               onClick={() => setActiveDropdown(null)}
                               className="block rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#005AA9] transition-colors whitespace-nowrap"
                             >

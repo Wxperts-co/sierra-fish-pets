@@ -16,6 +16,7 @@ import {
   Calendar,
   Eye,
   Sparkles,
+  ExternalLink,
 } from "lucide-react";
 import { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
 import DataGrid from "@/components/admin/common/PersistentDataGrid";
@@ -478,7 +479,16 @@ export default function AdminNewArrivalsPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a
+            href="https://sierrapetstracker.base44.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md transition active:scale-95 cursor-pointer"
+          >
+            <ExternalLink className="w-4 h-4 text-cyan-300" />
+            Base44 Pet Tracker
+          </a>
           <button
             onClick={() => setIsAiInvoiceModalOpen(true)}
             className="flex items-center gap-2 px-4.5 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-md transition active:scale-95 cursor-pointer"

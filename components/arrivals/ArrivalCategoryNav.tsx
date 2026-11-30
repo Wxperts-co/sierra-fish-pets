@@ -16,15 +16,12 @@ interface ArrivalCategoryNavProps {
 }
 
 const categories: Category[] = [
-  { id: "all",           label: "All Arrivals" },
-  { id: "fish",          label: "Fish" },
-  { id: "freshwater",    label: "Freshwater" },
-  { id: "saltwater",     label: "Saltwater" },
+  { id: "freshwater",    label: "Freshwater Fish" },
+  { id: "saltwater",     label: "Saltwater Fish" },
   { id: "reptiles",      label: "Reptiles" },
   { id: "birds",         label: "Birds" },
-  { id: "small-animals", label: "Small Animals" },
-  { id: "dogs",          label: "Dogs" },
-  { id: "cats",          label: "Cats" },
+  { id: "small-animals", label: "Small Pets" },
+  { id: "all",           label: "All Arrivals" },
 ];
 
 export default function ArrivalCategoryNav({

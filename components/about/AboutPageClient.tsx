@@ -13,6 +13,7 @@ import {
   MapPin,
   Phone,
   Clock,
+  Mail,
   Compass,
   ArrowRight,
   ChevronLeft,
@@ -451,6 +452,25 @@ export default function AboutPageClient() {
                 </div>
               </div>
 
+              {/* Linked Contact Us Block */}
+              <Link
+                href="/contact-us"
+                className="flex items-center gap-4 bg-white/5 hover:bg-white/15 border border-white/10 hover:border-[#00aaff]/60 rounded-2xl p-4 transition-all duration-300 group cursor-pointer"
+              >
+                <Mail className="text-[#00aaff] w-6.5 h-6.5 shrink-0 group-hover:scale-110 transition-transform" />
+                <div className="flex-1 flex items-center justify-between">
+                  <div>
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                      Send a Message
+                    </h4>
+                    <p className="text-sm font-semibold text-white group-hover:text-[#00aaff] transition-colors">
+                      Contact Us
+                    </p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-white/60 group-hover:text-white group-hover:translate-x-1 transition-all" />
+                </div>
+              </Link>
+
               <div className="flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl p-4">
                 <Clock className="text-[#00aaff] w-6.5 h-6.5 shrink-0" />
                 <div>
@@ -462,15 +482,24 @@ export default function AboutPageClient() {
               </div>
             </div>
 
-            <a
-              href="https://maps.app.goo.gl/48Q7dQBbespuFhX27"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white text-[#002244] hover:bg-[#EBF7FF] hover:text-[#005AA9] px-8 py-3.5 rounded-full font-bold transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-black/20"
-            >
-              Get Directions
-              <ArrowRight className="w-4 h-4" />
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/contact-us"
+                className="inline-flex items-center gap-2 bg-[#005AA9] hover:bg-[#00407a] text-white px-8 py-3.5 rounded-full font-bold transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-black/20 cursor-pointer"
+              >
+                Contact Us
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href="https://maps.app.goo.gl/48Q7dQBbespuFhX27"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-white text-[#002244] hover:bg-[#EBF7FF] hover:text-[#005AA9] px-7 py-3.5 rounded-full font-bold transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-black/20"
+              >
+                Get Directions
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
           </motion.div>
         </div>
       </section>

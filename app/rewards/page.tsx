@@ -18,6 +18,8 @@ import {
   Star,
   ShieldCheck,
   Zap,
+  Heart,
+  ExternalLink,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -208,35 +210,106 @@ export default function RewardsHubPage() {
           <div id="astro-loyalty" className="scroll-mt-24 space-y-10">
 
             {/* Section header */}
-            <div className="flex flex-col md:flex-row items-start md:items-center gap-4 pb-5 border-b-2 border-cyan-500/20">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#005AA9] to-cyan-600 flex items-center justify-center shadow-lg shadow-cyan-500/30 shrink-0">
-                <Award className="w-7 h-7 text-white" />
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-5 border-b-2 border-cyan-500/20">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#005AA9] to-cyan-600 flex items-center justify-center shadow-lg shadow-cyan-500/30 shrink-0">
+                  <Award className="w-7 h-7 text-white" />
+                </div>
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-widest text-cyan-700">Program 2</span>
+                  <h2 className="text-2xl md:text-3xl font-extrabold text-[#002244] tracking-tight mt-0.5">
+                    Astro Loyalty Program
+                  </h2>
+                </div>
               </div>
-              <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-cyan-700">Program 2</span>
-                <h2 className="text-2xl md:text-3xl font-extrabold text-[#002244] tracking-tight mt-0.5">
-                  Astro Loyalty Program
-                </h2>
+
+              {/* Astro Official Logo Link & Member Portal Action */}
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://secure.astroloyalty.com/?ld=xZzugnkcBMFfSCveAw%3D%3D"
+                  className="inline-flex items-center justify-center bg-[#002244] hover:bg-[#003366] px-4 py-2 rounded-xl transition-all shadow-sm border border-slate-700/30"
+                  title="Visit Astro Loyalty"
+                >
+                  <img
+                    src="/images/astro_icon_white.png"
+                    alt="Astro Loyalty"
+                    className="h-7 w-auto object-contain"
+                  />
+                </a>
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://secure.astroloyalty.com/members.php?ld=xZzugnkcBMFfSCveAw%3D%3D"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold bg-cyan-50 hover:bg-cyan-100 text-[#005AA9] border border-cyan-200 px-3.5 py-2.5 rounded-xl transition-all"
+                >
+                  <span>Astro Member Portal</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
 
             <p className="text-base md:text-lg text-slate-600 font-normal leading-relaxed -mt-2">
-              Buy your favorite premium pet food or treats and get 1 FREE bag! We partner with Astro Loyalty to digitally track your frequent buyer cards — no receipt clipping or UPC cutouts ever needed.
+              Astro Loyalty not only tracks your <strong className="text-slate-800">Frequent Buyer punch card</strong> to earn free food and treats, but also qualifies you to receive exclusive <strong className="text-slate-800">ASTRO OFFERS</strong> — special discounts directly from manufacturers and vendors for items throughout our store!
             </p>
+
+            {/* ─── ASTRO OFFERS CALLOUT (PINK SIGNS) ─── */}
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-pink-600 via-rose-500 to-pink-500 p-6 md:p-8 text-white shadow-xl shadow-pink-500/20 border border-pink-400/40">
+              <div className="absolute -right-10 -bottom-10 w-52 h-52 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+              <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-black tracking-wide uppercase text-white border border-white/30">
+                    <Tag className="w-3.5 h-3.5" />
+                    Special Vendor Discounts
+                  </div>
+                  <h3 className="text-xl md:text-2xl font-black text-white tracking-tight">
+                    Look for the &ldquo;Pink Signs&rdquo; Throughout the Store!
+                  </h3>
+                  <p className="text-pink-50 text-sm md:text-base font-normal leading-relaxed">
+                    Astro Loyalty not only tracks your Frequent Buyer punch card, but also qualifies you to receive <span className="font-bold text-white">ASTRO OFFERS</span>: special discounts from vendors on select items throughout the store. Keep an eye out for <span className="font-black text-white bg-white/20 px-2 py-0.5 rounded-md underline decoration-pink-300 underline-offset-2">Pink Signs</span> placed on shelves and displays!
+                  </p>
+                  <p className="text-xs font-bold text-pink-100 uppercase tracking-wider pt-1 flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-yellow-300 shrink-0" />
+                    Must be an Astro Loyalty member to qualify — free sign-up in store or online.
+                  </p>
+                </div>
+                <div className="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0 w-full sm:w-auto">
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href="https://secure.astroloyalty.com/?ld=xZzugnkcBMFfSCveAw%3D%3D"
+                    className="inline-flex items-center justify-center gap-2 bg-white text-pink-600 hover:bg-pink-50 font-bold text-sm px-5 py-3 rounded-2xl shadow-md transition-all text-center"
+                  >
+                    <span>Astro Landing Page</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href="https://secure.astroloyalty.com/members.php?ld=xZzugnkcBMFfSCveAw%3D%3D"
+                    className="inline-flex items-center justify-center gap-2 bg-pink-800/60 hover:bg-pink-800/80 text-white font-bold text-xs px-4 py-2.5 rounded-2xl border border-white/30 transition-all text-center"
+                  >
+                    <span>Member Log In</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+            </div>
 
             {/* How Astro Works Steps */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
                 {
                   step: "1",
-                  title: "Buy Qualifying Brands",
-                  desc: "Purchase participating kibble, raw food, or cat litter at Sierra Fish & Pets.",
+                  title: "Buy Brands & Astro Offers",
+                  desc: "Purchase participating kibble, treats, raw foods, or items marked with Pink Signs.",
                   color: "from-cyan-500 to-[#005AA9]",
                 },
                 {
                   step: "2",
-                  title: "Digital Punchcard",
-                  desc: "Our cashier logs your purchase in your Astro account digitally — 100% paperless.",
+                  title: "Digital Tracking & Discounts",
+                  desc: "Cashiers log your purchase in your Astro account — 100% paperless with instant discounts applied.",
                   color: "from-cyan-500 to-[#005AA9]",
                 },
                 {
@@ -257,6 +330,74 @@ export default function RewardsHubPage() {
               ))}
             </div>
 
+            {/* ─── ASTRO SHARE THE LOVE PROGRAM ─── */}
+            <div className="relative overflow-hidden rounded-3xl bg-white border-2 border-emerald-200/80 shadow-xl shadow-emerald-500/5 p-6 md:p-8 transition-all">
+              <div className="absolute top-0 right-0 w-72 h-72 bg-gradient-to-bl from-emerald-100/50 via-teal-50/30 to-transparent rounded-full -mr-20 -mt-20 pointer-events-none" />
+
+              <div className="relative z-10 flex flex-col md:flex-row items-center gap-8">
+                {/* Share the Love Logo Link */}
+                <div className="shrink-0 flex flex-col items-center justify-center p-4 bg-emerald-50/70 rounded-2xl border border-emerald-100 shadow-sm text-center">
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href="https://secure.astroloyalty.com/?ld=1pHgiXkbZtheAUeHU6Et0%2FGffAt6vRJHhmWjDzpGFvMD"
+                    className="group block transition-transform hover:scale-105"
+                    title="Astro Share the Love Program"
+                  >
+                    <img
+                      src="/images/stl_logo_2.png"
+                      alt="Astro Sharing The Love"
+                      className="w-40 sm:w-48 h-auto object-contain"
+                    />
+                  </a>
+                  <span className="text-[11px] font-bold text-emerald-800 mt-2 uppercase tracking-wide">
+                    Sharing The Love
+                  </span>
+                </div>
+
+                {/* Content */}
+                <div className="flex-1 space-y-3 text-center md:text-left">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black tracking-wide uppercase">
+                    <Heart className="w-3.5 h-3.5 fill-emerald-600 text-emerald-600" />
+                    Astro Share the Love Program
+                  </div>
+
+                  <h3 className="text-xl md:text-2xl font-black text-[#002244] tracking-tight">
+                    WE REWARD THOSE WHO CHOOSE TO ADOPT
+                  </h3>
+
+                  <p className="text-sm md:text-base text-slate-600 font-normal leading-relaxed">
+                    We&apos;re proud to participate in <strong className="text-slate-800">Sharing The Love</strong>, a program created to celebrate and support pet adoption in local communities.
+                  </p>
+
+                  <p className="text-sm md:text-base text-slate-600 font-normal leading-relaxed">
+                    If you&apos;ve recently adopted a pet, you may be eligible for a special <strong className="text-emerald-700">Adoption Reward</strong> to help you and your new companion start off strong.
+                  </p>
+
+                  <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://secure.astroloyalty.com/?ld=1pHgiXkbZtheAUeHU6Et0%2FGffAt6vRJHhmWjDzpGFvMD"
+                      className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-6 py-3 rounded-2xl shadow-lg shadow-emerald-600/20 hover:scale-105 active:scale-95 transition-all"
+                    >
+                      <span>Claim Adoption Reward</span>
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://secure.astroloyalty.com/members.php?ld=xZzugnkcBMFfSCveAw%3D%3D"
+                      className="inline-flex items-center gap-2 text-slate-700 hover:text-[#005AA9] font-semibold text-xs px-4 py-3 rounded-2xl border border-slate-200 hover:border-blue-300 transition-all bg-white"
+                    >
+                      <span>Astro Member Portal</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             {/* Astro App Banner */}
             <div className="p-6 md:p-8 bg-gradient-to-r from-[#002244] to-[#005AA9] rounded-3xl flex flex-col md:flex-row items-center gap-6 shadow-xl shadow-blue-500/20">
               <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
@@ -267,6 +408,17 @@ export default function RewardsHubPage() {
                 <p className="text-blue-200 text-sm font-normal mt-1 leading-relaxed">
                   Download the <span className="font-semibold text-white">Astro Loyalty App</span> for iOS or Android. Log in with your store phone number to check active punchcard progress, brand promos, and more — anytime!
                 </p>
+              </div>
+              <div className="shrink-0 flex items-center gap-3">
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://secure.astroloyalty.com/?ld=xZzugnkcBMFfSCveAw%3D%3D"
+                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-4 py-2.5 rounded-xl border border-white/20 transition-all"
+                >
+                  <span>Astro Info</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
 
@@ -319,6 +471,14 @@ export default function RewardsHubPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {[
+                {
+                  q: "What are the Pink Signs throughout the store?",
+                  a: "Pink Signs indicate ASTRO OFFERS — special vendor discounts and monthly manufacturer deals throughout the store. You must be an active Astro Loyalty member to qualify for these discounts at checkout.",
+                },
+                {
+                  q: "How does the Astro Share the Love adoption reward work?",
+                  a: "If you have recently adopted a pet, Astro Loyalty's Sharing The Love program offers special Adoption Rewards to help you get started. You can claim your reward online via our Astro link or ask our team at checkout.",
+                },
                 {
                   q: "How do I check my current points or punch progress?",
                   a: "Your updated in-store points balance is printed on every register receipt. For Astro punch progress, download the free Astro app or ask any team member at checkout.",

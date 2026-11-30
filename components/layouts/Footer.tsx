@@ -27,6 +27,7 @@ const CUSTOMER_SERVICE = [
   { label: "Track Order", href: "/account/orders" },
   { label: "Returns & Refunds", href: "/policies" },
   { label: "Shipping Info", href: "/shipping" },
+  { label: "Gift Cards", href: "https://sierrafishandpets.webgiftcardsales.com" },
   { label: "FAQs", href: "/faqs" },
   { label: "Pet Store Locator", href: "/contact-us" },
   { label: "Contact Us", href: "/contact-us" },
@@ -250,6 +251,8 @@ export default function Footer() {
                   <li key={l.label}>
                     <Link
                       href={l.href}
+                      target={l.href.startsWith("http") ? "_blank" : undefined}
+                      rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
                       prefetch={false}
                       className="group flex items-center  gap-1.5 text-[16px] text-slate-500 transition-colors hover:text-[#005AA9]"
                     >

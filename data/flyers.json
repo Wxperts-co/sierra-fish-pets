@@ -1,0 +1,13 @@
+[
+  {
+    "id": "flyer-weekly-specials",
+    "title": "Weekly Specials & Featured Deals",
+    "description": "Explore our latest deals, featured pets, and high-quality supplies currently on special in-store and online.",
+    "image": "/images/flyers.png",
+    "startDate": "",
+    "endDate": "",
+    "isActive": true,
+    "order": 1,
+    "createdAt": "2026-11-01T00:00:00.000Z"
+  }
+]

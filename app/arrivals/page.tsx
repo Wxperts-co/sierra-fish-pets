@@ -52,5 +52,5 @@ export default async function ArrivalsPage() {
   const rawArrivals = await NewArrivalModel.find().sort({ createdAt: -1 }).lean();
   const arrivals = JSON.parse(JSON.stringify(rawArrivals));
 
-  return <ArrivalsContainer initialArrivals={arrivals} />;
+  return <ArrivalsContainer initialCategory="freshwater" initialArrivals={arrivals} />;
 }

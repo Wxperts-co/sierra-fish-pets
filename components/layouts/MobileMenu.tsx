@@ -204,10 +204,13 @@ export default function MobileMenu() {
 
                           // Standard dropdown item
                           const isActive = pathname === menuItem.href;
+                          const isExternal = menuItem.href?.startsWith("http");
                           return (
                             <Link
                               key={idx}
                               href={menuItem.href}
+                              target={isExternal ? "_blank" : undefined}
+                              rel={isExternal ? "noopener noreferrer" : undefined}
                               onClick={() => setOpen(false)}
                               className={`mx-2 pl-8 pr-5 py-2 text-[12px] font-medium rounded-md transition-all duration-200 block ${
                                 isActive

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
-import { Plus, Edit2, Trash2, Search, X, CreditCard, Globe, LayoutGrid, Eye } from "lucide-react";
+import { Plus, Edit2, Trash2, Search, X, CreditCard, Globe, LayoutGrid, Eye, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
 import DataGrid from "@/components/admin/common/PersistentDataGrid";
@@ -304,6 +304,28 @@ export default function AdminGiftCardsPage() {
           <Plus className="mr-2 h-4 w-4" />
           Add Gift Card
         </Button>
+      </div>
+
+      {/* Factor4 Notice */}
+      <div className="p-4 md:p-5 rounded-2xl bg-gradient-to-r from-blue-50 via-cyan-50/60 to-blue-50 border border-blue-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2 text-[#005AA9] font-bold text-sm">
+            <CreditCard className="w-4 h-4" />
+            <span>Active Factor4 In-Store Gift Card System</span>
+          </div>
+          <p className="text-xs text-slate-600 font-normal max-w-3xl">
+            Storefront gift card purchases are processed via our official Factor4 portal so every purchased gift card can be scanned and redeemed at checkout in our Renton retail location.
+          </p>
+        </div>
+        <a
+          href="https://sierrafishandpets.webgiftcardsales.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 shrink-0 bg-[#005AA9] hover:bg-[#003B73] text-white px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm"
+        >
+          <span>Open Factor4 Portal</span>
+          <ExternalLink className="w-3.5 h-3.5" />
+        </a>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">

@@ -131,10 +131,10 @@ export default function PoliciesPage() {
                 <Fish className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-slate-800 mb-2 group-hover:text-[#005AA9] transition-colors">
-                Live Fish Health Guarantee
+                Freshwater Fish Guarantee
               </h3>
               <p className="text-xs text-slate-500 leading-relaxed">
-                48-hour live guarantee on freshwater and saltwater livestock with water sample verification.
+                7-day live guarantee on freshwater fish only, with water sample verification.
               </p>
             </a>
 
@@ -229,25 +229,25 @@ export default function PoliciesPage() {
               </div>
               <div>
                 <h2 className="text-2xl font-extrabold text-slate-900">
-                  Live Fish &amp; Livestock Guarantee
+                  Freshwater Fish Guarantee
                 </h2>
                 <p className="text-xs font-bold text-[#005AA9] uppercase tracking-wider">
-                  48-Hour Live Health Guarantee
+                  7-Day Live Health Guarantee (Freshwater Only)
                 </p>
               </div>
             </div>
 
             <p className="text-sm md:text-base text-slate-600 leading-relaxed font-medium">
-              We stand behind the health of our live freshwater fish, saltwater fish, and invertebrates. We offer a <strong>48-Hour Live Health Guarantee</strong>.
+              We stand behind the health of our fish. Our guarantee applies exclusively to live freshwater fish (not saltwater fish or invertebrates). We offer a <strong>7-Day Live Health Guarantee on Freshwater Fish</strong>.
             </p>
 
             <div className="bg-slate-50 rounded-2xl border border-slate-200 p-6 space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
                 <Clock className="w-4 h-4 text-[#005AA9]" />
-                Requirements for Livestock Guarantee:
+                Requirements for Freshwater Fish Guarantee:
               </h4>
               <ol className="space-y-2 text-xs md:text-sm text-slate-600 list-decimal list-inside leading-relaxed">
-                <li>Bring the deceased specimen to our store within 48 hours of purchase.</li>
+                <li>Bring the deceased freshwater fish to our store within 7 days of purchase.</li>
                 <li>Bring a separate sample of your aquarium water (at least 1 cup) for free testing.</li>
                 <li>Bring your store receipt or rewards phone number lookup.</li>
                 <li>Upon water quality parameter verification, we will issue a replacement or store credit.</li>

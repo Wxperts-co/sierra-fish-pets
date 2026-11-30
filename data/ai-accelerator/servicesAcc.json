@@ -314,7 +314,7 @@
         "official club punchcard",
         "FREE select featured fish",
         "home aquarium",
-        "Book a Tour"
+        "Contact Us"
       ],
       "STRATEGIC & FUNCTIONAL CONCEPTS": [
         "pet care & responsibility",
@@ -345,7 +345,6 @@
         "Pet Nail & Wing Trims",
         "Pet Nail & Wing Trimming Services",
         "Gentle Pet Care Services",
-        "Nail Trims for Dogs & Cats",
         "Nail Trims for Birds & Small Animals",
         "Wing Trims for Birds",
         "Pet Trim"
@@ -353,13 +352,13 @@
       "STRATEGIC & FUNCTIONAL CONCEPTS": [
         "Service Schedule & Pricing",
         "Service Summary",
-        "Book a Tour",
+        "Contact Us",
         "Plan Your Visit Today"
       ]
     },
     "frontLoadedAeoDirectAnswerSnippet": {
       "title": "Professional Pet & Bird Trimming Services in Renton, WA | Sierra Fish & Pets",
-      "content": "Sierra Fish & Pets in Renton offers professional, gentle nail and wing trimming services for dogs, cats, birds, and small animals. Regular trims prevent physical strain, injury, and household accidents. Walk-ins are welcomed every Monday and Tuesday, with call-in scheduling available on other days."
+      "content": "Sierra Fish & Pets in Renton offers professional, gentle nail and wing trimming services exclusively for birds and small pets (such as rabbits and guinea pigs). Please note that dog nail trims are currently not offered. Walk-ins are welcomed every Monday and Tuesday, with call-in scheduling available on other days."
     }
   },
   "/services/in-store/store-tours": {
