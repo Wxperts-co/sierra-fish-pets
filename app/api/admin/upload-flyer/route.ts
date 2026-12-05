@@ -38,8 +38,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Save with unique name to public/images/flyers/
-    const dirPath = join(process.cwd(), "public", "images", "flyers");
+    // Save with unique name outside project root so Next.js production serves it dynamically via /api/uploads/
+    const dirPath = join(process.cwd(), "..", "sierra-uploads", "flyers");
     await mkdir(dirPath, { recursive: true });
 
     const originalName = file.name || "flyer.png";
@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
     const filePath = join(dirPath, filename);
     await writeFile(filePath, buffer);
 
-    const publicUrl = `/images/flyers/${filename}`;
+    const publicUrl = `/api/uploads/flyers/${filename}`;
 
     return NextResponse.json(
       { success: true, url: publicUrl },

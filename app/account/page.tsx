@@ -20,7 +20,7 @@ import {
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { logout } from "@/store/slices/authSlice";
 import { clearWishlist } from "@/store/slices/wishlistSlice";
-import { userReviews } from "./reviews/page";
+import { userReviews } from "@/data/userReviews";
 import DashboardStats from "@/components/account/DashboardStats";
 import RecentOrders from "@/components/account/RecentOrders";
 

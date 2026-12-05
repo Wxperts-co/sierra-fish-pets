@@ -3,7 +3,7 @@ import { z } from "zod";
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/mongodb";
 import BrandModel from "@/models/Brand";
-import { invalidateBrandsCache } from "../route";
+import { invalidateBrandsCache } from "@/lib/brandsCache";
 
 const brandUpdateSchema = z.object({
   name: z.string().min(1).optional(),

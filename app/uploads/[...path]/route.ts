@@ -8,11 +8,10 @@ import fs from "fs";
  */
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ path: string[] }> | { path: string[] } }
+  { params }: { params: Promise<{ path: string[] }> }
 ) {
   try {
-    // Resolve params checking if next dynamic parameters are a Promise
-    const resolvedParams = "then" in params ? await params : params;
+    const resolvedParams = await params;
     const pathSegments = resolvedParams.path;
 
     if (!pathSegments || pathSegments.length === 0) {

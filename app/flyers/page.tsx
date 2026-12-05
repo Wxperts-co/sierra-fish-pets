@@ -31,22 +31,30 @@ interface Flyer {
   order: number;
 }
 
+const FALLBACK_FLYER: Flyer = {
+  id: "default-flyer",
+  title: "Weekly Specials & Featured Deals",
+  description:
+    "Explore our latest deals, featured pets, and high-quality supplies currently on special in-store and online.",
+  image: "/images/flyers.png",
+  isActive: true,
+  order: 1,
+};
+
 export default function FlyersPage() {
-  const [flyers, setFlyers] = useState<Flyer[]>([
-    {
-      id: "default-flyer",
-      title: "Weekly Specials & Featured Deals",
-      description:
-        "Explore our latest deals, featured pets, and high-quality supplies currently on special in-store and online.",
-      image: "/images/flyers.png",
-      isActive: true,
-      order: 1,
-    },
-  ]);
+  const [flyers, setFlyers] = useState<Flyer[]>([FALLBACK_FLYER]);
   const [selectedFlyerIndex, setSelectedFlyerIndex] = useState(0);
   const [viewMode, setViewMode] = useState<"tabs" | "all">("tabs");
   const [lightboxImage, setLightboxImage] = useState<{ src: string; title: string } | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const img = e.currentTarget;
+    if (!img.dataset.fallbackApplied) {
+      img.dataset.fallbackApplied = "true";
+      img.src = "/images/flyers.png";
+    }
+  };
 
   // Fetch active flyers
   useEffect(() => {
@@ -251,6 +259,7 @@ export default function FlyersPage() {
               <img
                 src={activeFlyer.image}
                 alt={activeFlyer.title || "Sierra Flyer"}
+                onError={handleImageError}
                 className="w-auto h-auto max-w-full max-h-[85vh] object-contain rounded-2xl transition-all duration-300 group-hover:scale-[1.01]"
               />
 
@@ -333,6 +342,7 @@ export default function FlyersPage() {
                   <img
                     src={flyer.image}
                     alt={flyer.title}
+                    onError={handleImageError}
                     className="w-auto h-auto max-w-full max-h-[85vh] object-contain rounded-2xl transition-all duration-300 group-hover:scale-[1.01]"
                   />
                   <div className="absolute bottom-4 right-4 bg-slate-900/70 text-white text-xs font-bold px-3 py-1.5 rounded-xl backdrop-blur-xs flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity pointer-events-none">
@@ -377,6 +387,7 @@ export default function FlyersPage() {
                 <img
                   src={lightboxImage.src}
                   alt={lightboxImage.title}
+                  onError={handleImageError}
                   className="max-w-full max-h-full object-contain rounded-xl"
                 />
               </div>

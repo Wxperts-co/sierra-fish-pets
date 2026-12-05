@@ -5,7 +5,7 @@ import { writeFile } from "fs/promises";
 import { join } from "path";
 import { connectDB } from "@/lib/mongodb";
 import BannerModel from "@/models/Banner";
-import { invalidateBannersCache } from "../route";
+import { invalidateBannersCache } from "@/lib/bannersCache";
 
 const bannerUpdateSchema = z.object({
   image: z.string().min(1).optional(),

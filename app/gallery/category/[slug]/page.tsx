@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { GalleryContent } from "../../page";
+import { GalleryContent } from "@/components/gallery/GalleryContent";
 
 import type { Metadata } from "next";
 

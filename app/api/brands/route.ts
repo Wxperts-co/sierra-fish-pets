@@ -3,16 +3,11 @@ import { z } from "zod";
 import { connectDB } from "@/lib/mongodb";
 import BrandModel from "@/models/Brand";
 import defaultBrands from "@/data/brands.json";
-
-// Simple in-memory cache for brands API
-let cachedBrands: any = null;
-let brandsCacheExpiry = 0;
-const BRANDS_CACHE_TTL = 5 * 60 * 1000; // 5 minutes
-
-export function invalidateBrandsCache() {
-  cachedBrands = null;
-  brandsCacheExpiry = 0;
-}
+import {
+  getCachedBrands,
+  setCachedBrands,
+  invalidateBrandsCache,
+} from "@/lib/brandsCache";
 
 const brandSchema = z.object({
   id: z.string().min(1, "Brand ID is required"),
@@ -27,9 +22,10 @@ const brandSchema = z.object({
 
 export async function GET(_request: NextRequest) {
   try {
-    if (cachedBrands && brandsCacheExpiry > Date.now()) {
+    const cached = getCachedBrands();
+    if (cached) {
       return NextResponse.json(
-        { success: true, count: cachedBrands.length, brands: cachedBrands },
+        { success: true, count: cached.length, brands: cached },
         { status: 200 }
       );
     }
@@ -44,8 +40,7 @@ export async function GET(_request: NextRequest) {
       brands = await BrandModel.find().sort({ name: 1 }).lean();
     }
 
-    cachedBrands = brands;
-    brandsCacheExpiry = Date.now() + BRANDS_CACHE_TTL;
+    setCachedBrands(brands);
 
     return NextResponse.json(
       { success: true, count: brands.length, brands },
