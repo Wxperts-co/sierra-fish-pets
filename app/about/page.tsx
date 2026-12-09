@@ -1,6 +1,10 @@
 import React from "react";
 import type { Metadata } from "next";
 import AboutPageClient from "@/components/about/AboutPageClient";
+import {
+  CANONICAL_ORGANIZATION_ENTITY,
+  CANONICAL_WEBSITE_ID,
+} from "@/lib/organizationSchema";
 
 export const metadata: Metadata = {
   title: "About Sierra Fish & Pets | Renton Pet Store Since 1972",
@@ -66,7 +70,7 @@ export default function AboutPage() {
           "Since 1972, trusted Sierra Fish and Pets in Renton, WA provides quality aquariums, reptiles, pet supplies, and expert aquarium maintenance services.",
         isPartOf: {
           "@type": "WebSite",
-          "@id": "https://www.sierrafishandpets.com/#website",
+          "@id": CANONICAL_WEBSITE_ID,
           url: "https://www.sierrafishandpets.com",
           name: "Sierra Fish & Pets",
         },
@@ -103,53 +107,16 @@ export default function AboutPage() {
         ],
       },
       {
-        "@type": ["PetStore", "LocalBusiness", "Store"],
-        "@id": "https://www.sierrafishandpets.com/#store",
-        name: "Sierra Fish & Pets",
-        alternateName: "Sierra Fish and Pets",
-        url: "https://www.sierrafishandpets.com",
-        logo: "https://www.sierrafishandpets.com/images/logo/sierra-logo.png",
+        ...CANONICAL_ORGANIZATION_ENTITY,
         image: [
           "https://www.sierrafishandpets.com/images/banner/about2.png",
           "https://www.sierrafishandpets.com/images/banner/about4.png",
           "https://www.sierrafishandpets.com/images/banner/shophero3.png",
         ],
-        telephone: "+1-425-226-3215",
-        priceRange: "$$",
         founder: {
           "@type": "Person",
           name: "Mr. JONAS STERNBERG",
         },
-        foundingDate: "1972",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "601 S Grady Way",
-          addressLocality: "Renton",
-          addressRegion: "WA",
-          postalCode: "98057",
-          addressCountry: "US",
-        },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: 47.4727,
-          longitude: -122.2135,
-        },
-        openingHoursSpecification: [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-            ],
-            opens: "11:00",
-            closes: "19:00",
-          },
-        ],
-        hasMap: "https://maps.app.goo.gl/48Q7dQBbespuFhX27",
       },
     ],
   };

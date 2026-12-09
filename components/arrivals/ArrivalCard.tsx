@@ -10,6 +10,7 @@ export interface ArrivalPet {
   category: string;
   subcategory?: string;
   breed: string;
+  scientificName?: string;
 
   gender: string;
   age: string;

@@ -20,6 +20,7 @@ import {
   ExternalLink
 } from "lucide-react";
 import { ServiceArea, SERVICE_AREAS } from "@/data/serviceAreas";
+import { CANONICAL_ORGANIZATION_ENTITY } from "@/lib/organizationSchema";
 
 interface ServiceAreaDetailClientProps {
   area: ServiceArea;
@@ -43,30 +44,11 @@ export default function ServiceAreaDetailClient({
   // Schema.org Structured Data
   const jsonLdLocalBusiness = {
     "@context": "https://schema.org",
-    "@type": "PetStore",
-    "name": "Sierra Fish & Pets",
-    "image": "https://sierrafishandpets.com/images/logo/logo3.png",
-    "@id": "https://sierrafishandpets.com/#store",
-    "url": "https://sierrafishandpets.com",
-    "telephone": "+14252263215",
-    "priceRange": "$$",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "601 S Grady Way Suite M",
-      "addressLocality": "Renton",
-      "addressRegion": "WA",
-      "postalCode": "98057",
-      "addressCountry": "US"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 47.4722,
-      "longitude": -122.2171
-    },
-    "areaServed": {
+    ...CANONICAL_ORGANIZATION_ENTITY,
+    areaServed: {
       "@type": "City",
-      "name": `${area.name}, WA`
-    }
+      name: `${area.name}, WA`,
+    },
   };
 
   const jsonLdFaq = {

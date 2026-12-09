@@ -23,8 +23,14 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import servicesData from "@/data/services.json";
+import faqData from "@/data/faq.json";
 import AeoDirectAnswerSnippet from "@/components/common/AeoDirectAnswerSnippet";
 import DynamicSemanticAccordion from "@/components/common/DynamicSemanticAccordion";
+import {
+  CANONICAL_ORG_ID,
+  CANONICAL_ORGANIZATION_ENTITY,
+  REGIONAL_AREA_SERVED,
+} from "@/lib/organizationSchema";
 
 // ─── Interfaces ──────────────────────────────────────────────────────────────
 interface ServiceItem {
@@ -86,8 +92,44 @@ export default async function ServiceDetailPage({
   const isNailWingTrim = slug === "pet-nail-wing-trims";
   const isStoreTours = slug === "store-tours";
 
+  const inStoreFaqs = faqData.filter((f) => f.category === "services" || f.category === "general");
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { ...CANONICAL_ORGANIZATION_ENTITY },
+      {
+        "@type": "Service",
+        name: service.name,
+        description: service.shortDescription || service.description,
+        url: `https://www.sierrafishandpets.com/services/in-store/${slug}`,
+        provider: { "@id": CANONICAL_ORG_ID },
+        areaServed: REGIONAL_AREA_SERVED,
+      },
+      ...(inStoreFaqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: inStoreFaqs.map((item) => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: item.answer,
+                },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <main className="min-h-screen bg-slate-50 text-slate-800">
         {/* ─── Hero Banner Section ─── */}
         <section className="relative overflow-hidden w-full h-[220px] sm:h-[260px] md:h-[420px] [clip-path:inset(0)]">

@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import FaqClient from "@/components/faqs/FaqClient";
 import faqData from "@/data/faq.json";
+import { CANONICAL_ORGANIZATION_ENTITY } from "@/lib/organizationSchema";
 
 export const metadata: Metadata = {
   title: "Pet Store & Aquarium FAQ | Sierra Fish & Pets Renton",
@@ -100,51 +101,10 @@ export default function FaqPage() {
         })),
       },
       {
-        "@type": ["PetStore", "LocalBusiness", "Store"],
-        "@id": "https://www.sierrafishandpets.com/#store",
-        name: "Sierra Fish & Pets",
-        alternateName: "Sierra Fish and Pets",
-        url: "https://www.sierrafishandpets.com",
-        logo: "https://www.sierrafishandpets.com/images/logo/sierra-logo.png",
+        ...CANONICAL_ORGANIZATION_ENTITY,
         image: [
           "https://www.sierrafishandpets.com/images/banner/shophero3.png",
           "https://www.sierrafishandpets.com/images/banner/shophero5.png",
-        ],
-        telephone: "+1-425-226-3215",
-        priceRange: "$$",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "601 S 3rd St",
-          addressLocality: "Renton",
-          addressRegion: "WA",
-          postalCode: "98057",
-          addressCountry: "US",
-        },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: 47.4727,
-          longitude: -122.2135,
-        },
-        openingHoursSpecification: [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-            ],
-            opens: "11:00",
-            closes: "19:00",
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: ["Sunday"],
-            opens: "11:00",
-            closes: "17:00",
-          },
         ],
       },
     ],

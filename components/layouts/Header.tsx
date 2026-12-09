@@ -46,7 +46,7 @@ export default function Header() {
     dispatch(fetchCategories());
   }, [dispatch]);
 
-  const [location, setLocation] = useState<string>("Location not set");
+  const [location, setLocation] = useState<string>("Renton, WA 98057");
 
   const handleAutoDetectLocation = () => {
     setLocation("Detecting...");
@@ -319,7 +319,7 @@ export default function Header() {
             onClick={handleAutoDetectLocation}
             className="flex items-center gap-0.5 text-cyan-300 font-bold hover:underline transition-all cursor-pointer"
           >
-            {location === "Location not set" ? "Select delivery location" : "Change"}
+            {location === "Renton, WA 98057" ? "Update location" : "Change"}
             <ChevronDown className="h-3 w-3" />
           </button>
         </div>

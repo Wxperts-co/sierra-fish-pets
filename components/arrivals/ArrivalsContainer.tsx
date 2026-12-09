@@ -202,6 +202,85 @@ export default function ArrivalsContainer({ initialCategory, initialArrivals }: 
         onViewDetails={setSelectedPet}
       />
 
+      {/* Date-Stamped Weekly Livestock Arrival Feed Table */}
+      {arrivals.length > 0 && (
+        <section className="container mx-auto px-4 sm:px-6 pb-12 max-w-7xl">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 className="text-lg font-extrabold text-[#002244]">
+                  {currentCategoryLabel} — Weekly Livestock Arrival Feed
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Date-stamped in-store availability from our Renton, WA livestock database.
+                </p>
+              </div>
+              <span className="text-xs font-bold text-[#005AA9] bg-blue-50 border border-blue-100 px-3 py-1 rounded-full w-fit">
+                Updated Weekly
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="bg-slate-50/70 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <th className="py-3 px-4">Species / Common Name</th>
+                    <th className="py-3 px-4">Scientific Name / Variety</th>
+                    <th className="py-3 px-4">Category</th>
+                    <th className="py-3 px-4">Arrival Date</th>
+                    <th className="py-3 px-4">Price</th>
+                    <th className="py-3 px-4">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {arrivals
+                    .filter((pet) => {
+                      if (activeCategory === "all") return true;
+                      const cat = (pet.category || "").toLowerCase();
+                      const sub = (pet.subcategory || "").toLowerCase();
+                      if (activeCategory === "freshwater") return cat.includes("freshwater") || sub.includes("freshwater") || cat === "fish";
+                      if (activeCategory === "saltwater") return cat.includes("saltwater") || sub.includes("saltwater");
+                      if (activeCategory === "reptiles") return cat.includes("reptile");
+                      if (activeCategory === "birds") return cat.includes("bird");
+                      if (activeCategory === "small-animals") return cat.includes("small");
+                      return cat.includes(activeCategory);
+                    })
+                    .slice(0, 30)
+                    .map((pet) => (
+                      <tr key={pet.id} className="hover:bg-blue-50/30 transition-colors">
+                        <td className="py-3 px-4 font-bold text-slate-800">{pet.name}</td>
+                        <td className="py-3 px-4 italic text-slate-600">
+                          {pet.scientificName || pet.breed || "—"}
+                        </td>
+                        <td className="py-3 px-4 text-slate-600 capitalize">
+                          {pet.subcategory || pet.category}
+                        </td>
+                        <td className="py-3 px-4 text-slate-600 whitespace-nowrap">
+                          {pet.arrivalDate || "Recent"}
+                        </td>
+                        <td className="py-3 px-4 font-semibold text-slate-800 whitespace-nowrap">
+                          ${Number(pet.discountPrice ?? pet.price ?? 0).toFixed(2)}
+                        </td>
+                        <td className="py-3 px-4">
+                          <span
+                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold capitalize ${
+                              pet.status === "available"
+                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                                : "bg-slate-100 text-slate-600 border border-slate-200"
+                            }`}
+                          >
+                            {pet.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Pet Details Modal */}
       <ArrivalModal
         pet={selectedPet}

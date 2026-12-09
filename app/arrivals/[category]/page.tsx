@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ArrivalsContainer from "@/components/arrivals/ArrivalsContainer";
 import NewArrivalModel from "@/models/NewArrival";
 import { connectDB } from "@/lib/mongodb";
+import { CANONICAL_ORG_ID, CANONICAL_ORGANIZATION_ENTITY } from "@/lib/organizationSchema";
 
 export const dynamic = "force-dynamic";
 
@@ -182,12 +183,76 @@ export async function generateMetadata({
 export default async function ArrivalsCategoryPage({ params }: CategoryPageProps) {
   const { category } = await params;
 
-  await connectDB();
+  let arrivals: any[] = [];
+  try {
+    await connectDB();
+    const rawArrivals = await NewArrivalModel.find().sort({ createdAt: -1 }).lean();
+    arrivals = JSON.parse(JSON.stringify(rawArrivals));
+  } catch (err) {
+    console.warn("Could not fetch arrivals during render:", err);
+  }
 
-  const rawArrivals = await NewArrivalModel.find().sort({ createdAt: -1 }).lean();
-  const arrivals = JSON.parse(JSON.stringify(rawArrivals));
+  const normalizedCat = category.toLowerCase();
+  const categoryMatches = arrivals.filter((item) => {
+    const itemCat = (item.category || "").toLowerCase();
+    const itemSub = (item.subcategory || "").toLowerCase();
+    if (normalizedCat === "freshwater") return itemCat.includes("freshwater") || itemSub.includes("freshwater") || itemCat === "fish";
+    if (normalizedCat === "saltwater") return itemCat.includes("saltwater") || itemSub.includes("saltwater");
+    if (normalizedCat === "reptiles" || normalizedCat === "reptile") return itemCat.includes("reptile");
+    if (normalizedCat === "birds" || normalizedCat === "bird") return itemCat.includes("bird");
+    if (normalizedCat === "small-pets" || normalizedCat === "small-animals") return itemCat.includes("small");
+    return itemCat.includes(normalizedCat);
+  });
 
-  return <ArrivalsContainer initialCategory={category} initialArrivals={arrivals} />;
+  const listItems = (categoryMatches.length > 0 ? categoryMatches : arrivals).slice(0, 50);
+
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { ...CANONICAL_ORGANIZATION_ENTITY },
+      {
+        "@type": "ItemList",
+        "@id": `https://www.sierrafishandpets.com/arrivals/${category}#itemlist`,
+        name: `Weekly ${category.replace(/-/g, " ")} Arrivals | Sierra Fish & Pets`,
+        description: `Date-stamped weekly livestock and pet arrivals for ${category.replace(/-/g, " ")} at Sierra Fish & Pets in Renton, WA.`,
+        numberOfItems: listItems.length,
+        itemListElement: listItems.map((pet: any, idx: number) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          item: {
+            "@type": "Product",
+            name: pet.name,
+            ...(pet.scientificName || pet.breed
+              ? { alternateName: pet.scientificName || pet.breed }
+              : {}),
+            category: pet.category,
+            description: pet.description || `${pet.name} available at Sierra Fish & Pets in Renton, WA.`,
+            ...(pet.arrivalDate ? { releaseDate: pet.arrivalDate } : {}),
+            offers: {
+              "@type": "Offer",
+              price: pet.discountPrice ?? pet.price ?? 0,
+              priceCurrency: "USD",
+              availability:
+                pet.status === "available"
+                  ? "https://schema.org/InStock"
+                  : "https://schema.org/OutOfStock",
+              seller: { "@id": CANONICAL_ORG_ID },
+            },
+          },
+        })),
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+      />
+      <ArrivalsContainer initialCategory={category} initialArrivals={arrivals} />
+    </>
+  );
 }
 
 // Generate static params to enable static generation for all expected route categories

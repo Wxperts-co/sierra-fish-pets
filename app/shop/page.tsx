@@ -15,10 +15,29 @@ export async function generateMetadata({
   const category = Array.isArray(categoryRaw) ? categoryRaw[0] : categoryRaw;
   const meta = getCategoryMetadata(category);
 
+  const hasFilterParams = Boolean(
+    sParams?.search ||
+      sParams?.brand ||
+      sParams?.brands ||
+      sParams?.minPrice ||
+      sParams?.maxPrice ||
+      sParams?.minRating ||
+      sParams?.sort ||
+      sParams?.stock
+  );
+
   return {
     title: meta.title,
     description: meta.description,
     keywords: meta.keywords,
+    ...(hasFilterParams
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+          },
+        }
+      : {}),
     alternates: {
       canonical: category
         ? `https://www.sierrafishandpets.com/shop/${category}`

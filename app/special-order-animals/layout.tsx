@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { CANONICAL_ORG_ID, CANONICAL_ORGANIZATION_ENTITY, REGIONAL_AREA_SERVED } from "@/lib/organizationSchema";
 
 export const metadata: Metadata = {
   title: "Special Order Pets & Rare Fish | Sierra Fish & Pets",
@@ -74,22 +75,15 @@ export default function SpecialOrderAnimalsLayout({
         ]
       },
       {
+        ...CANONICAL_ORGANIZATION_ENTITY
+      },
+      {
         "@type": "Service",
         "serviceType": "Special Order Pets & Rare Fish Sourcing",
         "provider": {
-          "@type": "PetStore",
-          "name": "Sierra Fish & Pets",
-          "url": "https://www.sierrafishandpets.com",
-          "telephone": "+1-425-226-3215",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "601 S Grady Way",
-            "addressLocality": "Renton",
-            "addressRegion": "WA",
-            "postalCode": "98057",
-            "addressCountry": "US"
-          }
+          "@id": CANONICAL_ORG_ID
         },
+        "areaServed": REGIONAL_AREA_SERVED,
         "description": "Custom sourcing service for rare freshwater and saltwater fish, exotic reptiles, and specialty birds from certified ethical breeders and importers."
       }
     ]

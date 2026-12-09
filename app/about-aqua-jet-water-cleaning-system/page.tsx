@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { CANONICAL_ORG_ID, CANONICAL_ORGANIZATION_ENTITY } from "@/lib/organizationSchema";
 import type { Metadata } from "next";
 import AeoDirectAnswerSnippet from "@/components/common/AeoDirectAnswerSnippet";
 import DynamicSemanticAccordion from "@/components/common/DynamicSemanticAccordion";
@@ -99,17 +100,7 @@ export default function AquaJetSystemPage() {
           "url": "https://www.sierrafishandpets.com/about-aqua-jet-water-cleaning-system",
           "priceValidUntil": "2027-12-31",
           "seller": {
-            "@type": "PetStore",
-            "name": "Sierra Fish & Pets",
-            "telephone": "+1-425-226-3215",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "601 S Grady Way",
-              "addressLocality": "Renton",
-              "addressRegion": "WA",
-              "postalCode": "98057",
-              "addressCountry": "US"
-            }
+            "@id": CANONICAL_ORG_ID
           }
         },
         "aggregateRating": {
@@ -117,6 +108,9 @@ export default function AquaJetSystemPage() {
           "ratingValue": "4.9",
           "reviewCount": "84"
         }
+      },
+      {
+        ...CANONICAL_ORGANIZATION_ENTITY
       }
     ]
   };

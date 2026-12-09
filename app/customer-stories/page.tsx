@@ -1,6 +1,11 @@
 import React from "react";
 import type { Metadata } from "next";
 import CustomerStoriesClient from "@/components/customer-stories/CustomerStoriesClient";
+import {
+  CANONICAL_ORG_ID,
+  CANONICAL_ORGANIZATION_ENTITY,
+  CANONICAL_AGGREGATE_RATING,
+} from "@/lib/organizationSchema";
 import reviewsData from "@/data/reviews.json";
 
 export const metadata: Metadata = {
@@ -144,34 +149,8 @@ export default function CustomerStoriesPage() {
         })),
       },
       {
-        "@type": "PetStore",
-        "@id": "https://www.sierrafishandpets.com/#store",
-        "name": "Sierra Fish & Pets",
-        "url": "https://www.sierrafishandpets.com",
-        "image": "https://www.sierrafishandpets.com/images/banner/shophero3.png",
-        "logo": "https://www.sierrafishandpets.com/images/logo/logo.png",
-        "telephone": "+1-425-226-3215",
-        "priceRange": "$$",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "305 Burnett Ave S",
-          "addressLocality": "Renton",
-          "addressRegion": "WA",
-          "postalCode": "98057",
-          "addressCountry": "US",
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 47.4789,
-          "longitude": -122.2064,
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "5.0",
-          "bestRating": "5",
-          "worstRating": "1",
-          "reviewCount": reviewsData.length.toString(),
-        },
+        ...CANONICAL_ORGANIZATION_ENTITY,
+        "aggregateRating": CANONICAL_AGGREGATE_RATING,
         "review": reviewsData.map((rev) => ({
           "@type": "Review",
           "author": {
@@ -190,8 +169,7 @@ export default function CustomerStoriesPage() {
             "name": "Google",
           },
           "itemReviewed": {
-            "@type": "PetStore",
-            "name": "Sierra Fish & Pets",
+            "@id": CANONICAL_ORG_ID,
           },
         })),
       },

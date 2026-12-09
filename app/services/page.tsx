@@ -17,6 +17,11 @@ import {
 } from "lucide-react";
 import servicesData from "@/data/services.json";
 import AeoDirectAnswerSnippet from "@/components/common/AeoDirectAnswerSnippet";
+import {
+  CANONICAL_ORG_ID,
+  CANONICAL_ORGANIZATION_ENTITY,
+  REGIONAL_AREA_SERVED,
+} from "@/lib/organizationSchema";
 import DynamicSemanticAccordion from "@/components/common/DynamicSemanticAccordion";
 
 export const metadata: Metadata = {
@@ -168,38 +173,45 @@ export default function ServicesPage() {
         ]
       },
       {
+        ...CANONICAL_ORGANIZATION_ENTITY,
+      },
+      {
         "@type": "Service",
         "serviceType": "Pet & Aquarium Services",
         "provider": {
-          "@type": "PetStore",
-          "name": "Sierra Fish & Pets",
-          "url": "https://www.sierrafishandpets.com",
-          "telephone": "+1-425-226-3215",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "601 S Grady Way",
-            "addressLocality": "Renton",
-            "addressRegion": "WA",
-            "postalCode": "98057",
-            "addressCountry": "US"
-          }
+          "@id": CANONICAL_ORG_ID,
         },
-        "areaServed": {
-          "@type": "City",
-          "name": "Renton"
-        },
+        "areaServed": REGIONAL_AREA_SERVED,
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Pet & Aquarium Services",
-          "itemListElement": services.map((s) => ({
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": s.name,
-              "description": s.shortDescription || s.description,
-              "url": `https://www.sierrafishandpets.com/services/${s.slug}`
-            }
-          }))
+          "itemListElement": services.map((s) => {
+            const minPriceMap: Record<string, number> = {
+              "about-aqua-jet-water-cleaning-system": 150,
+              "aquarium-consulting-design": 200,
+              "aquarium-installation": 500,
+              "custom-aquariums": 500,
+            };
+            const minPrice = minPriceMap[s.slug];
+            return {
+              "@type": "Offer",
+              ...(minPrice !== undefined
+                ? {
+                    "priceSpecification": {
+                      "@type": "PriceSpecification",
+                      "minPrice": minPrice,
+                      "priceCurrency": "USD",
+                    },
+                  }
+                : {}),
+              "itemOffered": {
+                "@type": "Service",
+                "name": s.name,
+                "description": s.shortDescription || s.description,
+                "url": `https://www.sierrafishandpets.com/services/${s.slug}`,
+              },
+            };
+          }),
         }
       }
     ]

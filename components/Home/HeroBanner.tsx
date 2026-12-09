@@ -114,95 +114,91 @@ export default function HeroBanner() {
                     sizes="(max-width: 1024px) 100vw, 100vw"
                     className="object-cover select-none"
                   />
-
-                  {/* Content */}
-                  <div className="absolute inset-0 flex items-center">
-                    <div className="w-[100%] max-w-[1600px] mx-auto px-4 md:px-6">
-                      <div className="max-w-2xl">
-                        {/* Pill Badge */}
-                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#007CFF]/30 bg-[#E8F3FF] text-[#007CFF] text-sm font-bold mb-6 select-none">
-                          <Bot className="w-4 h-4 text-[#007CFF]" />
-                          {index === 0 ? (
-                            <h1>Sierra Fish &amp; Pets: Renton&apos;s Premier Local Pet Store &amp; Custom Aquarium Specialists</h1>
-                          ) : (
-                            <span>Sierra Fish &amp; Pets: Renton&apos;s Premier Local Pet Store &amp; Custom Aquarium Specialists</span>
-                          )}
-                          <Heart className="w-3.5 h-3.5 text-[#007CFF]" />
-                        </div>
-
-                        {/* Main Heading */}
-                        <p className="mb-6 text-5xl sm:text-6xl md:text-[68px] lg:text-[76px] font-extrabold tracking-tight text-[#032B53] leading-[1.05]">
-                          Happy Pets, <br />
-                          <span className="inline-flex items-center gap-2">
-                            Happy Life
-                            <PawPrint className="w-10 h-10 md:w-14 md:h-14 text-[#007CFF] fill-[#007CFF] shrink-0" />
-                          </span>
-                        </p>
-
-                        {/* Subheading */}
-                        <p className="mb-8 text-base sm:text-lg font-medium text-slate-500 max-w-lg leading-relaxed">
-                          Premium food, toys, and supplies{" "}
-                          <br className="hidden sm:inline" />
-                          for fish, cats, dogs, birds & more.
-                        </p>
-
-                        {/* Features */}
-                        <div className="flex flex-wrap items-center gap-6 sm:gap-8 mb-10">
-                          {/* Premium Quality */}
-                          <div className="flex items-center gap-3">
-                            <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#007CFF] text-white shrink-0 shadow-sm">
-                              <Award className="w-6 h-6" />
-                            </div>
-                            <div className="text-[#032B53] font-bold text-sm md:text-base leading-tight">
-                              Premium <br /> Quality
-                            </div>
-                          </div>
-
-                          {/* Fast Delivery */}
-                          <div className="flex items-center gap-3">
-                            <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#007CFF] text-white shrink-0 shadow-sm">
-                              <Truck className="w-6 h-6" />
-                            </div>
-                            <div className="text-[#032B53] font-bold text-sm md:text-base leading-tight">
-                              Fast <br /> Delivery
-                            </div>
-                          </div>
-
-                          {/* Secure Payments */}
-                          <div className="flex items-center gap-3">
-                            <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#007CFF] text-white shrink-0 shadow-sm">
-                              <ShieldCheck className="w-6 h-6" />
-                            </div>
-                            <div className="text-[#032B53] font-bold text-sm md:text-base leading-tight">
-                              Secure <br /> Payments
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Action Buttons */}
-                        <div className="flex flex-wrap items-center gap-6 sm:gap-8">
-                          <Link
-                            href="/shop"
-                            className="inline-flex items-center justify-center rounded-2xl bg-[#007CFF] hover:bg-[#0066CC] text-white px-8 py-4 text-base font-bold shadow-lg transition-all duration-200 hover:scale-[1.03] active:scale-95 gap-2"
-                          >
-                            Shop Now
-                            <ArrowRight className="w-5 h-5 text-white" />
-                          </Link>
-                          <Link
-                            href="/shop"
-                            className="inline-flex items-center justify-center text-[#007CFF] hover:text-[#0066CC] text-base font-bold transition-all duration-200 gap-2 hover:translate-x-1"
-                          >
-                            Explore Categories
-                            <ArrowRight className="w-5 h-5" />
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </CarouselItem>
             ))}
           </CarouselContent>
+
+          {/* Single Hero Content Overlay (deduplicated from carousel slides) */}
+          <div className="pointer-events-none absolute inset-0 z-10 flex items-center">
+            <div className="w-[100%] max-w-[1600px] mx-auto px-4 md:px-6">
+              <div className="max-w-2xl pointer-events-auto">
+                {/* Pill Badge */}
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#007CFF]/30 bg-[#E8F3FF] text-[#007CFF] text-sm font-bold mb-6 select-none">
+                  <Bot className="w-4 h-4 text-[#007CFF]" />
+                  <h1>Sierra Fish &amp; Pets: Renton&apos;s Premier Local Pet Store &amp; Custom Aquarium Specialists</h1>
+                  <Heart className="w-3.5 h-3.5 text-[#007CFF]" />
+                </div>
+
+                {/* Main Heading */}
+                <p className="mb-6 text-5xl sm:text-6xl md:text-[68px] lg:text-[76px] font-extrabold tracking-tight text-[#032B53] leading-[1.05]">
+                  Happy Pets, <br />
+                  <span className="inline-flex items-center gap-2">
+                    Happy Life
+                    <PawPrint className="w-10 h-10 md:w-14 md:h-14 text-[#007CFF] fill-[#007CFF] shrink-0" />
+                  </span>
+                </p>
+
+                {/* Subheading */}
+                <p className="mb-8 text-base sm:text-lg font-medium text-slate-500 max-w-lg leading-relaxed">
+                  Premium food, toys, and supplies{" "}
+                  <br className="hidden sm:inline" />
+                  for fish, cats, dogs, birds & more.
+                </p>
+
+                {/* Features */}
+                <div className="flex flex-wrap items-center gap-6 sm:gap-8 mb-10">
+                  {/* Premium Quality */}
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#007CFF] text-white shrink-0 shadow-sm">
+                      <Award className="w-6 h-6" />
+                    </div>
+                    <div className="text-[#032B53] font-bold text-sm md:text-base leading-tight">
+                      Premium <br /> Quality
+                    </div>
+                  </div>
+
+                  {/* Fast Delivery */}
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#007CFF] text-white shrink-0 shadow-sm">
+                      <Truck className="w-6 h-6" />
+                    </div>
+                    <div className="text-[#032B53] font-bold text-sm md:text-base leading-tight">
+                      Fast <br /> Delivery
+                    </div>
+                  </div>
+
+                  {/* Secure Payments */}
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#007CFF] text-white shrink-0 shadow-sm">
+                      <ShieldCheck className="w-6 h-6" />
+                    </div>
+                    <div className="text-[#032B53] font-bold text-sm md:text-base leading-tight">
+                      Secure <br /> Payments
+                    </div>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex flex-wrap items-center gap-6 sm:gap-8">
+                  <Link
+                    href="/shop"
+                    className="inline-flex items-center justify-center rounded-2xl bg-[#007CFF] hover:bg-[#0066CC] text-white px-8 py-4 text-base font-bold shadow-lg transition-all duration-200 hover:scale-[1.03] active:scale-95 gap-2"
+                  >
+                    Shop Now
+                    <ArrowRight className="w-5 h-5 text-white" />
+                  </Link>
+                  <Link
+                    href="/shop"
+                    className="inline-flex items-center justify-center text-[#007CFF] hover:text-[#0066CC] text-base font-bold transition-all duration-200 gap-2 hover:translate-x-1"
+                  >
+                    Explore Categories
+                    <ArrowRight className="w-5 h-5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
 
           {/* Translucent premium navigation controls with brand hover theme */}
           <CarouselPrevious className="absolute left-4 md:left-6 top-1/2 -translate-y-1/2 bg-black/20 hover:bg-[#005AA9] border-none text-white hover:text-white backdrop-blur-sm h-11 w-11 rounded-full transition-all focus:ring-0 active:scale-95" />

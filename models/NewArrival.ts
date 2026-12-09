@@ -7,6 +7,7 @@ export interface INewArrival extends Document {
   category: string;
   subcategory?: string;
   breed: string;
+  scientificName?: string;
   gender: string;
   age: string;
   size: string;
@@ -37,6 +38,7 @@ const newArrivalSchema = new Schema<INewArrival>(
     category: { type: String, required: true, index: true },
     subcategory: { type: String, default: "" },
     breed: { type: String, required: true },
+    scientificName: { type: String, default: "" },
     gender: { type: String, default: "Unknown" },
     age: { type: String, default: "Unknown" },
     size: { type: String, default: "Medium" },

@@ -82,6 +82,22 @@ function ShopPageContent({ initialCategory, initialSubcategory }: ShopPageClient
     (state) => state.filters,
   );
 
+  // Mark empty filtered shop states as noindex for crawlers
+  useEffect(() => {
+    if (isLoadingProducts) return;
+    let robotsMeta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
+    if (products.length === 0) {
+      if (!robotsMeta) {
+        robotsMeta = document.createElement("meta");
+        robotsMeta.name = "robots";
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.content = "noindex, follow";
+    } else if (robotsMeta && robotsMeta.content === "noindex, follow") {
+      robotsMeta.content = "index, follow";
+    }
+  }, [isLoadingProducts, products.length]);
+
   // Dynamic client head tag updates (title, description, keywords) based on category
   useEffect(() => {
     const meta = getCategoryMetadata(selectedCategory);
@@ -585,15 +601,23 @@ function ShopPageContent({ initialCategory, initialSubcategory }: ShopPageClient
           <div className="col-span-full md:col-span-9">
             <div className="flex justify-between items-center mb-6">
               <p className="text-[12px] text-slate-500">
-                Showing{" "}
-                <span className="font-semibold text-slate-800">
-                  {startIndex}–{endIndex}
-                </span>{" "}
-                of{" "}
-                <span className="font-semibold text-slate-800">
-                  {totalCount}
-                </span>{" "}
-                products
+                {isLoadingProducts ? (
+                  <span>Loading products...</span>
+                ) : totalCount > 0 ? (
+                  <>
+                    Showing{" "}
+                    <span className="font-semibold text-slate-800">
+                      {startIndex}–{endIndex}
+                    </span>{" "}
+                    of{" "}
+                    <span className="font-semibold text-slate-800">
+                      {totalCount}
+                    </span>{" "}
+                    products
+                  </>
+                ) : (
+                  <span>No matching products</span>
+                )}
               </p>
               <div className="relative">
                 <button
@@ -632,12 +656,13 @@ function ShopPageContent({ initialCategory, initialSubcategory }: ShopPageClient
             </div>
 
             <div className="relative">
-              {isLoadingProducts && (
-                <div className="absolute inset-0 bg-white/70 backdrop-blur-[1px] flex items-center justify-center min-h-[400px] z-10 rounded-3xl transition-all duration-200">
+              {isLoadingProducts ? (
+                <div className="bg-white/70 backdrop-blur-[1px] flex items-center justify-center min-h-[400px] rounded-3xl transition-all duration-200">
                   <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#005AA9]"></div>
                 </div>
+              ) : (
+                <ProductGrid products={products} />
               )}
-              <ProductGrid products={products} />
             </div>
 
             {/* Pagination Controls */}
