@@ -4,9 +4,17 @@ import servicesData from "@/data/services.json";
 import brandsData from "@/data/brands.json";
 import sierraEduData from "@/data/sierraedu.json";
 import { SERVICE_AREAS } from "@/data/serviceAreas";
+import { connectDB } from "@/lib/mongodb";
+import ProductModel from "@/models/Product";
+import CategoryModel from "@/models/Category";
+import BlogModel from "@/models/Blog";
+import BrandModel from "@/models/Brand";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.sierrafishandpets.com";
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.sierrafishandpets.com";
 
   // 1. Core Static Pages
   const staticPages: MetadataRoute.Sitemap = [
@@ -69,6 +77,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.75,
+    },
+    {
+      url: `${baseUrl}/services/aquarium/aquarium-philosophy`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
       url: `${baseUrl}/contact-us`,
@@ -149,6 +163,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.75,
     },
     {
+      url: `${baseUrl}/services/dog-adoption/dogs`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/service-areas`,
       lastModified: new Date(),
       changeFrequency: "weekly",
@@ -174,10 +194,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // 2. Blog Posts Dynamic Routes
-  const blogRoutes: MetadataRoute.Sitemap = blogsData
-    .filter((post) => post.status !== "draft" && post.slug)
-    .map((post) => {
+  // Fetch dynamic DB entries with safe fallback
+  let dbProducts: any[] = [];
+  let dbCategories: any[] = [];
+  let dbBlogs: any[] = [];
+  let dbBrands: any[] = [];
+
+  try {
+    await connectDB();
+    [dbProducts, dbCategories, dbBlogs, dbBrands] = await Promise.all([
+      ProductModel.find({}, { id: 1, updatedAt: 1, createdAt: 1 }).lean(),
+      CategoryModel.find({}, { slug: 1, subcategories: 1 }).lean(),
+      BlogModel.find(
+        { status: { $ne: "draft" } },
+        { slug: 1, categorySlug: 1, updatedAt: 1, publishedAt: 1 }
+      ).lean(),
+      BrandModel.find({}, { slug: 1 }).lean(),
+    ]);
+  } catch (err) {
+    console.warn("Sitemap DB fetch fallback to static data:", err);
+  }
+
+  // 2. Blog Posts Dynamic Routes (DB + static JSON merged)
+  const mergedBlogs = dbBlogs.length > 0 ? dbBlogs : blogsData;
+  const blogRoutes: MetadataRoute.Sitemap = mergedBlogs
+    .filter((post: any) => post.status !== "draft" && post.slug)
+    .map((post: any) => {
       let lastModDate: Date;
       try {
         lastModDate = new Date(post.updatedAt || post.publishedAt || Date.now());
@@ -197,47 +239,119 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
 
   // 3. Blog Category Routes
-  const staticBlogCategories = ["dog", "cat", "bird", "aquatic", "small-animal", "reptile"];
-  const dynamicBlogCategories = blogsData
-    .map((p) => p.categorySlug)
-    .filter((slug): slug is string => Boolean(slug) && slug !== "all");
-  const blogCategorySlugs = Array.from(new Set([...staticBlogCategories, ...dynamicBlogCategories]));
+  const staticBlogCategories = [
+    "dog",
+    "cat",
+    "bird",
+    "aquatic",
+    "small-animal",
+    "reptile",
+  ];
+  const dynamicBlogCategories = mergedBlogs
+    .map((p: any) => p.categorySlug)
+    .filter((slug: any): slug is string => Boolean(slug) && slug !== "all");
+  const blogCategorySlugs = Array.from(
+    new Set([...staticBlogCategories, ...dynamicBlogCategories])
+  );
 
-  const blogCategoryRoutes: MetadataRoute.Sitemap = blogCategorySlugs.map((category) => ({
-    url: `${baseUrl}/blogs/category/${category}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.75,
-  }));
+  const blogCategoryRoutes: MetadataRoute.Sitemap = blogCategorySlugs.map(
+    (category) => ({
+      url: `${baseUrl}/blogs/category/${category}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.75,
+    })
+  );
 
-  // 4. Shop Category Routes
-  const shopCategorySlugs = ["dog", "cat", "bird", "aquatic", "small-animal", "reptile"];
-  const shopCategoryRoutes: MetadataRoute.Sitemap = shopCategorySlugs.map((cat) => ({
-    url: `${baseUrl}/shop/${cat}`,
-    lastModified: new Date(),
-    changeFrequency: "daily" as const,
-    priority: 0.8,
-  }));
+  // 4. Shop Category & Subcategory Routes
+  const staticShopCategories = [
+    "dog",
+    "cat",
+    "bird",
+    "aquatic",
+    "small-animal",
+    "reptile",
+  ];
+  const dbCatSlugs = dbCategories
+    .map((c: any) => c.slug)
+    .filter((s: any): s is string => Boolean(s));
+  const shopCategorySlugs = Array.from(
+    new Set([...staticShopCategories, ...dbCatSlugs])
+  );
 
-  // 5. Brands Detail & Category Routes
-  const brandRoutes: MetadataRoute.Sitemap = brandsData
-    .filter((b) => b.slug)
-    .map((brand) => ({
+  const shopCategoryRoutes: MetadataRoute.Sitemap = shopCategorySlugs.map(
+    (cat) => ({
+      url: `${baseUrl}/shop/${cat}`,
+      lastModified: new Date(),
+      changeFrequency: "daily" as const,
+      priority: 0.8,
+    })
+  );
+
+  const shopSubcategoryRoutes: MetadataRoute.Sitemap = [];
+  for (const cat of dbCategories) {
+    if (!cat.slug || !Array.isArray(cat.subcategories)) continue;
+    for (const sub of cat.subcategories) {
+      if (sub.slug && sub.isActive !== false) {
+        shopSubcategoryRoutes.push({
+          url: `${baseUrl}/shop/${cat.slug}/${sub.slug}`,
+          lastModified: new Date(),
+          changeFrequency: "daily" as const,
+          priority: 0.75,
+        });
+      }
+    }
+  }
+
+  // 5. Product Detail Routes
+  const productRoutes: MetadataRoute.Sitemap = dbProducts
+    .filter((p: any) => p.id)
+    .map((p: any) => {
+      let lastMod: Date;
+      try {
+        lastMod = new Date(p.updatedAt || p.createdAt || Date.now());
+        if (isNaN(lastMod.getTime())) lastMod = new Date();
+      } catch {
+        lastMod = new Date();
+      }
+      return {
+        url: `${baseUrl}/product/${p.id}`,
+        lastModified: lastMod,
+        changeFrequency: "weekly" as const,
+        priority: 0.7,
+      };
+    });
+
+  // 6. Brands Detail & Category Routes
+  const mergedBrands = dbBrands.length > 0 ? dbBrands : brandsData;
+  const brandRoutes: MetadataRoute.Sitemap = mergedBrands
+    .filter((b: any) => b.slug)
+    .map((brand: any) => ({
       url: `${baseUrl}/brands/${brand.slug}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.75,
     }));
 
-  const brandCategories = ["dog", "cat", "bird", "fish", "aquatic", "small-animal", "reptile"];
-  const brandCategoryRoutes: MetadataRoute.Sitemap = brandCategories.map((cat) => ({
-    url: `${baseUrl}/brands/category/${cat}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.75,
-  }));
+  const brandCategories = [
+    "dog",
+    "cat",
+    "bird",
+    "fish",
+    "aquatic",
+    "small-animal",
+    "reptile",
+  ];
+  const brandCategoryRoutes: MetadataRoute.Sitemap = brandCategories.map(
+    (cat) => ({
+      url: `${baseUrl}/brands/category/${cat}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.75,
+    })
+  );
 
-  // 6. Arrivals Category Routes
+  // 7. Arrivals Category Routes
   const arrivalCategories = [
     "all",
     "freshwater",
@@ -250,14 +364,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "dogs",
     "cats",
   ];
-  const arrivalCategoryRoutes: MetadataRoute.Sitemap = arrivalCategories.map((cat) => ({
-    url: `${baseUrl}/arrivals/${cat}`,
-    lastModified: new Date(),
-    changeFrequency: "daily" as const,
-    priority: 0.8,
-  }));
+  const arrivalCategoryRoutes: MetadataRoute.Sitemap = arrivalCategories.map(
+    (cat) => ({
+      url: `${baseUrl}/arrivals/${cat}`,
+      lastModified: new Date(),
+      changeFrequency: "daily" as const,
+      priority: 0.8,
+    })
+  );
 
-  // 7. Education / Sierra Edu Guide Routes
+  // 8. Education / Sierra Edu Guide Routes
   const educationRoutes: MetadataRoute.Sitemap = sierraEduData
     .filter((item) => item.slug)
     .map((item) => ({
@@ -267,16 +383,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-  // 8. Gallery Category Routes
-  const galleryCategories = ["store", "dog-cat", "fish", "reptile", "bird", "small-pet"];
-  const galleryCategoryRoutes: MetadataRoute.Sitemap = galleryCategories.map((cat) => ({
-    url: `${baseUrl}/gallery/category/${cat}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.65,
-  }));
+  // 9. Gallery Category Routes
+  const galleryCategories = [
+    "store",
+    "dog-cat",
+    "fish",
+    "reptile",
+    "bird",
+    "small-pet",
+  ];
+  const galleryCategoryRoutes: MetadataRoute.Sitemap = galleryCategories.map(
+    (cat) => ({
+      url: `${baseUrl}/gallery/category/${cat}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.65,
+    })
+  );
 
-  // 9. In-store & Aquarium Services Routes
+  // 10. In-store & Aquarium Services Routes
   const inStoreServices = servicesData
     .filter((s) => s.slug && s.category === "in-store")
     .map((s) => ({
@@ -300,21 +425,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.75,
     }));
 
-  // 10. Service Areas Local Landing Pages
-  const serviceAreaRoutes: MetadataRoute.Sitemap = [
-    ...SERVICE_AREAS.map((area) => ({
+  // 11. Service Areas Local Landing Pages
+  const serviceAreaRoutes: MetadataRoute.Sitemap = SERVICE_AREAS.map(
+    (area) => ({
       url: `${baseUrl}/service-areas/${area.slug}`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.85,
-    })),
-  ];
+    })
+  );
 
-  return [
+  // Deduplicate by URL
+  const allEntries = [
     ...staticPages,
     ...blogRoutes,
     ...blogCategoryRoutes,
     ...shopCategoryRoutes,
+    ...shopSubcategoryRoutes,
+    ...productRoutes,
     ...brandRoutes,
     ...brandCategoryRoutes,
     ...arrivalCategoryRoutes,
@@ -324,4 +452,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...aquariumServices,
     ...serviceAreaRoutes,
   ];
+
+  const uniqueMap = new Map<string, MetadataRoute.Sitemap[number]>();
+  for (const entry of allEntries) {
+    if (!uniqueMap.has(entry.url)) {
+      uniqueMap.set(entry.url, entry);
+    }
+  }
+
+  return Array.from(uniqueMap.values());
 }
