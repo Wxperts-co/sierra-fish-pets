@@ -1,42 +1,44 @@
-"use client";
+import { redirect } from "next/navigation";
+import type { Metadata } from "next";
 
-import { useEffect, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-
-function SierraEduRedirectContent() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-
-  useEffect(() => {
-    const slug = searchParams?.get("slug");
-    const category = searchParams?.get("category");
-
-    if (slug) {
-      router.replace(`/education/${slug}`);
-    } else if (category) {
-      router.replace(`/education?category=${category}`);
-    } else {
-      router.replace("/education");
-    }
-  }, [router, searchParams]);
-
-  return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="text-slate-400 text-sm font-medium">Redirecting to Education...</div>
-    </div>
-  );
+interface SierraEduPageProps {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-export default function SierraEduRedirectPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex items-center justify-center">
-          <div className="text-slate-400 text-sm font-medium">Loading…</div>
-        </div>
-      }
-    >
-      <SierraEduRedirectContent />
-    </Suspense>
-  );
+export async function generateMetadata({
+  searchParams,
+}: SierraEduPageProps): Promise<Metadata> {
+  const sParams = await searchParams;
+  const slugRaw = sParams?.slug;
+  const slug = Array.isArray(slugRaw) ? slugRaw[0] : slugRaw;
+
+  return {
+    alternates: {
+      canonical: slug
+        ? `https://www.sierrafishandpets.com/education/${slug}`
+        : "https://www.sierrafishandpets.com/education",
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+  };
+}
+
+export default async function SierraEduRedirectPage({
+  searchParams,
+}: SierraEduPageProps) {
+  const sParams = await searchParams;
+  const slugRaw = sParams?.slug;
+  const categoryRaw = sParams?.category;
+  const slug = Array.isArray(slugRaw) ? slugRaw[0] : slugRaw;
+  const category = Array.isArray(categoryRaw) ? categoryRaw[0] : categoryRaw;
+
+  if (slug) {
+    redirect(`/education/${slug}`);
+  }
+  if (category) {
+    redirect(`/education?category=${encodeURIComponent(category)}`);
+  }
+  redirect("/education");
 }

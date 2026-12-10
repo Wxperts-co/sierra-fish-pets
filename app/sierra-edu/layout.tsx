@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     canonical: "https://www.sierrafishandpets.com/education",
   },
   robots: {
-    index: false,
+    index: true,
     follow: true,
   },
 };
