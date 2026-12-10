@@ -1,0 +1,433 @@
+{
+  "products": [
+    {
+      "id": "magiccube-24-gallon",
+      "name": "24 Gallon",
+      "category": "Reptile Enclosures",
+      "collection": "MagicCube Collection",
+      "dimensions": "18 × 18 × 18 in",
+      "dimensions_unit": "inches",
+      "capacity_gallons": 24,
+      "available_colors": [
+        "Ultimate Black",
+        "Bloom Pink",
+        "Royal Purple",
+        "Earthy Green",
+        "Dart Blue"
+      ],
+      "wholesale_price_usd": {
+        "black": 118,
+        "color": 125
+      },
+      "msrp_usd": {
+        "black": 169.99,
+        "color": 179.99
+      },
+      "margin_percent": {
+        "black": 31,
+        "color": 31
+      },
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/24-gallon-reptile-enclosures-18x18x18-with-lock-perfect-for-beginner-bottom-not-leakproof-9527371.jpg?v=1788501260",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 1",
+      "shipping": "Shipped door to door",
+      "minimum_order_quantity": 10,
+      "notes": "Mixed SKU; minimum 10 pieces across sizes and colors. MAP applies to online sales."
+    },
+    {
+      "id": "magiccube-33-gallon",
+      "name": "33 Gallon",
+      "category": "Reptile Enclosures",
+      "collection": "MagicCube Collection",
+      "dimensions": "24 × 18 × 18 in",
+      "dimensions_unit": "inches",
+      "capacity_gallons": 33,
+      "available_colors": [
+        "Ultimate Black",
+        "Bloom Pink",
+        "Royal Purple",
+        "Earthy Green",
+        "Dart Blue"
+      ],
+      "wholesale_price_usd": {
+        "black": 135,
+        "color": 140
+      },
+      "msrp_usd": {
+        "black": 199.99,
+        "color": 219.99
+      },
+      "margin_percent": {
+        "black": 32,
+        "color": 36
+      },
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/33-gallon-magiccube-reptile-enclosure-24-18-18-in-6815679.jpg?v=1794903853",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 1",
+      "shipping": "Shipped door to door",
+      "minimum_order_quantity": 10,
+      "notes": "Mixed SKU; minimum 10 pieces across sizes and colors. MAP applies to online sales."
+    },
+    {
+      "id": "repmac-50-gallon",
+      "name": "50 Gallon",
+      "category": "Reptile Enclosures",
+      "collection": "REPMAC Collection",
+      "dimensions": "36 × 18 × 18 in",
+      "dimensions_unit": "inches",
+      "capacity_gallons": 50,
+      "available_colors": [
+        "Ultimate Black",
+        "Bloom Pink",
+        "Royal Purple",
+        "Earthy Green",
+        "Dart Blue"
+      ],
+      "wholesale_price_usd": {
+        "black": 160,
+        "color": 165
+      },
+      "msrp_usd": {
+        "black": 229.99,
+        "color": 239.99
+      },
+      "margin_percent": {
+        "black": 30,
+        "color": 31
+      },
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/50-gallon-leopard-gecko-crested-gecko-enclosure-36x18x18-4892453.jpg?v=1788501263",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 1",
+      "shipping": "Shipped door to door",
+      "minimum_order_quantity": 10,
+      "notes": "Mixed SKU; minimum 10 pieces across sizes and colors. MAP applies to online sales."
+    },
+    {
+      "id": "repmac-85-gallon",
+      "name": "85 Gallon",
+      "category": "Reptile Enclosures",
+      "collection": "REPMAC Collection",
+      "dimensions": "48 × 24 × 18 in",
+      "dimensions_unit": "inches",
+      "capacity_gallons": 85,
+      "available_colors": [
+        "Ultimate Black",
+        "Bloom Pink",
+        "Royal Purple",
+        "Earthy Green",
+        "Dart Blue"
+      ],
+      "wholesale_price_usd": {
+        "black": 180,
+        "color": 190
+      },
+      "msrp_usd": {
+        "black": 309.99,
+        "color": 319.99
+      },
+      "margin_percent": {
+        "black": 42,
+        "color": 41
+      },
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/85-gallon-snake-enclosure-48x24x18-ball-python-tank-9483731.jpg?v=1788501257",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 1",
+      "shipping": "Shipped door to door",
+      "minimum_order_quantity": 10,
+      "notes": "Mixed SKU; minimum 10 pieces across sizes and colors. MAP applies to online sales."
+    },
+    {
+      "id": "repmac-120-gallon",
+      "name": "120 Gallon",
+      "category": "Reptile Enclosures",
+      "collection": "REPMAC Collection",
+      "dimensions": "48 × 24 × 24 in",
+      "dimensions_unit": "inches",
+      "capacity_gallons": 120,
+      "available_colors": [
+        "Ultimate Black",
+        "Bloom Pink",
+        "Royal Purple",
+        "Earthy Green",
+        "Dart Blue"
+      ],
+      "wholesale_price_usd": {
+        "black": 225,
+        "color": 235
+      },
+      "msrp_usd": {
+        "black": 359.99,
+        "color": 369.99
+      },
+      "margin_percent": {
+        "black": 37,
+        "color": 36
+      },
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/120-gallon-reptile-enclosure-ideal-for-ball-pythons-bearded-dragons-6239420.jpg?v=1788501264",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 1",
+      "shipping": "Shipped door to door",
+      "minimum_order_quantity": 10,
+      "notes": "Mixed SKU; minimum 10 pieces across sizes and colors. MAP applies to online sales."
+    },
+    {
+      "id": "repmac-48-inch-spacer-cabinet",
+      "name": "48\" length spacer cabinet",
+      "category": "Stackers & Cabinets",
+      "collection": "REPMAC",
+      "compatibility": "REPMAC",
+      "wholesale_price_usd": 115,
+      "msrp_usd": 169.99,
+      "margin_percent": 32,
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/48-spacer-cabinet-for-12085-gallon-reptile-enclosures-8617869.jpg?v=1788501256",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 2",
+      "shipping": "Shipped door to door",
+      "minimum_order_quantity": 10,
+      "notes": "Cabinet spacer; 48-inch length. REPMAC and MagicCube parts are not interchangeable."
+    },
+    {
+      "id": "repmac-36-inch-spacer-cabinet",
+      "name": "36\" length spacer cabinet",
+      "category": "Stackers & Cabinets",
+      "collection": "REPMAC",
+      "compatibility": "REPMAC",
+      "wholesale_price_usd": 95,
+      "msrp_usd": 139.99,
+      "margin_percent": 32,
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/36-spacer-cabinet-for-50-gallon-reptile-tanks-7545314.jpg?v=1788501256",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 2",
+      "shipping": "Shipped door to door",
+      "minimum_order_quantity": 10,
+      "notes": "Cabinet spacer; 36-inch length. REPMAC and MagicCube parts are not interchangeable."
+    },
+    {
+      "id": "repmac-10-inch-stacker",
+      "name": "10\" Stacker",
+      "category": "Stackers & Cabinets",
+      "collection": "REPMAC",
+      "compatibility": "REPMAC",
+      "wholesale_price_usd": 22,
+      "msrp_usd": 31.99,
+      "margin_percent": 31,
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/v2-10-stackersspacers-only-for-all-repmac-collection-2800080.jpg?v=1788501257",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 2",
+      "shipping": "Shipped door to door",
+      "minimum_order_quantity": 10,
+      "notes": "REPMAC-compatible 10-inch stacker. REPMAC and MagicCube parts are not interchangeable."
+    },
+    {
+      "id": "repmac-3-inch-stacker",
+      "name": "3\" Stacker",
+      "category": "Stackers & Cabinets",
+      "collection": "REPMAC",
+      "compatibility": "REPMAC",
+      "wholesale_price_usd": 19,
+      "msrp_usd": 26.99,
+      "margin_percent": 30,
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/3-stacker-3303713.png?v=1788501248",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 2",
+      "shipping": "Shipped door to door",
+      "minimum_order_quantity": 10,
+      "notes": "REPMAC-compatible 3-inch stacker. REPMAC and MagicCube parts are not interchangeable."
+    },
+    {
+      "id": "repmac-extension-kit",
+      "name": "Extension Kit",
+      "category": "Stackers & Cabinets",
+      "collection": "REPMAC",
+      "compatibility": "REPMAC",
+      "wholesale_price_usd": 20,
+      "msrp_usd": 31.99,
+      "margin_percent": 37,
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/extension-kit-connect-repmac-enclosures-side-by-side-phailozoo-1084633.png?v=1788501251",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 2",
+      "shipping": "Shipped door to door",
+      "minimum_order_quantity": 10,
+      "notes": "Extension kit for REPMAC collection. REPMAC and MagicCube parts are not interchangeable."
+    },
+    {
+      "id": "magiccube-10-inch-stacker",
+      "name": "10\" Stacker",
+      "category": "Stackers & Cabinets",
+      "collection": "MAGICCUBE",
+      "compatibility": "MAGICCUBE",
+      "wholesale_price_usd": 20,
+      "msrp_usd": 29.99,
+      "margin_percent": 33,
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/3-stacker-for-magic-cube-collection-tanks-9438927.jpg?v=1794986534",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 2",
+      "shipping": "Shipped door to door",
+      "minimum_order_quantity": 10,
+      "notes": "MagicCube-compatible 10-inch stacker. REPMAC and MagicCube parts are not interchangeable."
+    },
+    {
+      "id": "magiccube-3-inch-stacker",
+      "name": "3\" Stacker",
+      "category": "Stackers & Cabinets",
+      "collection": "MAGICCUBE",
+      "compatibility": "MAGICCUBE",
+      "wholesale_price_usd": 18,
+      "msrp_usd": 25.99,
+      "margin_percent": 31,
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/3-stacker-for-magic-cube-collection-tanks-9438927.jpg?v=1794986534",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 2",
+      "shipping": "Shipped door to door",
+      "minimum_order_quantity": 10,
+      "notes": "MagicCube-compatible 3-inch stacker. REPMAC and MagicCube parts are not interchangeable."
+    },
+    {
+      "id": "reptile-enclosure-fan",
+      "name": "Reptile Enclosure Fan",
+      "category": "Stackers & Cabinets",
+      "collection": "Accessory · US Warehouse",
+      "compatibility": "Accessory · US Warehouse",
+      "wholesale_price_usd": 28,
+      "msrp_usd": 34.99,
+      "margin_percent": 20,
+      "image": "images/reptile-enclosure-fan.jpeg",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 2",
+      "shipping": "Ships with enclosure orders",
+      "minimum_order_quantity": null,
+      "notes": "Ships with enclosure orders; US warehouse accessory."
+    },
+    {
+      "id": "pinky-small",
+      "name": "Pinky Small",
+      "category": "Freeze-Dried Mice",
+      "product_type": "Freeze-Dried Mice",
+      "weight_range": "1–3 g",
+      "units_per_box": 60,
+      "wholesale_price_usd": 27,
+      "msrp_usd": 42,
+      "margin_percent": 36,
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/freeze-dried-feeder-rodents-for-reptiles-6358823.jpg?v=1788501255",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 3",
+      "warehouse": "US warehouse",
+      "minimum_order_quantity": 20,
+      "notes": "Mixed SKU; minimum 20 pieces across sizes. MAP applies to online sales."
+    },
+    {
+      "id": "pinky-large",
+      "name": "Pinky Large",
+      "category": "Freeze-Dried Mice",
+      "product_type": "Freeze-Dried Mice",
+      "weight_range": "3–4 g",
+      "units_per_box": 40,
+      "wholesale_price_usd": 27,
+      "msrp_usd": 42,
+      "margin_percent": 36,
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/freeze-dried-feeder-rodents-for-reptiles-6358823.jpg?v=1788501255",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 3",
+      "warehouse": "US warehouse",
+      "minimum_order_quantity": 20,
+      "notes": "Mixed SKU; minimum 20 pieces across sizes. MAP applies to online sales."
+    },
+    {
+      "id": "fuzzy",
+      "name": "Fuzzy",
+      "category": "Freeze-Dried Mice",
+      "product_type": "Freeze-Dried Mice",
+      "weight_range": "4–6 g",
+      "units_per_box": 40,
+      "wholesale_price_usd": 29,
+      "msrp_usd": 49,
+      "margin_percent": 41,
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/freeze-dried-feeder-rodents-for-reptiles-2675770.jpg?v=1788501255",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 3",
+      "warehouse": "US warehouse",
+      "minimum_order_quantity": 20,
+      "notes": "Mixed SKU; minimum 20 pieces across sizes. MAP applies to online sales."
+    },
+    {
+      "id": "small",
+      "name": "Small",
+      "category": "Freeze-Dried Mice",
+      "product_type": "Freeze-Dried Mice",
+      "weight_range": "7–12 g",
+      "units_per_box": 20,
+      "wholesale_price_usd": 29,
+      "msrp_usd": 49,
+      "margin_percent": 41,
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/freeze-dried-feeder-rodents-for-reptiles-5296866.jpg?v=1788501256",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 3",
+      "warehouse": "US warehouse",
+      "minimum_order_quantity": 20,
+      "notes": "Mixed SKU; minimum 20 pieces across sizes. MAP applies to online sales."
+    },
+    {
+      "id": "medium",
+      "name": "Medium",
+      "category": "Freeze-Dried Mice",
+      "product_type": "Freeze-Dried Mice",
+      "weight_range": "13–17 g",
+      "units_per_box": 20,
+      "wholesale_price_usd": 33,
+      "msrp_usd": 53,
+      "margin_percent": 38,
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/freeze-dried-feeder-rodents-for-reptiles-3865513.jpg?v=1788501255",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 3",
+      "warehouse": "US warehouse",
+      "minimum_order_quantity": 20,
+      "notes": "Mixed SKU; minimum 20 pieces across sizes. MAP applies to online sales."
+    },
+    {
+      "id": "large",
+      "name": "Large",
+      "category": "Freeze-Dried Mice",
+      "product_type": "Freeze-Dried Mice",
+      "weight_range": "18–25 g",
+      "units_per_box": 20,
+      "wholesale_price_usd": 37,
+      "msrp_usd": 59,
+      "margin_percent": 37,
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/freeze-dried-feeder-rodents-for-reptiles-3591072.jpg?v=1788501256",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 3",
+      "warehouse": "US warehouse",
+      "minimum_order_quantity": 20,
+      "notes": "Mixed SKU; minimum 20 pieces across sizes. MAP applies to online sales."
+    },
+    {
+      "id": "large-plus",
+      "name": "Large+",
+      "category": "Freeze-Dried Mice",
+      "product_type": "Freeze-Dried Mice",
+      "weight_range": "25–30 g",
+      "units_per_box": 14,
+      "wholesale_price_usd": 31,
+      "msrp_usd": 51,
+      "margin_percent": 39,
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/freeze-dried-feeder-rodents-for-reptiles-8542150.jpg?v=1788501256",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 3",
+      "warehouse": "US warehouse",
+      "minimum_order_quantity": 20,
+      "notes": "Mixed SKU; minimum 20 pieces across sizes. MAP applies to online sales."
+    },
+    {
+      "id": "extra-large",
+      "name": "Extra Large",
+      "category": "Freeze-Dried Mice",
+      "product_type": "Freeze-Dried Mice",
+      "weight_range": "25–30 g",
+      "units_per_box": 14,
+      "wholesale_price_usd": 33,
+      "msrp_usd": 53,
+      "margin_percent": 38,
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/freeze-dried-feeder-rodents-for-reptiles-8542150.jpg?v=1788501256",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 3",
+      "warehouse": "US warehouse",
+      "minimum_order_quantity": 20,
+      "notes": "Mixed SKU; minimum 20 pieces across sizes. MAP applies to online sales."
+    },
+    {
+      "id": "jumbo",
+      "name": "Jumbo",
+      "category": "Freeze-Dried Mice",
+      "product_type": "Freeze-Dried Mice",
+      "weight_range": "30–40 g",
+      "units_per_box": 10,
+      "wholesale_price_usd": 31,
+      "msrp_usd": 49,
+      "margin_percent": 37,
+      "image": "https://cdn.shopify.com/s/files/1/0766/2669/0347/files/freeze-dried-feeder-rodents-for-reptiles-3659991.jpg?v=1788501256",
+      "image_source": "Embedded product image from supplied 2026 wholesale price list, page 3",
+      "warehouse": "US warehouse",
+      "minimum_order_quantity": 20,
+      "notes": "Mixed SKU; minimum 20 pieces across sizes. MAP applies to online sales."
+    }
+  ]
+}

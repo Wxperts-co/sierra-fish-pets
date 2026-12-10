@@ -2,7 +2,6 @@
 
 import { GridColDef, GridRenderCellParams, GridRowId } from "@mui/x-data-grid";
 import DataGrid from "../common/PersistentDataGrid";
-import Image from "next/image";
 import { Eye, Edit3, Trash2 } from "lucide-react";
 import ActionsDropdown from "../common/ActionsDropdown";
 
@@ -83,9 +82,14 @@ export default function ProductDataGrid({
       renderCell: (params: GridRenderCellParams<Product>) => (
         <div className="flex items-center gap-3">
           {params.row.images && params.row.images[0] ? (
-            <Image src={params.row.images[0]} alt={params.row.name} width={48} height={48} className="h-12 w-12 rounded-md object-cover" />
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={params.row.images[0]}
+              alt={params.row.name}
+              className="h-12 w-12 shrink-0 rounded-md object-cover bg-slate-100"
+            />
           ) : (
-            <div className="h-12 w-12 rounded-md bg-slate-100" />
+            <div className="h-12 w-12 shrink-0 rounded-md bg-slate-100" />
           )}
           <div>
             <div className="font-semibold text-slate-900">{params.row.name}</div>
