@@ -22,6 +22,7 @@ import {
   Truck,
   ShieldCheck,
   ArrowRight,
+  Gift,
 } from "lucide-react";
 
 interface Banner {
@@ -188,13 +189,25 @@ export default function HeroBanner() {
                     Shop Now
                     <ArrowRight className="w-5 h-5 text-white" />
                   </Link>
-                  <Link
-                    href="/shop"
-                    className="inline-flex items-center justify-center text-[#007CFF] hover:text-[#0066CC] text-base font-bold transition-all duration-200 gap-2 hover:translate-x-1"
+                  {/* Hidden temporarily while showing Christmas Gift Card button */}
+                  {false && (
+                    <Link
+                      href="/shop"
+                      className="inline-flex items-center justify-center text-[#007CFF] hover:text-[#0066CC] text-base font-bold transition-all duration-200 gap-2 hover:translate-x-1"
+                    >
+                      Explore Categories
+                      <ArrowRight className="w-5 h-5" />
+                    </Link>
+                  )}
+                  <a
+                    href="https://sierrafishandpets.webgiftcardsales.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-emerald-700 hover:from-red-700 hover:to-emerald-800 text-white px-7 py-4 text-base font-bold shadow-lg shadow-red-600/25 border border-amber-300/60 transition-all duration-200 hover:scale-[1.03] active:scale-95"
                   >
-                    Explore Categories
-                    <ArrowRight className="w-5 h-5" />
-                  </Link>
+                    <Gift className="w-5 h-5 text-amber-200" />
+                    <span>Purchase Gift Card</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -219,76 +232,89 @@ export default function HeroBanner() {
 
       {/* Mobile Hero Carousel */}
       {/* Mobile Hero Carousel */}
-          <section className="w-full lg:hidden px-4 pt-4 pb-2 bg-[#fafbfd]/50">
-            <Carousel
-              setApi={setMobApi}
-              opts={{
-                loop: true,
-              }}
-              className="w-full"
-            >
-              <CarouselContent className="-ml-0">
-                {activeBanners.map((banner, index) => (
-                  <CarouselItem key={banner.id} className="pl-0">
-                    <div className="relative w-full h-[260px] overflow-hidden rounded-2xl shadow-sm border border-slate-100">
+      <section className="w-full lg:hidden px-4 pt-4 pb-2 bg-[#fafbfd]/50">
+        <Carousel
+          setApi={setMobApi}
+          opts={{
+            loop: true,
+          }}
+          className="w-full"
+        >
+          <CarouselContent className="-ml-0">
+            {activeBanners.map((banner, index) => (
+              <CarouselItem key={banner.id} className="pl-0">
+                <div className="relative w-full h-[260px] overflow-hidden rounded-2xl shadow-sm border border-slate-100">
 
-                      {/* Banner Image */}
-                      <Image
-                        src={banner.image}
-                        alt={banner.title}
-                        fill
-                        priority={index === 0}
-                        loading={index === 0 ? "eager" : "lazy"}
-                        fetchPriority={index === 0 ? "high" : "auto"}
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover select-none"
-                      />
+                  {/* Banner Image */}
+                  <Image
+                    src={banner.image}
+                    alt={banner.title}
+                    fill
+                    priority={index === 0}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : "auto"}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover select-none"
+                  />
 
-                      {/* Overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/25 to-transparent" />
+                  {/* Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/25 to-transparent" />
 
-                      {/* Content */}
-                      <div className="absolute inset-0 z-10 flex items-center">
-                        <div className="max-w-[65%] px-5">
-                          <h2 className="text-white text-lg font-bold leading-tight mb-2">
-                            {banner.title}
-                          </h2>
+                  {/* Content */}
+                  <div className="absolute inset-0 z-10 flex items-center">
+                    <div className="max-w-[88%] sm:max-w-[75%] px-5">
+                      <h2 className="text-white text-lg sm:text-xl font-bold leading-snug mb-4 line-clamp-2 max-w-[230px] sm:max-w-[280px]">
+                        {banner.title}
+                      </h2>
 
-                          <p className="text-white/90 text-xs leading-relaxed mb-3">
-                            {banner.subtitle}
-                          </p>
+                      {false && (
+                        <p className="text-white/90 text-xs leading-relaxed mb-3 line-clamp-2">
+                          {banner.subtitle}
+                        </p>
+                      )}
 
-                          <Link
-                            href={banner.ctaLink}
-                            className="inline-flex items-center rounded-full bg-white text-slate-900 px-4 py-2 text-xs font-semibold shadow-md transition-all hover:scale-105"
-                          >
-                            {banner.ctaLabel}
-                          </Link>
-                        </div>
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <Link
+                          href={banner.ctaLink}
+                          className="inline-flex items-center rounded-full bg-white text-slate-900 px-4 py-2 text-xs font-semibold shadow-md transition-all hover:scale-105"
+                        >
+                          {banner.ctaLabel}
+                        </Link>
+                        <a
+                          href="https://sierrafishandpets.webgiftcardsales.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-red-600 via-rose-600 to-emerald-700 hover:from-red-700 hover:to-emerald-800 text-white px-4 py-2 text-xs font-bold shadow-md border border-amber-300/70 transition-all hover:scale-105 active:scale-95"
+                        >
+                          <Gift className="w-3.5 h-3.5 text-amber-200 shrink-0" />
+                          <span>Purchase Gift Card</span>
+                        </a>
                       </div>
                     </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-            </Carousel>
+                  </div>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
 
-            {/* Indicators */}
-            <div className="flex justify-center gap-1.5 mt-3">
-              {activeBanners.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => mobApi?.scrollTo(index)}
-                  className={cn(
-                    "h-1.5 rounded-full transition-all duration-300",
-                    currentMobIndex === index
-                      ? "w-5 bg-slate-900"
-                      : "w-2.5 bg-slate-300"
-                  )}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
-            </div>
-          </section>
+        {/* Indicators */}
+        <div className="flex justify-center gap-1.5 mt-3">
+          {activeBanners.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => mobApi?.scrollTo(index)}
+              className={cn(
+                "h-1.5 rounded-full transition-all duration-300",
+                currentMobIndex === index
+                  ? "w-5 bg-slate-900"
+                  : "w-2.5 bg-slate-300"
+              )}
+              aria-label={`Go to slide ${index + 1}`}
+            />
+          ))}
+        </div>
+      </section>
     </>
   );
 }

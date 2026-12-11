@@ -246,6 +246,14 @@ export default function Header() {
           Layout: [hamburger] [centered logo] [cart]
       ════════════════════════════════════════════════════ */}
       <header className="z-50 fixed top-0 inset-x-0 bg-[#005AA9] shadow-md border-b border-[#004b8d] lg:hidden font-lato w-full">
+        {/* Holiday Store Hours Announcement Topbar */}
+        <div className="bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-[#166534] text-white text-[10px] sm:text-xs font-semibold px-3 py-1.5 text-center border-b border-amber-300/40 leading-snug">
+          <span className="font-extrabold text-amber-200 uppercase tracking-wider mr-1.5">
+            Holiday Store Hours:
+          </span>
+          <span>Dec 24: 11 AM – 4 PM | Dec 25: CLOSED | Dec 31: 11 AM – 4 PM | Jan 1: CLOSED</span>
+        </div>
+
         {/* Row 1: Logo and Search Input, plus Menu and Cart */}
         <div className="flex items-center justify-between px-3 py-2 gap-3">
           {/* Left: Hamburger menu + Logo */}
@@ -325,8 +333,8 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile Fixed Header Spacer (for Rows 1 & 2) */}
-      <div className="lg:hidden h-[80px] w-full shrink-0" aria-hidden="true" />
+      {/* Mobile Fixed Header Spacer (for Holiday Topbar + Rows 1 & 2) */}
+      <div className="lg:hidden h-[132px] sm:h-[124px] w-full shrink-0" aria-hidden="true" />
 
       {/* Row 3: Horizontal Scrollable Categories (Scrolls naturally with page content on mobile) */}
       <div
@@ -397,6 +405,16 @@ export default function Header() {
             ),
         )}
       >
+        {/* Holiday Store Hours Announcement Topbar */}
+        <div className="bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-[#166534] text-white text-xs font-semibold px-4 py-1.5 text-center border-b border-amber-300/40 tracking-wide">
+          <span className="font-extrabold text-amber-200 uppercase tracking-wider mr-2">
+            Holiday Store Hours Announcement:
+          </span>
+          <span>
+            Dec 24: 11 AM – 4 PM &nbsp;|&nbsp; Dec 25: CLOSED &nbsp;|&nbsp; Dec 31: 11 AM – 4 PM &nbsp;|&nbsp; Jan 1: CLOSED
+          </span>
+        </div>
+
         <div className="w-[95%] max-w-[1600px] mx-auto px-4">
           <div className="flex h-25 items-center justify-between gap-4">
             {/* Left — logo */}
