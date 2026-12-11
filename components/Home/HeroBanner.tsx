@@ -184,7 +184,7 @@ export default function HeroBanner() {
                 <div className="flex flex-wrap items-center gap-6 sm:gap-8">
                   <Link
                     href="/shop"
-                    className="inline-flex items-center justify-center rounded-2xl bg-[#007CFF] hover:bg-[#0066CC] text-white px-8 py-4 text-base font-bold shadow-lg transition-all duration-200 hover:scale-[1.03] active:scale-95 gap-2"
+                    className="inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-emerald-700 hover:from-red-700 hover:to-emerald-800 text-white px-8 py-4 text-base font-bold shadow-lg transition-all duration-200 hover:scale-[1.03] active:scale-95 gap-2"
                   >
                     Shop Now
                     <ArrowRight className="w-5 h-5 text-white" />
