@@ -87,6 +87,8 @@ export default function FeaturedProducts() {
         (p) => p.categorySlug === slug || p.categorySlug?.startsWith(slug + "-/-")
       );
       const sorted = [...catProducts].sort((a, b) => {
+        const featDiff = (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0);
+        if (featDiff !== 0) return featDiff;
         const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
         const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
         return timeB - timeA;
@@ -99,6 +101,8 @@ export default function FeaturedProducts() {
         (p) => p.categorySlug === slug || p.categorySlug?.startsWith(slug + "-/-")
       );
       const sorted = [...catProducts].sort((a, b) => {
+        const featDiff = (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0);
+        if (featDiff !== 0) return featDiff;
         const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
         const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
         return timeB - timeA;

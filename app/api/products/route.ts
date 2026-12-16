@@ -93,7 +93,7 @@ console.log("Connecting DB...");
           ],
         };
         return ProductModel.find(catFilter, PRODUCT_CARD_FIELDS)
-          .sort({ createdAt: -1 })
+          .sort({ isFeatured: -1, createdAt: -1 })
           .limit(2)
           .lean();
       });

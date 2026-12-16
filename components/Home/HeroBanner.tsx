@@ -258,12 +258,12 @@ export default function HeroBanner() {
                   />
 
                   {/* Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/25 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-black/5" />
 
                   {/* Content */}
                   <div className="absolute inset-0 z-10 flex items-center">
-                    <div className="max-w-[88%] sm:max-w-[75%] px-5">
-                      <h2 className="text-white text-lg sm:text-xl font-bold leading-snug mb-4 line-clamp-2 max-w-[230px] sm:max-w-[280px]">
+                    <div className="max-w-[90%] sm:max-w-[75%] px-5">
+                      <h2 className="text-white text-lg sm:text-xl font-extrabold leading-snug mb-4 line-clamp-2 max-w-[230px] sm:max-w-[280px] drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]">
                         {banner.title}
                       </h2>
 
@@ -276,7 +276,7 @@ export default function HeroBanner() {
                       <div className="flex flex-wrap items-center gap-2.5">
                         <Link
                           href={banner.ctaLink}
-                          className="inline-flex items-center rounded-full bg-white text-slate-900 px-4 py-2 text-xs font-semibold shadow-md transition-all hover:scale-105"
+                          className="inline-flex items-center rounded-full bg-gradient-to-r from-red-600 via-rose-600 to-emerald-700 hover:from-red-700 hover:to-emerald-800 text-white px-4 py-2 text-xs font-bold shadow-lg shadow-red-600/25 border border-amber-300/60 transition-all duration-200 hover:scale-105 active:scale-95"
                         >
                           {banner.ctaLabel}
                         </Link>
@@ -284,7 +284,7 @@ export default function HeroBanner() {
                           href="https://sierrafishandpets.webgiftcardsales.com"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-red-600 via-rose-600 to-emerald-700 hover:from-red-700 hover:to-emerald-800 text-white px-4 py-2 text-xs font-bold shadow-md border border-amber-300/70 transition-all hover:scale-105 active:scale-95"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-red-600 via-rose-600 to-emerald-700 hover:from-red-700 hover:to-emerald-800 text-white px-4 py-2 text-xs font-bold shadow-lg shadow-red-600/25 border border-amber-300/60 transition-all hover:scale-105 active:scale-95"
                         >
                           <Gift className="w-3.5 h-3.5 text-amber-200 shrink-0" />
                           <span>Purchase Gift Card</span>
