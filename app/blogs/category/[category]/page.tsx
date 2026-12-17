@@ -150,7 +150,65 @@ export async function generateMetadata({
 
 export default async function BlogCategoryPage({ params }: CategoryPageProps) {
   const { category } = await params;
-  return <BlogsContainer initialCategory={category} posts={blogsData as BlogItem[]} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            (() => {
+              const formatted =
+                category.charAt(0).toUpperCase() +
+                category.slice(1).replace(/-/g, " ");
+              const config = CATEGORY_BLOG_META[category.toLowerCase()];
+              const { buildInnerPageSchema } = require("@/lib/pageSchema");
+              return buildInnerPageSchema({
+                url: `https://www.sierrafishandpets.com/blogs/category/${category}`,
+                name:
+                  config?.title ||
+                  `${formatted} Pet Care Articles | Sierra Fish & Pets`,
+                description:
+                  config?.description ||
+                  `Explore expert ${formatted} care tips, guides, and nutrition advice from Sierra Fish & Pets in Renton, WA.`,
+                pageType: ["WebPage", "CollectionPage"],
+                breadcrumbs: [
+                  { name: "Home", item: "https://www.sierrafishandpets.com" },
+                  { name: "Blogs", item: "https://www.sierrafishandpets.com/blogs" },
+                  {
+                    name: formatted,
+                    item: `https://www.sierrafishandpets.com/blogs/category/${category}`,
+                  },
+                ],
+                abstract:
+                  config?.description ||
+                  `${formatted} pet care articles, habitat guides, and nutrition advice from Sierra Fish & Pets in Renton, WA.`,
+                keywords: config?.keywords || [
+                  `${formatted} pet care`,
+                  "Sierra Fish & Pets blog",
+                ],
+                about: [
+                  {
+                    "@type": "Thing",
+                    name: `${formatted} Pet Care Blog`,
+                    description:
+                      config?.description ||
+                      `Articles and guides dedicated to ${formatted.toLowerCase()} care.`,
+                  },
+                ],
+                definedTerms: [
+                  `${formatted} Care Guides`,
+                  "Pet Nutrition & Husbandry",
+                  "Hobbyist Best Practices",
+                  "Renton Pet Care Articles",
+                ],
+              });
+            })()
+          ),
+        }}
+      />
+      <BlogsContainer initialCategory={category} posts={blogsData as BlogItem[]} />
+    </>
+  );
 }
 
 // Pre-render static pages for all category route slugs

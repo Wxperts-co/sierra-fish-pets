@@ -1,7 +1,8 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CANONICAL_ORG_ID, CANONICAL_ORGANIZATION_ENTITY } from "@/lib/organizationSchema";
+import { CANONICAL_ORG_ID } from "@/lib/organizationSchema";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 import type { Metadata } from "next";
 import AeoDirectAnswerSnippet from "@/components/common/AeoDirectAnswerSnippet";
 import DynamicSemanticAccordion from "@/components/common/DynamicSemanticAccordion";
@@ -57,63 +58,70 @@ export const metadata: Metadata = {
 };
 
 export default function AquaJetSystemPage() {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
+  const structuredData = buildInnerPageSchema({
+    url: "https://www.sierrafishandpets.com/about-aqua-jet-water-cleaning-system",
+    name: "Aqua Jet Water Cleaning System | Sierra Fish & Pets",
+    description:
+      "The Sierra Aqua Jet faucet-connected water changer and gravel cleaner eliminates heavy bucket lifting for effortless aquarium maintenance in Renton, WA.",
+    breadcrumbs: [
+      { name: "Home", item: "https://www.sierrafishandpets.com" },
+      { name: "Services", item: "https://www.sierrafishandpets.com/services" },
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://www.sierrafishandpets.com"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Services",
-            "item": "https://www.sierrafishandpets.com/services"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Aqua Jet Water Cleaning System",
-            "item": "https://www.sierrafishandpets.com/about-aqua-jet-water-cleaning-system"
-          }
-        ]
+        name: "Aqua Jet Water Cleaning System",
+        item: "https://www.sierrafishandpets.com/about-aqua-jet-water-cleaning-system",
       },
+    ],
+    abstract:
+      "The Aqua Jet Water Cleaning System connects directly to standard household faucets to drain dirty aquarium water and refill clean water without buckets.",
+    keywords: [
+      "Aqua Jet Water Cleaning System",
+      "aquarium water changer",
+      "gravel vacuum cleaner",
+      "bucket-free water change",
+    ],
+    about: [
+      {
+        "@type": "Service",
+        name: "Aqua Jet Water Cleaning System",
+        description:
+          "Faucet-connected aquarium water changing and gravel cleaning system for nano and large tanks.",
+      },
+    ],
+    definedTerms: [
+      "Aqua Jet Water Cleaning System",
+      "Bucket-Free Water Change",
+      "Multi-Stage Gravel Filtration",
+      "Universal Faucet Adapter",
+      "Flow-Control Valve",
+    ],
+    extraGraphNodes: [
       {
         "@type": "Product",
-        "name": "Sierra Aqua Jet Water Cleaning System",
-        "image": "https://www.sierrafishandpets.com/images/services/s1.png",
-        "description": "Effortless faucet-connected aquarium water changing and gravel cleaning system eliminating heavy bucket lifting.",
-        "brand": {
+        name: "Sierra Aqua Jet Water Cleaning System",
+        image: "https://www.sierrafishandpets.com/images/services/s1.png",
+        description:
+          "Effortless faucet-connected aquarium water changing and gravel cleaning system eliminating heavy bucket lifting.",
+        brand: {
           "@type": "Brand",
-          "name": "Sierra Fish & Pets"
+          name: "Sierra Fish & Pets",
         },
-        "offers": {
+        offers: {
           "@type": "Offer",
-          "price": "150.00",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://www.sierrafishandpets.com/about-aqua-jet-water-cleaning-system",
-          "priceValidUntil": "2027-12-31",
-          "seller": {
-            "@id": CANONICAL_ORG_ID
-          }
+          price: "150.00",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          url: "https://www.sierrafishandpets.com/about-aqua-jet-water-cleaning-system",
+          priceValidUntil: "2027-12-31",
+          seller: { "@id": CANONICAL_ORG_ID },
         },
-        "aggregateRating": {
+        aggregateRating: {
           "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "84"
-        }
+          ratingValue: "4.9",
+          reviewCount: "84",
+        },
       },
-      {
-        ...CANONICAL_ORGANIZATION_ENTITY
-      }
-    ]
-  };
+    ],
+  });
 
   const features = [
     {

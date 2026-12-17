@@ -19,9 +19,9 @@ import servicesData from "@/data/services.json";
 import AeoDirectAnswerSnippet from "@/components/common/AeoDirectAnswerSnippet";
 import {
   CANONICAL_ORG_ID,
-  CANONICAL_ORGANIZATION_ENTITY,
   REGIONAL_AREA_SERVED,
 } from "@/lib/organizationSchema";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 import DynamicSemanticAccordion from "@/components/common/DynamicSemanticAccordion";
 
 export const metadata: Metadata = {
@@ -152,40 +152,49 @@ const SERVICE_GROUPS = [
 export default function ServicesPage() {
   const services = servicesData as ServiceItem[];
 
-  const servicesStructuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://www.sierrafishandpets.com"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Services",
-            "item": "https://www.sierrafishandpets.com/services"
-          }
-        ]
-      },
-      {
-        ...CANONICAL_ORGANIZATION_ENTITY,
-      },
+  const servicesStructuredData = buildInnerPageSchema({
+    url: "https://www.sierrafishandpets.com/services",
+    name: "Pet & Aquarium Services | Sierra Fish & Pets Renton, WA",
+    description:
+      "Custom aquarium design, installation, water testing, Aqua Jet cleaning systems, bird & small pet nail trims, and dog adoption events in Renton, WA.",
+    breadcrumbs: [
+      { name: "Home", item: "https://www.sierrafishandpets.com" },
+      { name: "Services", item: "https://www.sierrafishandpets.com/services" },
+    ],
+    abstract:
+      "Sierra Fish & Pets offers comprehensive aquarium engineering and in-store pet care services in Renton, Washington, including custom aquarium design and installation, Aqua Jet water cleaning systems, freshwater and saltwater water testing, Fish of the Month Club, bird and small pet nail/wing trims, and rescue dog adoption events.",
+    keywords: [
+      "aquarium installation renton",
+      "custom aquariums seattle bellevue",
+      "aquarium water testing",
+      "aqua jet water cleaning system",
+      "pet nail and wing trims",
+      "dog adoption events renton",
+    ],
+    about: services.map((s) => ({
+      "@type": "Service",
+      name: s.name,
+      description: s.shortDescription || s.description,
+    })),
+    definedTerms: [
+      "Custom Aquarium Design",
+      "Aquarium Installation",
+      "Water Chemistry Testing",
+      "Aqua Jet Cleaning System",
+      "Fish of the Month Club",
+      "Bird & Small Pet Grooming",
+      "Reef Life Support Systems",
+    ],
+    extraGraphNodes: [
       {
         "@type": "Service",
-        "serviceType": "Pet & Aquarium Services",
-        "provider": {
-          "@id": CANONICAL_ORG_ID,
-        },
-        "areaServed": REGIONAL_AREA_SERVED,
-        "hasOfferCatalog": {
+        serviceType: "Pet & Aquarium Services",
+        provider: { "@id": CANONICAL_ORG_ID },
+        areaServed: REGIONAL_AREA_SERVED,
+        hasOfferCatalog: {
           "@type": "OfferCatalog",
-          "name": "Pet & Aquarium Services",
-          "itemListElement": services.map((s) => {
+          name: "Pet & Aquarium Services",
+          itemListElement: services.map((s) => {
             const minPriceMap: Record<string, number> = {
               "about-aqua-jet-water-cleaning-system": 150,
               "aquarium-consulting-design": 200,
@@ -197,25 +206,25 @@ export default function ServicesPage() {
               "@type": "Offer",
               ...(minPrice !== undefined
                 ? {
-                    "priceSpecification": {
+                    priceSpecification: {
                       "@type": "PriceSpecification",
-                      "minPrice": minPrice,
-                      "priceCurrency": "USD",
+                      minPrice,
+                      priceCurrency: "USD",
                     },
                   }
                 : {}),
-              "itemOffered": {
+              itemOffered: {
                 "@type": "Service",
-                "name": s.name,
-                "description": s.shortDescription || s.description,
-                "url": `https://www.sierrafishandpets.com/services/${s.slug}`,
+                name: s.name,
+                description: s.shortDescription || s.description,
+                url: `https://www.sierrafishandpets.com/services/${s.slug}`,
               },
             };
           }),
-        }
-      }
-    ]
-  };
+        },
+      },
+    ],
+  });
 
   return (
     <main className="relative text-slate-800 min-h-screen overflow-x-hidden bg-white">

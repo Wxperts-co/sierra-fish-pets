@@ -9,6 +9,7 @@ import { BlogItem } from "@/components/blogs/BlogCard";
 import BlogSidebar from "@/components/blogs/BlogSidebar";
 import BlogComments from "@/components/blogs/BlogComments";
 import BlogHero from "@/components/blogs/BlogHero";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 
 interface BlogPostProps {
   params: Promise<{
@@ -260,11 +261,56 @@ export default async function BlogPostDetailPage({ params }: BlogPostProps) {
     }),
   };
 
+  const pageSchema = buildInnerPageSchema({
+    url: canonicalUrl,
+    name: post.title,
+    description: post.seo?.description || post.excerpt,
+    pageType: "WebPage",
+    breadcrumbs: [
+      { name: "Home", item: baseUrl },
+      { name: "Blog", item: `${baseUrl}/blogs` },
+      { name: post.title, item: canonicalUrl },
+    ],
+    abstract: post.seo?.description || post.excerpt,
+    keywords:
+      post.seo?.keywords && post.seo.keywords.length > 0
+        ? post.seo.keywords
+        : post.tags,
+    about:
+      post.semanticKeynotes && post.semanticKeynotes.length > 0
+        ? post.semanticKeynotes.map((kn) => ({
+            "@type": "Thing",
+            name: kn.title,
+            description: kn.description,
+          }))
+        : [
+            {
+              "@type": "Thing",
+              name: post.title,
+              description: post.excerpt,
+            },
+          ],
+    definedTerms: [
+      post.category,
+      ...post.tags.slice(0, 5),
+      "Pet Care Article",
+      "Sierra Fish & Pets Blog",
+    ],
+    extraMentions: (post.nerTags?.productOrService || []).map((item) => ({
+      "@type": "Thing",
+      name: item,
+    })),
+  });
+
   return (
     <main className="min-h-screen bg-slate-50 pb-24 text-slate-800">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
       />
       <BlogHero
         title="Blog Details"

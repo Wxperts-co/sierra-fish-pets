@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { GalleryContent } from "@/components/gallery/GalleryContent";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 
 import type { Metadata } from "next";
 
@@ -150,16 +151,54 @@ export default async function GalleryCategoryPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const formatted = slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, " ");
+  const meta = GALLERY_CATEGORY_META[slug];
+  const jsonLd = buildInnerPageSchema({
+    url: `https://www.sierrafishandpets.com/gallery/category/${slug}`,
+    name: meta?.title || `${formatted} Gallery | Sierra Fish & Pets`,
+    description:
+      meta?.description ||
+      `Browse ${formatted} photos, animal habitats, and pet supplies in Renton, WA at Sierra Fish & Pets.`,
+    pageType: ["WebPage", "CollectionPage"],
+    breadcrumbs: [
+      { name: "Home", item: "https://www.sierrafishandpets.com" },
+      { name: "Gallery", item: "https://www.sierrafishandpets.com/gallery" },
+      { name: formatted, item: `https://www.sierrafishandpets.com/gallery/category/${slug}` },
+    ],
+    abstract: `${formatted} photo gallery at Sierra Fish & Pets in Renton, WA showcasing in-store displays, healthy animals, and specialty pet supplies.`,
+    keywords: meta?.keywords || [`${formatted} gallery`, "Sierra Fish & Pets gallery"],
+    about: [
+      {
+        "@type": "Thing",
+        name: `${formatted} Photo Gallery`,
+        description:
+          meta?.description ||
+          `Visual showcase of ${formatted.toLowerCase()} habitats and products at Sierra Fish & Pets.`,
+      },
+    ],
+    definedTerms: [
+      `${formatted} Gallery`,
+      "Store Display Showcase",
+      "Animal Habitat Photography",
+      "Renton Pet Store Visual Tour",
+    ],
+  });
 
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-slate-50 pt-24 text-center">
-          Loading Gallery...
-        </div>
-      }
-    >
-      <GalleryContent initialCat={slug} />
-    </Suspense>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-slate-50 pt-24 text-center">
+            Loading Gallery...
+          </div>
+        }
+      >
+        <GalleryContent initialCat={slug} />
+      </Suspense>
+    </>
   );
 }

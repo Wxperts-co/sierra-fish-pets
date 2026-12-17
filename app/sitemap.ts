@@ -15,6 +15,7 @@ export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl =
     process.env.NEXT_PUBLIC_SITE_URL || "https://www.sierrafishandpets.com";
+  const today = new Date();
 
   // 1. Core Static Pages
   const staticPages: MetadataRoute.Sitemap = [
@@ -219,24 +220,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const mergedBlogs = dbBlogs.length > 0 ? dbBlogs : blogsData;
   const blogRoutes: MetadataRoute.Sitemap = mergedBlogs
     .filter((post: any) => post.status !== "draft" && post.slug)
-    .map((post: any) => {
-      let lastModDate: Date;
-      try {
-        lastModDate = new Date(post.updatedAt || post.publishedAt || Date.now());
-        if (isNaN(lastModDate.getTime())) {
-          lastModDate = new Date();
-        }
-      } catch {
-        lastModDate = new Date();
-      }
-
-      return {
-        url: `${baseUrl}/blogs/${post.slug}`,
-        lastModified: lastModDate,
-        changeFrequency: "weekly" as const,
-        priority: 0.85,
-      };
-    });
+    .map((post: any) => ({
+      url: `${baseUrl}/blogs/${post.slug}`,
+      lastModified: today,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    }));
 
   // 3. Blog Category Routes
   const staticBlogCategories = [
@@ -306,21 +295,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 5. Product Detail Routes
   const productRoutes: MetadataRoute.Sitemap = dbProducts
     .filter((p: any) => p.id)
-    .map((p: any) => {
-      let lastMod: Date;
-      try {
-        lastMod = new Date(p.updatedAt || p.createdAt || Date.now());
-        if (isNaN(lastMod.getTime())) lastMod = new Date();
-      } catch {
-        lastMod = new Date();
-      }
-      return {
-        url: `${baseUrl}/product/${p.id}`,
-        lastModified: lastMod,
-        changeFrequency: "weekly" as const,
-        priority: 0.7,
-      };
-    });
+    .map((p: any) => ({
+      url: `${baseUrl}/product/${p.id}`,
+      lastModified: today,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    }));
 
   // 6. Brands Detail & Category Routes
   const mergedBrands = dbBrands.length > 0 ? dbBrands : brandsData;
@@ -356,9 +336,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "all",
     "freshwater",
     "saltwater",
+    "fish",
     "corals",
     "plants",
     "reptiles",
+    "exotic-pets",
     "birds",
     "small-animals",
     "dogs",
@@ -456,7 +438,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const uniqueMap = new Map<string, MetadataRoute.Sitemap[number]>();
   for (const entry of allEntries) {
     if (!uniqueMap.has(entry.url)) {
-      uniqueMap.set(entry.url, entry);
+      uniqueMap.set(entry.url, { ...entry, lastModified: today });
     }
   }
 

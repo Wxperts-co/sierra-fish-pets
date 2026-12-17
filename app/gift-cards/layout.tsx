@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 
 export const metadata: Metadata = {
   title: "Gift Cards: Digital & Physical | Sierra Fish & Pets Renton",
@@ -47,5 +48,49 @@ export default function GiftCardsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  const jsonLd = buildInnerPageSchema({
+    url: "https://www.sierrafishandpets.com/gift-cards",
+    name: "Gift Cards: Digital & Physical | Sierra Fish & Pets Renton",
+    description:
+      "Purchase digital e-gift cards and physical gift cards powered by Factor4 for seamless in-store use at Sierra Fish & Pets in Renton, WA.",
+    pageType: "WebPage",
+    breadcrumbs: [
+      { name: "Home", item: "https://www.sierrafishandpets.com" },
+      { name: "Gift Cards", item: "https://www.sierrafishandpets.com/gift-cards" },
+    ],
+    abstract:
+      "Digital e-gift cards and traditional physical gift cards for Sierra Fish & Pets in Renton, WA, processed through Factor4 for convenient in-store redemption on tropical fish, aquariums, pet food, and supplies.",
+    keywords: [
+      "pet gift cards Renton WA",
+      "aquarium gift card",
+      "Factor4 gift cards",
+      "Sierra Fish & Pets gift cards",
+      "pet supply gift voucher",
+    ],
+    about: [
+      {
+        "@type": "Service",
+        name: "In-Store & Digital Gift Cards (Factor4)",
+        description:
+          "Physical and digital gift cards powered by Factor4 for in-store shopping at Sierra Fish & Pets in Renton, WA.",
+      },
+    ],
+    definedTerms: [
+      "Factor4 Gift Cards",
+      "In-Store Gift Card Redemption",
+      "Digital E-Gift Cards",
+      "Physical Gift Cards",
+      "Aquarium Gift Vouchers",
+    ],
+  });
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

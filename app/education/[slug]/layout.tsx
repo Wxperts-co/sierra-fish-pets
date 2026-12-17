@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import eduData from "@/data/sierraedu.json";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 
 interface EducationSlugLayoutProps {
   children: React.ReactNode;
@@ -333,10 +334,59 @@ export async function generateMetadata({
   };
 }
 
-export default function EducationSlugLayout({
+export default async function EducationSlugLayout({
   children,
-}: {
-  children: React.ReactNode;
-}) {
-  return <>{children}</>;
+  params,
+}: EducationSlugLayoutProps) {
+  const { slug } = await params;
+  const item = (eduData as any[]).find((e) => e.slug === slug);
+  const title = item?.title || slug.replace(/-/g, " ");
+  const desc =
+    item?.excerpt ||
+    item?.description ||
+    `Learn expert ${title} tips and pet care guidance at Sierra Fish & Pets in Renton, WA.`;
+
+  const jsonLd = buildInnerPageSchema({
+    url: `https://www.sierrafishandpets.com/education/${slug}`,
+    name: `${title} | Sierra Edu`,
+    description: desc,
+    pageType: "Article",
+    breadcrumbs: [
+      { name: "Home", item: "https://www.sierrafishandpets.com" },
+      { name: "Sierra Edu", item: "https://www.sierrafishandpets.com/education" },
+      { name: title, item: `https://www.sierrafishandpets.com/education/${slug}` },
+    ],
+    abstract: desc,
+    keywords: [
+      title,
+      item?.category || "Pet Care Guide",
+      ...(item?.tags || []),
+      "Sierra Edu",
+      "Sierra Fish & Pets",
+    ],
+    about: [
+      {
+        "@type": "Thing",
+        name: title,
+        description: desc,
+      },
+    ],
+    definedTerms: [
+      title,
+      item?.category || "Pet Care Education",
+      "Species Husbandry",
+      "Sierra Edu Care Guide",
+      "Responsible Pet Care",
+    ],
+  });
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

@@ -5,6 +5,7 @@ import {
   CANONICAL_ORG_ID,
   CANONICAL_ORGANIZATION_ENTITY,
 } from "@/lib/organizationSchema";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 import reviewsData from "@/data/reviews.json";
 
 export const metadata: Metadata = {
@@ -121,76 +122,81 @@ export default function CustomerStoriesPage() {
     { type: "Product", name: "Bird Nutrition & Habitats" },
   ];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": ["WebPage", "CollectionPage"],
-        "@id": "https://www.sierrafishandpets.com/customer-stories#webpage",
-        "url": "https://www.sierrafishandpets.com/customer-stories",
-        "name": "Customer Stories & Community Reviews | Sierra Fish & Pets",
-        "description":
-          "Explore heartfelt customer stories, real aquarium setups, and verified Google reviews from our Sierra Fish & Pets family in Renton, WA.",
-        "isPartOf": {
-          "@type": "WebSite",
-          "@id": "https://www.sierrafishandpets.com/#website",
-          "name": "Sierra Fish & Pets",
-          "url": "https://www.sierrafishandpets.com",
-        },
-        "about": semanticKeynotes.map((kn) => ({
-          "@type": "Thing",
-          "name": kn.title,
-          "description": kn.description,
-        })),
-        "mentions": nerEntities.map((entity) => ({
-          "@type": entity.type === "Place" ? "Place" : entity.type === "Person" ? "Person" : entity.type === "Organization" ? "Organization" : "Thing",
-          "name": entity.name,
-        })),
-      },
+  const jsonLd = buildInnerPageSchema({
+    url: "https://www.sierrafishandpets.com/customer-stories",
+    name: "Customer Stories & Community Reviews | Sierra Fish & Pets",
+    description:
+      "Explore heartfelt customer stories, real aquarium setups, and verified Google reviews from our Sierra Fish & Pets family in Renton, WA.",
+    pageType: ["WebPage", "CollectionPage"],
+    breadcrumbs: [
+      { name: "Home", item: "https://www.sierrafishandpets.com" },
+      { name: "Customer Stories", item: "https://www.sierrafishandpets.com/customer-stories" },
+    ],
+    abstract:
+      "Verified customer stories, aquarium mentorship experiences, and 5-star Google reviews highlighting Sierra Fish & Pets in Renton, Washington across freshwater planted tanks, saltwater corals, rare macroalgae, and small animal care.",
+    keywords: [
+      "Sierra Fish & Pets customer stories",
+      "pet store reviews Renton WA",
+      "aquarium customer reviews Seattle",
+      "Google reviews Sierra Fish & Pets",
+      "planted tank mentorship",
+      "saltwater coral reviews",
+      "small animal care Renton",
+    ],
+    about: semanticKeynotes.map((kn) => ({
+      "@type": "Thing",
+      name: kn.title,
+      description: kn.description,
+    })),
+    definedTerms: [
+      "Customer Stories",
+      "Aquarium Mentorship",
+      "Nitrogen Cycle Guidance",
+      "Water Chemistry Support",
+      "Planted Freshwater Ecosystems",
+      "Rare Macroalgae",
+      "Saltwater Coral Frags",
+      "Small Mammal Husbandry",
+      "Verified Google Reviews",
+    ],
+    extraMentions: nerEntities.map((entity) => ({
+      "@type":
+        entity.type === "Place"
+          ? "Place"
+          : entity.type === "Person"
+            ? "Person"
+            : entity.type === "Organization"
+              ? "Organization"
+              : "Thing",
+      name: entity.name,
+    })),
+    extraGraphNodes: [
       {
         ...CANONICAL_ORGANIZATION_ENTITY,
-        "review": reviewsData.map((rev) => ({
+        review: reviewsData.map((rev) => ({
           "@type": "Review",
-          "author": {
+          author: {
             "@type": "Person",
-            "name": rev.name,
+            name: rev.name,
           },
-          "reviewRating": {
+          reviewRating: {
             "@type": "Rating",
-            "ratingValue": "5",
-            "bestRating": "5",
-            "worstRating": "1",
+            ratingValue: "5",
+            bestRating: "5",
+            worstRating: "1",
           },
-          "reviewBody": rev.review,
-          "publisher": {
+          reviewBody: rev.review,
+          publisher: {
             "@type": "Organization",
-            "name": "Google",
+            name: "Google",
           },
-          "itemReviewed": {
+          itemReviewed: {
             "@id": CANONICAL_ORG_ID,
           },
         })),
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://www.sierrafishandpets.com/customer-stories#breadcrumbs",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://www.sierrafishandpets.com",
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Customer Stories",
-            "item": "https://www.sierrafishandpets.com/customer-stories",
-          },
-        ],
-      },
     ],
-  };
+  });
 
   return (
     <>

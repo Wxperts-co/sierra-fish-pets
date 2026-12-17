@@ -5,6 +5,7 @@ import BrandHero from "@/components/brands/BrandsHero";
 import BrandCTA from "@/components/brands/BrandCTA";
 import { connectDB } from "@/lib/mongodb";
 import BrandModel from "@/models/Brand";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 import defaultBrands from "@/data/brands.json";
 import AeoDirectAnswerSnippet from "@/components/common/AeoDirectAnswerSnippet";
 import DynamicSemanticAccordion from "@/components/common/DynamicSemanticAccordion";
@@ -99,8 +100,46 @@ export default async function BrandsPage({ searchParams }: BrandsPageProps) {
     breadcrumbs.push({ label: CATEGORY_LABELS[activeCategory] ?? activeCategory });
   }
 
+  const structuredData = buildInnerPageSchema({
+    url: "https://www.sierrafishandpets.com/brands",
+    pageType: "CollectionPage",
+    name: "Brands We Carry | Sierra Fish & Pets Renton, WA",
+    description:
+      "Explore trusted pet food, aquarium equipment, reptile, and bird nutrition brands carried at Sierra Fish & Pets in Renton, WA.",
+    breadcrumbs: [
+      { name: "Home", item: "https://www.sierrafishandpets.com" },
+      { name: "Brands", item: "https://www.sierrafishandpets.com/brands" },
+    ],
+    abstract:
+      "Curated directory of premium dog, cat, aquatic, reptile, bird, and small animal brands available at Sierra Fish & Pets in Renton, WA.",
+    keywords: [
+      "pet food brands renton wa",
+      "aquarium brands",
+      "reptile brands",
+      "astro frequent buyer brands",
+    ],
+    about: [
+      {
+        "@type": "Thing",
+        name: "Curated Pet & Aquarium Brands",
+        description:
+          "Vetted pet nutrition, aquatic filtration, lighting, and habitat brands backed by our Pet-First Philosophy.",
+      },
+    ],
+    definedTerms: [
+      "Pet-First Brand Screening",
+      "Astro Frequent Buyer Brands",
+      "100% Taste Guarantee",
+      "Aquarium Hardware & Filtration",
+    ],
+  });
+
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <BrandHero
         title="Brands We Trust"
         subtitle="Explore premium pet nutrition, aquatic supplies, and trusted pet care brands carefully selected by Sierra Fish & Pets."

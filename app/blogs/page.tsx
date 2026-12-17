@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import BlogsContainer from "@/components/blogs/BlogsContainer";
 import blogsData from "@/data/blogs.json";
 import { BlogItem } from "@/components/blogs/BlogCard";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 
 export const metadata: Metadata = {
   title: "Pet & Aquarium Care Blog | Sierra Fish & Pets",
@@ -45,6 +46,49 @@ export const metadata: Metadata = {
 };
 
 export default function BlogsPage() {
-  return <BlogsContainer posts={blogsData as BlogItem[]} />;
+  const structuredData = buildInnerPageSchema({
+    url: "https://www.sierrafishandpets.com/blogs",
+    pageType: "Blog",
+    name: "Pet & Aquarium Care Blog | Sierra Fish & Pets",
+    description:
+      "Expert pet care guides, aquarium tips, fish keeping advice, and reptile nutrition articles from Pacific Northwest specialists at Sierra Fish & Pets.",
+    breadcrumbs: [
+      { name: "Home", item: "https://www.sierrafishandpets.com" },
+      { name: "Blog", item: "https://www.sierrafishandpets.com/blogs" },
+    ],
+    abstract:
+      "Educational pet care and aquarium husbandry articles covering freshwater and saltwater tanks, dog & cat nutrition, reptiles, birds, and small animals.",
+    keywords: [
+      "pet care blog renton wa",
+      "aquarium care tips",
+      "fish keeping guide",
+      "reptile care articles",
+    ],
+    about: [
+      {
+        "@type": "Thing",
+        name: "Aquarium & Pet Care Education",
+        description:
+          "Practical articles on aquarium cycling, filtration, pet nutrition, and exotic habitat care.",
+      },
+    ],
+    definedTerms: [
+      "Aquarium Cycling",
+      "Biological Filtration",
+      "Species-Appropriate Nutrition",
+      "Reptile Habitat Lighting",
+      "Avian & Small Animal Care",
+    ],
+  });
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <BlogsContainer posts={blogsData as BlogItem[]} />
+    </>
+  );
 }
 

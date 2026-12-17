@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
-import { CANONICAL_ORG_ID, CANONICAL_ORGANIZATION_ENTITY, REGIONAL_AREA_SERVED } from "@/lib/organizationSchema";
+import { CANONICAL_ORG_ID, REGIONAL_AREA_SERVED } from "@/lib/organizationSchema";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 
 export const metadata: Metadata = {
   title: "Special Order Pets & Rare Fish | Sierra Fish & Pets",
@@ -48,46 +49,54 @@ export default function SpecialOrderAnimalsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
+  const structuredData = buildInnerPageSchema({
+    url: "https://www.sierrafishandpets.com/special-order-animals",
+    name: "Special Order Pets & Exotic Animals | Sierra Fish & Pets",
+    description:
+      "Custom sourcing service for rare freshwater and saltwater fish, exotic reptiles, tarantulas, and specialty birds in Renton, WA.",
+    breadcrumbs: [
+      { name: "Home", item: "https://www.sierrafishandpets.com" },
+      { name: "Services", item: "https://www.sierrafishandpets.com/services" },
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://www.sierrafishandpets.com"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Services",
-            "item": "https://www.sierrafishandpets.com/services"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Special Order Pets",
-            "item": "https://www.sierrafishandpets.com/special-order-animals"
-          }
-        ]
+        name: "Special Order Pets",
+        item: "https://www.sierrafishandpets.com/special-order-animals",
       },
-      {
-        ...CANONICAL_ORGANIZATION_ENTITY
-      },
+    ],
+    abstract:
+      "Sierra Fish & Pets sources rare freshwater and saltwater fish, captive-bred reptiles, tarantulas, and specialty birds through ethical breeders and importers with quarantine support.",
+    keywords: [
+      "special order pets renton wa",
+      "rare tropical fish sourcing",
+      "special order reptiles ball pythons",
+      "special order birds",
+      "exotic pet requests",
+    ],
+    about: [
       {
         "@type": "Service",
-        "serviceType": "Special Order Pets & Rare Fish Sourcing",
-        "provider": {
-          "@id": CANONICAL_ORG_ID
-        },
-        "areaServed": REGIONAL_AREA_SERVED,
-        "description": "Custom sourcing service for rare freshwater and saltwater fish, exotic reptiles, and specialty birds from certified ethical breeders and importers."
-      }
-    ]
-  };
+        name: "Special Order Pets & Rare Fish Sourcing",
+        description:
+          "Custom sourcing for rare aquarium fish, reptiles, amphibians, tarantulas, and birds.",
+      },
+    ],
+    definedTerms: [
+      "Special Order Animals",
+      "Captive-Bred Reptiles",
+      "Rare Freshwater & Marine Fish",
+      "Exotic Birds & Parrots",
+      "Quarantine & Acclimation",
+    ],
+    extraGraphNodes: [
+      {
+        "@type": "Service",
+        serviceType: "Special Order Pets & Rare Fish Sourcing",
+        provider: { "@id": CANONICAL_ORG_ID },
+        areaServed: REGIONAL_AREA_SERVED,
+        description:
+          "Custom sourcing service for rare freshwater and saltwater fish, exotic reptiles, and specialty birds from certified ethical breeders and importers.",
+      },
+    ],
+  });
 
   return (
     <>

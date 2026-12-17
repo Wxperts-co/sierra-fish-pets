@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import ArrivalsContainer from "@/components/arrivals/ArrivalsContainer";
 import NewArrivalModel from "@/models/NewArrival";
 import { connectDB } from "@/lib/mongodb";
-import { CANONICAL_ORG_ID, CANONICAL_ORGANIZATION_ENTITY } from "@/lib/organizationSchema";
+import { CANONICAL_ORG_ID } from "@/lib/organizationSchema";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 
 export const dynamic = "force-dynamic";
 
@@ -206,15 +207,49 @@ export default async function ArrivalsCategoryPage({ params }: CategoryPageProps
 
   const listItems = (categoryMatches.length > 0 ? categoryMatches : arrivals).slice(0, 50);
 
-  const itemListSchema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      { ...CANONICAL_ORGANIZATION_ENTITY },
+  const formattedCategory = category
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+
+  const pageMeta = CATEGORY_META_CONFIG[normalizedCat] || {
+    title: `${formattedCategory} Arrivals | Sierra Fish & Pets`,
+    description: `Explore weekly ${formattedCategory.toLowerCase()} livestock arrivals at Sierra Fish & Pets in Renton, WA.`,
+    keywords: [`${formattedCategory} arrivals`, "Sierra Fish & Pets arrivals", "Renton WA"],
+  };
+
+  const itemListSchema = buildInnerPageSchema({
+    url: `https://www.sierrafishandpets.com/arrivals/${category}`,
+    name: pageMeta.title,
+    description: pageMeta.description,
+    pageType: ["WebPage", "CollectionPage"],
+    breadcrumbs: [
+      { name: "Home", item: "https://www.sierrafishandpets.com" },
+      { name: "New Arrivals", item: "https://www.sierrafishandpets.com/arrivals" },
+      { name: formattedCategory, item: `https://www.sierrafishandpets.com/arrivals/${category}` },
+    ],
+    abstract: `Date-stamped weekly ${formattedCategory.toLowerCase()} livestock and pet arrivals at Sierra Fish & Pets in Renton, Washington, including availability, scientific names, and in-store care guidance.`,
+    keywords: pageMeta.keywords,
+    about: [
+      {
+        "@type": "Thing",
+        name: `Weekly ${formattedCategory} Arrivals`,
+        description: pageMeta.description,
+      },
+    ],
+    definedTerms: [
+      `${formattedCategory} Arrivals`,
+      "Weekly Livestock Shipments",
+      "Quarantined Livestock",
+      "In-Store Animal Availability",
+      "Species Husbandry Guidance",
+    ],
+    extraGraphNodes: [
       {
         "@type": "ItemList",
         "@id": `https://www.sierrafishandpets.com/arrivals/${category}#itemlist`,
-        name: `Weekly ${category.replace(/-/g, " ")} Arrivals | Sierra Fish & Pets`,
-        description: `Date-stamped weekly livestock and pet arrivals for ${category.replace(/-/g, " ")} at Sierra Fish & Pets in Renton, WA.`,
+        name: `Weekly ${formattedCategory} Arrivals | Sierra Fish & Pets`,
+        description: `Date-stamped weekly livestock and pet arrivals for ${formattedCategory.toLowerCase()} at Sierra Fish & Pets in Renton, WA.`,
         numberOfItems: listItems.length,
         itemListElement: listItems.map((pet: any, idx: number) => ({
           "@type": "ListItem",
@@ -226,7 +261,8 @@ export default async function ArrivalsCategoryPage({ params }: CategoryPageProps
               ? { alternateName: pet.scientificName || pet.breed }
               : {}),
             category: pet.category,
-            description: pet.description || `${pet.name} available at Sierra Fish & Pets in Renton, WA.`,
+            description:
+              pet.description || `${pet.name} available at Sierra Fish & Pets in Renton, WA.`,
             ...(pet.arrivalDate ? { releaseDate: pet.arrivalDate } : {}),
             offers: {
               "@type": "Offer",
@@ -242,7 +278,7 @@ export default async function ArrivalsCategoryPage({ params }: CategoryPageProps
         })),
       },
     ],
-  };
+  });
 
   return (
     <>

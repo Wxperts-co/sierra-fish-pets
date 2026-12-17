@@ -1,6 +1,18 @@
 export const CANONICAL_ORG_ID = "https://www.sierrafishandpets.com/#organization";
 export const CANONICAL_WEBSITE_ID = "https://www.sierrafishandpets.com/#website";
 
+export const WXPERTS_CREATOR = {
+  "@type": "Organization",
+  "@id": "https://wxperts.co",
+  name: "Wxperts Inc.",
+  url: "https://wxperts.co",
+};
+
+export const WXPERTS_MAINTAINER = {
+  "@type": "Organization",
+  "@id": "https://wxperts.co",
+};
+
 export const CANONICAL_ADDRESS = {
   "@type": "PostalAddress",
   streetAddress: "601 S Grady Way, Suite M",

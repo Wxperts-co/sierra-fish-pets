@@ -10,6 +10,8 @@ import ProductDetailsTabs from "@/components/shop/ProductDetailsTabs";
 import ProductImageViewer from "@/components/shop/ProductImageViewer";
 import { Star, Check } from "lucide-react";
 import { isAquaDreamProduct, isPickupOnlyProduct, isFilterProduct, isLivePlantProduct } from "@/lib/shippingAndTax";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
+import { CANONICAL_ORG_ID } from "@/lib/organizationSchema";
 
 
 interface ProductPageProps {
@@ -81,8 +83,99 @@ export default async function ProductPage({
       ? "bg-yellow-100 text-yellow-700"
       : "bg-red-100 text-red-700";
 
+  const productUrl = `https://www.sierrafishandpets.com/product/${product.id}`;
+  const productImage = product.images?.[0]
+    ? product.images[0].startsWith("http")
+      ? product.images[0]
+      : `https://www.sierrafishandpets.com${product.images[0]}`
+    : "https://www.sierrafishandpets.com/images/banner/shophero3.png";
+
+  const jsonLd = buildInnerPageSchema({
+    url: productUrl,
+    name: `${product.name} | Sierra Fish & Pets`,
+    description:
+      product.description ||
+      `Shop ${product.name} at Sierra Fish & Pets in Renton, WA.`,
+    pageType: "ItemPage",
+    breadcrumbs: [
+      { name: "Home", item: "https://www.sierrafishandpets.com" },
+      { name: "Shop", item: "https://www.sierrafishandpets.com/shop" },
+      ...(product.categorySlug
+        ? [
+            {
+              name: product.categorySlug.replace(/-/g, " "),
+              item: `https://www.sierrafishandpets.com/shop/${product.categorySlug}`,
+            },
+          ]
+        : []),
+      { name: product.name, item: productUrl },
+    ],
+    abstract:
+      product.description ||
+      `${product.name} available at Sierra Fish & Pets in Renton, Washington.`,
+    keywords: [
+      product.name,
+      ...(product.brand ? [product.brand] : []),
+      ...(product.categorySlug ? [product.categorySlug.replace(/-/g, " ")] : []),
+      "Sierra Fish & Pets",
+      "Renton WA",
+    ],
+    about: [
+      {
+        "@type": "Thing",
+        name: product.name,
+        description:
+          product.description ||
+          `${product.name} pet supply product at Sierra Fish & Pets.`,
+      },
+    ],
+    definedTerms: [
+      product.name,
+      ...(product.brand ? [product.brand] : []),
+      ...(product.categorySlug ? [product.categorySlug.replace(/-/g, " ")] : []),
+      "In-Store Pickup Available",
+      "Pet Supply Product",
+    ],
+    extraGraphNodes: [
+      {
+        "@type": "Product",
+        "@id": `${productUrl}#product`,
+        name: product.name,
+        image: productImage,
+        description:
+          product.description ||
+          `${product.name} available at Sierra Fish & Pets in Renton, WA.`,
+        sku: product.id,
+        ...(product.brand
+          ? {
+              brand: {
+                "@type": "Brand",
+                name: product.brand,
+              },
+            }
+          : {}),
+        category: product.categorySlug || "Pet Supplies",
+        offers: {
+          "@type": "Offer",
+          url: productUrl,
+          priceCurrency: "USD",
+          price: product.price,
+          availability:
+            product.stockStatus === "out_of_stock"
+              ? "https://schema.org/OutOfStock"
+              : "https://schema.org/InStock",
+          seller: { "@id": CANONICAL_ORG_ID },
+        },
+      },
+    ],
+  });
+
   return (
     <div className="container mx-auto px-4 md:py-32 py-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="grid md:gap-12 gap-6 lg:grid-cols-2">
 
         {/* Product Image Viewer */}

@@ -23,9 +23,9 @@ import AeoDirectAnswerSnippet from "@/components/common/AeoDirectAnswerSnippet";
 import DynamicSemanticAccordion from "@/components/common/DynamicSemanticAccordion";
 import {
   CANONICAL_ORG_ID,
-  CANONICAL_ORGANIZATION_ENTITY,
   REGIONAL_AREA_SERVED,
 } from "@/lib/organizationSchema";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 
 // ─── Interfaces ──────────────────────────────────────────────────────────────
 interface ServiceItem {
@@ -83,15 +83,44 @@ export default async function ServiceDetailPage({
 
   const aquariumFaqs = faqData.filter((f) => f.category === "aquarium" || f.category === "services");
 
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      { ...CANONICAL_ORGANIZATION_ENTITY },
+  const pageUrl = `https://www.sierrafishandpets.com/services/aquarium/${slug}`;
+  const structuredData = buildInnerPageSchema({
+    url: pageUrl,
+    name: `${service.name} | Sierra Fish & Pets`,
+    description: service.shortDescription || service.description,
+    breadcrumbs: [
+      { name: "Home", item: "https://www.sierrafishandpets.com" },
+      { name: "Services", item: "https://www.sierrafishandpets.com/services" },
+      { name: service.name, item: pageUrl },
+    ],
+    abstract: `${service.name} at Sierra Fish & Pets in Renton, WA: ${service.shortDescription || service.description}`,
+    keywords: [
+      service.name,
+      "custom aquarium design",
+      "aquarium installation",
+      "freshwater and saltwater aquariums",
+      "Renton WA",
+    ],
+    about: [
       {
         "@type": "Service",
         name: service.name,
         description: service.shortDescription || service.description,
-        url: `https://www.sierrafishandpets.com/services/aquarium/${slug}`,
+      },
+    ],
+    definedTerms: [
+      service.name,
+      "Custom Aquarium Engineering",
+      "Sump Filtration",
+      "Aquascaping",
+      "Freshwater & Reef Ecosystems",
+    ],
+    extraGraphNodes: [
+      {
+        "@type": "Service",
+        name: service.name,
+        description: service.shortDescription || service.description,
+        url: pageUrl,
         provider: { "@id": CANONICAL_ORG_ID },
         areaServed: REGIONAL_AREA_SERVED,
       },
@@ -111,7 +140,7 @@ export default async function ServiceDetailPage({
           ]
         : []),
     ],
-  };
+  });
 
   return (
     <>

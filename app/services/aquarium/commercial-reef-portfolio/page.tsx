@@ -14,9 +14,9 @@ import {
 } from "lucide-react";
 import {
   CANONICAL_ORG_ID,
-  CANONICAL_ORGANIZATION_ENTITY,
   REGIONAL_AREA_SERVED,
 } from "@/lib/organizationSchema";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 
 export const metadata: Metadata = {
   title:
@@ -88,10 +88,42 @@ const PORTFOLIO_SPECS = [
 ];
 
 export default function CommercialReefPortfolioPage() {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      { ...CANONICAL_ORGANIZATION_ENTITY },
+  const structuredData = buildInnerPageSchema({
+    url: "https://www.sierrafishandpets.com/services/aquarium/commercial-reef-portfolio",
+    name: "Saltwater, Reef & Commercial Aquarium Portfolio | Sierra Fish & Pets",
+    description:
+      "Turnkey custom glass and acrylic saltwater, reef, and commercial office aquarium design, installation, and maintenance across Bellevue, Seattle, and Renton, WA.",
+    breadcrumbs: [
+      { name: "Home", item: "https://www.sierrafishandpets.com" },
+      { name: "Services", item: "https://www.sierrafishandpets.com/services" },
+      {
+        name: "Commercial & Reef Portfolio",
+        item: "https://www.sierrafishandpets.com/services/aquarium/commercial-reef-portfolio",
+      },
+    ],
+    abstract:
+      "Commercial and residential saltwater, reef, and planted display aquarium build specifications engineered by Sierra Fish & Pets for Bellevue, Seattle, and Renton offices and clinics.",
+    keywords: [
+      "commercial aquarium installation bellevue",
+      "custom reef aquarium seattle",
+      "office aquarium maintenance renton",
+      "custom acrylic aquarium",
+      "saltwater reef tank design",
+    ],
+    about: PORTFOLIO_SPECS.map((spec) => ({
+      "@type": "Service",
+      name: `${spec.title} (${spec.city})`,
+      description: `${spec.gallonage} — ${spec.filtration}`,
+    })),
+    definedTerms: [
+      "Low-Iron Starphire Glass",
+      "Cell-Cast Acrylic Aquarium",
+      "Mixed Reef Ecosystem",
+      "FOWLR Marine Habitat",
+      "Protein Skimmer & Sump Filtration",
+      "Bi-Weekly Aquarium Maintenance",
+    ],
+    extraGraphNodes: [
       {
         "@type": "Service",
         "@id":
@@ -116,7 +148,7 @@ export default function CommercialReefPortfolioPage() {
         },
       },
     ],
-  };
+  });
 
   return (
     <main className="min-h-screen bg-slate-950 text-white pb-24">

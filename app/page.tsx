@@ -7,6 +7,7 @@ import AeoDirectAnswerSnippet from '@/components/common/AeoDirectAnswerSnippet'
 import React from 'react'
 import { connectDB } from '@/lib/mongodb'
 import CategoryModel from '@/models/Category'
+import { homePageSchema } from '@/lib/homeSchema'
 
 // Dynamically import below-the-fold sections for code splitting & faster initial page load
 const PromoBlocksCarousel = dynamic(() => import('@/components/Home/PromoBlocksCarousel'))
@@ -47,6 +48,10 @@ const page = async () => {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageSchema) }}
+      />
       <Script
         src="https://www.googletagmanager.com/gtag/js?id=G-HRPVY4BRXE"
         strategy="lazyOnload"

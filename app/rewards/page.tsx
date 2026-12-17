@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import AeoDirectAnswerSnippet from "@/components/common/AeoDirectAnswerSnippet";
 import DynamicSemanticAccordion from "@/components/common/DynamicSemanticAccordion";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 
 import {
   Coins,
@@ -52,8 +53,48 @@ const PARTICIPATING_BRANDS = [
 ];
 
 export default function RewardsHubPage() {
+  const structuredData = buildInnerPageSchema({
+    url: "https://www.sierrafishandpets.com/rewards",
+    name: "Pet Rewards & Loyalty Programs | Sierra Fish & Pets",
+    description:
+      "Earn points with Sierra Fish & Pets In-Store Loyalty, Astro Loyalty Frequent Buyer punch cards, ASTRO OFFERS Pink Signs, and Astro Share the Love Adoption Rewards.",
+    breadcrumbs: [
+      { name: "Home", item: "https://www.sierrafishandpets.com" },
+      { name: "Rewards", item: "https://www.sierrafishandpets.com/rewards" },
+    ],
+    abstract:
+      "Sierra Fish & Pets offers double-stackable pet rewards combining 1 point per $1 In-Store Loyalty with Astro Loyalty digital frequent buyer cards, ASTRO OFFERS Pink Sign discounts, and Sharing The Love adoption rewards.",
+    keywords: [
+      "sierra pets rewards",
+      "astro loyalty program",
+      "frequent buyer pet food",
+      "astro share the love",
+      "pink signs astro offers",
+    ],
+    about: [
+      {
+        "@type": "Service",
+        name: "In-Store Loyalty & Astro Frequent Buyer Rewards",
+        description:
+          "Digital frequent buyer punch cards, vendor Pink Sign discounts, and in-store point rewards.",
+      },
+    ],
+    definedTerms: [
+      "In-Store Loyalty Program",
+      "Astro Loyalty",
+      "ASTRO OFFERS",
+      "Pink Signs",
+      "Astro Share the Love",
+      "Frequent Buyer Punch Card",
+    ],
+  });
+
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-cyan-50/20 text-slate-800">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
 
       {/* ─── Hero Banner Section ─── */}
       <section className="relative overflow-hidden w-full h-[200px] sm:h-[260px] md:h-[420px] [clip-path:inset(0)]">

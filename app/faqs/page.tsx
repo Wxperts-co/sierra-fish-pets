@@ -2,7 +2,12 @@ import React from "react";
 import type { Metadata } from "next";
 import FaqClient from "@/components/faqs/FaqClient";
 import faqData from "@/data/faq.json";
-import { CANONICAL_ORGANIZATION_ENTITY } from "@/lib/organizationSchema";
+import {
+  CANONICAL_ORG_ID,
+  CANONICAL_WEBSITE_ID,
+  WXPERTS_CREATOR,
+  WXPERTS_MAINTAINER,
+} from "@/lib/organizationSchema";
 
 export const metadata: Metadata = {
   title: "Pet Store & Aquarium FAQ | Sierra Fish & Pets Renton",
@@ -68,29 +73,38 @@ export default function FaqPage() {
         name: "Pet Store & Aquarium FAQ | Sierra Fish & Pets Renton",
         description:
           "Get answers to FAQs on pet supplies, freshwater & saltwater fish, custom aquariums, water testing, and store hours at Sierra Fish & Pets in Renton, WA.",
-        isPartOf: {
-          "@type": "WebSite",
-          "@id": "https://www.sierrafishandpets.com/#website",
-          url: "https://www.sierrafishandpets.com",
-          name: "Sierra Fish & Pets",
-        },
-        breadcrumb: {
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: "https://www.sierrafishandpets.com",
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "FAQs",
-              item: "https://www.sierrafishandpets.com/faqs",
-            },
-          ],
-        },
+        abstract:
+          "Frequently asked questions covering Sierra Fish & Pets store hours, aquarium water testing, custom aquarium installations, live fish guarantees, and pet nail/wing trimming services in Renton, WA.",
+        keywords: [
+          "Sierra Fish & Pets FAQ",
+          "Pet Store Renton WA",
+          "Aquarium Water Testing",
+          "Custom Aquarium Installation",
+          "Store Hours Renton",
+        ],
+        about: [
+          {
+            "@type": "Service",
+            name: "Aquarium & Pet Care Support",
+            description:
+              "Answers to common questions about water testing, custom tank builds, livestock guarantees, and store policies.",
+          },
+        ],
+        mentions: [
+          { "@type": "Organization", name: "Sierra Fish & Pets" },
+          { "@type": "DefinedTerm", name: "Aquarium Water Testing" },
+          { "@type": "DefinedTerm", name: "Custom Aquarium Installation" },
+          { "@type": "DefinedTerm", name: "7-Day Freshwater Guarantee" },
+          { "@type": "DefinedTerm", name: "Fish of the Month Club" },
+          { "@type": "DefinedTerm", name: "Pet Nail & Wing Trims" },
+          { "@type": "City", name: "Renton" },
+          { "@type": "AdministrativeArea", name: "Washington" },
+        ],
+        isPartOf: { "@id": CANONICAL_WEBSITE_ID },
+        publisher: { "@id": CANONICAL_ORG_ID },
+        creator: WXPERTS_CREATOR,
+        maintainer: WXPERTS_MAINTAINER,
+        breadcrumb: { "@id": "https://www.sierrafishandpets.com/faqs#breadcrumb" },
         mainEntity: faqData.map((item) => ({
           "@type": "Question",
           name: item.question,
@@ -101,10 +115,21 @@ export default function FaqPage() {
         })),
       },
       {
-        ...CANONICAL_ORGANIZATION_ENTITY,
-        image: [
-          "https://www.sierrafishandpets.com/images/banner/shophero3.png",
-          "https://www.sierrafishandpets.com/images/banner/shophero5.png",
+        "@type": "BreadcrumbList",
+        "@id": "https://www.sierrafishandpets.com/faqs#breadcrumb",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://www.sierrafishandpets.com",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "FAQs",
+            item: "https://www.sierrafishandpets.com/faqs",
+          },
         ],
       },
     ],

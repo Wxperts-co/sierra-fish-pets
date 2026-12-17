@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SERVICE_AREAS, getServiceAreaBySlug } from "@/data/serviceAreas";
 import ServiceAreaDetailClient from "@/components/service-areas/ServiceAreaDetailClient";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 
 export async function generateStaticParams() {
   return SERVICE_AREAS.map((area) => ({
@@ -71,5 +72,45 @@ export default async function ServiceAreaPage({
     notFound();
   }
 
-  return <ServiceAreaDetailClient area={area} />;
+  const jsonLd = buildInnerPageSchema({
+    url: `https://www.sierrafishandpets.com/service-areas/${area.slug}`,
+    name: area.metaTitle,
+    description: area.metaDescription,
+    pageType: "WebPage",
+    breadcrumbs: [
+      { name: "Home", item: "https://www.sierrafishandpets.com" },
+      { name: "Service Areas", item: "https://www.sierrafishandpets.com/service-areas" },
+      {
+        name: `${area.name}, WA`,
+        item: `https://www.sierrafishandpets.com/service-areas/${area.slug}`,
+      },
+    ],
+    abstract: `Sierra Fish & Pets serves pet parents and aquarium hobbyists in ${area.name}, Washington from our 7,200 sq ft Renton showroom, providing custom aquarium installation, water testing, tropical fish, and premium pet supplies.`,
+    keywords: area.keywords,
+    about: [
+      {
+        "@type": "Service",
+        name: `Pet Supplies & Custom Aquarium Services for ${area.name}, WA`,
+        description: area.metaDescription,
+      },
+    ],
+    definedTerms: [
+      `${area.name} Pet Supplies`,
+      `${area.name} Aquarium Maintenance`,
+      "Custom Aquarium Installation",
+      "Freshwater & Saltwater Livestock",
+      "Renton Flagship Showroom",
+    ],
+    extraMentions: [{ "@type": "City", name: area.name }],
+  });
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ServiceAreaDetailClient area={area} />
+    </>
+  );
 }

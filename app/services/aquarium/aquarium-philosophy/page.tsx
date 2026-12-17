@@ -15,6 +15,7 @@ import {
 import type { Metadata } from "next";
 import AeoDirectAnswerSnippet from "@/components/common/AeoDirectAnswerSnippet";
 import DynamicSemanticAccordion from "@/components/common/DynamicSemanticAccordion";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 
 export const metadata: Metadata = {
   title: "Our Aquarium Philosophy | Sierra Fish & Pets Renton",
@@ -32,8 +33,50 @@ export const metadata: Metadata = {
 };
 
 export default function AquariumPhilosophyPage() {
+  const structuredData = buildInnerPageSchema({
+    url: "https://www.sierrafishandpets.com/services/aquarium/aquarium-philosophy",
+    name: "Aquarium Philosophy | Sierra Fish & Pets",
+    description:
+      "Our ecological aquarium philosophy focuses on biological balance, nitrogen cycle stability, appropriate stocking, and long-term fish health.",
+    breadcrumbs: [
+      { name: "Home", item: "https://www.sierrafishandpets.com" },
+      { name: "Services", item: "https://www.sierrafishandpets.com/services" },
+      {
+        name: "Aquarium Philosophy",
+        item: "https://www.sierrafishandpets.com/services/aquarium/aquarium-philosophy",
+      },
+    ],
+    abstract:
+      "Sierra Fish & Pets' Aquarium Philosophy emphasizes biological filtration, natural aquatic balance, responsible stocking, and sustainable freshwater and marine ecosystems.",
+    keywords: [
+      "aquarium philosophy",
+      "natural aquatic balance",
+      "nitrogen cycle stability",
+      "ethical fish keeping renton",
+    ],
+    about: [
+      {
+        "@type": "DefinedTerm",
+        name: "Aquarium Philosophy",
+        description:
+          "Science-backed aquarium husbandry prioritizing water chemistry stability and biological ecosystem health.",
+      },
+    ],
+    definedTerms: [
+      "Aquarium Philosophy",
+      "Biological Filtration",
+      "Nitrogen Cycle",
+      "Natural Aquatic Balance",
+      "Sustainable Stocking",
+    ],
+  });
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <main className="min-h-screen bg-slate-950">
         
         {/* ─── Hero Banner Section ─── */}

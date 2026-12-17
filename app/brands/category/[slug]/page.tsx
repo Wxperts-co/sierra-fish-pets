@@ -7,6 +7,7 @@ import BrandModel from "@/models/Brand";
 import defaultBrands from "@/data/brands.json";
 import AeoDirectAnswerSnippet from "@/components/common/AeoDirectAnswerSnippet";
 import DynamicSemanticAccordion from "@/components/common/DynamicSemanticAccordion";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 
 import type { Metadata } from "next";
 
@@ -159,8 +160,50 @@ export default async function BrandCategoryPage({
     { label: CATEGORY_LABELS[slug] ?? slug },
   ];
 
+  const categoryLabel = CATEGORY_LABELS[slug] ?? slug;
+  const meta = CATEGORY_METADATA[slug];
+  const jsonLd = buildInnerPageSchema({
+    url: `https://www.sierrafishandpets.com/brands/category/${slug}`,
+    name: meta?.title || `${categoryLabel} Brands | Sierra Fish & Pets`,
+    description:
+      meta?.description ||
+      `Explore curated ${categoryLabel.toLowerCase()} pet supply and nutrition brands at Sierra Fish & Pets in Renton, WA.`,
+    pageType: ["WebPage", "CollectionPage"],
+    breadcrumbs: [
+      { name: "Home", item: "https://www.sierrafishandpets.com" },
+      { name: "Brands", item: "https://www.sierrafishandpets.com/brands" },
+      {
+        name: categoryLabel,
+        item: `https://www.sierrafishandpets.com/brands/category/${slug}`,
+      },
+    ],
+    abstract:
+      meta?.description ||
+      `Curated ${categoryLabel.toLowerCase()} brands stocked at Sierra Fish & Pets in Renton, WA.`,
+    keywords: meta?.keywords || [`${categoryLabel} brands`, "Sierra Fish & Pets"],
+    about: [
+      {
+        "@type": "Thing",
+        name: `${categoryLabel} Brands`,
+        description:
+          meta?.description ||
+          `Trusted ${categoryLabel.toLowerCase()} manufacturers carried at Sierra Fish & Pets.`,
+      },
+    ],
+    definedTerms: [
+      `${categoryLabel} Brands`,
+      "Pet-First Ingredient Screening",
+      "Authorized Local Retailer",
+      "100% Taste Guarantee",
+    ],
+  });
+
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <BrandHero
         title="Brands We Trust"
         subtitle="Explore premium pet nutrition, aquatic supplies, and trusted pet care brands carefully selected by Sierra Fish & Pets."
