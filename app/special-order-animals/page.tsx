@@ -462,12 +462,18 @@ export default function SpecialOrderAnimalsPage() {
                   >
                     <div>
                       <div className="relative aspect-[4/3] w-full bg-slate-100 overflow-hidden">
-                        <Image
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
                           src={pet.image || "/placeholder-product.png"}
                           alt={pet.name}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 25vw"
-                          className="object-cover"
+                          onError={(e) => {
+                            const img = e.currentTarget;
+                            if (!img.dataset.fallbackApplied) {
+                              img.dataset.fallbackApplied = "true";
+                              img.src = "/placeholder-product.png";
+                            }
+                          }}
+                          className="h-full w-full object-cover"
                         />
                         <span className="absolute top-4 left-4 bg-[#005AA9] text-white text-[10px] font-black uppercase px-3 py-1 rounded-full shadow-sm">
                           Special Order

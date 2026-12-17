@@ -76,6 +76,10 @@ const nextConfig: NextConfig = {
         protocol: "http",
         hostname: "*.wixstatic.com",
       },
+      {
+        protocol: "https",
+        hostname: "cdn.nexternal.com",
+      },
     ],
   },
   async redirects() {
