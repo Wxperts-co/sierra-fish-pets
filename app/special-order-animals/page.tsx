@@ -19,6 +19,8 @@ import {
   Search,
   ArrowRight,
   RefreshCw,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 interface SpecialOrderPet {
@@ -75,9 +77,40 @@ export default function SpecialOrderAnimalsPage() {
       .finally(() => setLoading(false));
   }, []);
 
+  const ITEMS_PER_PAGE = 16;
+  const [currentPage, setCurrentPage] = useState(1);
+
   const filteredPets = pets.filter((pet) =>
     activeCategory === "all" ? true : pet.category === activeCategory
   );
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeCategory]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredPets.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
+  const paginatedPets = filteredPets.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+  const getPageNumbers = () => {
+    const pages: (number | string)[] = [];
+    if (totalPages <= 7) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+    } else if (safePage <= 4) {
+      pages.push(1, 2, 3, 4, 5, "...", totalPages);
+    } else if (safePage >= totalPages - 3) {
+      pages.push(1, "...", totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
+    } else {
+      pages.push(1, "...", safePage - 1, safePage, safePage + 1, "...", totalPages);
+    }
+    return pages;
+  };
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const handleOpenModal = (pet: SpecialOrderPet | null) => {
     generateNewCaptcha();
@@ -420,54 +453,112 @@ export default function SpecialOrderAnimalsPage() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-              {filteredPets.map((pet) => (
-                <div
-                  key={pet.id}
-                  className="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="relative aspect-[4/3] w-full bg-slate-100 overflow-hidden">
-                      <Image
-                        src={pet.image || "/placeholder-product.png"}
-                        alt={pet.name}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 25vw"
-                        className="object-cover"
-                      />
-                      <span className="absolute top-4 left-4 bg-[#005AA9] text-white text-[10px] font-black uppercase px-3 py-1 rounded-full shadow-sm">
-                        Special Order
-                      </span>
-                    </div>
-
-                    <div className="p-6">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-bold text-[#005AA9] uppercase tracking-wider">
-                          {pet.type}
-                        </span>
-                        <span className="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
-                          Est. Arrival : {pet.leadTime}
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                {paginatedPets.map((pet) => (
+                  <div
+                    key={pet.id}
+                    className="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="relative aspect-[4/3] w-full bg-slate-100 overflow-hidden">
+                        <Image
+                          src={pet.image || "/placeholder-product.png"}
+                          alt={pet.name}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 25vw"
+                          className="object-cover"
+                        />
+                        <span className="absolute top-4 left-4 bg-[#005AA9] text-white text-[10px] font-black uppercase px-3 py-1 rounded-full shadow-sm">
+                          Special Order
                         </span>
                       </div>
 
-                      <h3 className="text-xl font-extrabold text-slate-900 mb-2">
-                        {pet.name}
-                      </h3>
-                     
+                      <div className="p-6">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-xs font-bold text-[#005AA9] uppercase tracking-wider">
+                            {pet.type}
+                          </span>
+                          <span className="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                            Est. Arrival : {pet.leadTime}
+                          </span>
+                        </div>
+
+                        <h3 className="text-xl font-extrabold text-slate-900 mb-2">
+                          {pet.name}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div className="p-6 pt-0 border-t border-slate-100 mt-4">
+                      <button
+                        onClick={() => handleOpenModal(pet)}
+                        className="w-full bg-[#005AA9] hover:bg-[#00407a] text-white py-3 rounded-2xl text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        <span>Inquire For Pricing</span>
+                      </button>
                     </div>
                   </div>
+                ))}
+              </div>
 
-                  <div className="p-6 pt-0 border-t border-slate-100 mt-4">
+              {totalPages > 1 && (
+                <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-200/80">
+                  <p className="text-xs font-semibold text-slate-500">
+                    Showing{" "}
+                    <span className="font-bold text-slate-800">
+                      {startIndex + 1}–{Math.min(startIndex + ITEMS_PER_PAGE, filteredPets.length)}
+                    </span>{" "}
+                    of{" "}
+                    <span className="font-bold text-slate-800">{filteredPets.length}</span>{" "}
+                    special order pets
+                  </p>
+
+                  <div className="flex items-center gap-1.5 flex-wrap justify-center">
                     <button
-                      onClick={() => handleOpenModal(pet)}
-                      className="w-full bg-[#005AA9] hover:bg-[#00407a] text-white py-3 rounded-2xl text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                      type="button"
+                      disabled={safePage === 1}
+                      onClick={() => handlePageChange(safePage - 1)}
+                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-[#005AA9] hover:text-[#005AA9] disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
+                      aria-label="Previous page"
                     >
-                      <span>Inquire For Pricing</span>
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+
+                    {getPageNumbers().map((page, idx) =>
+                      page === "..." ? (
+                        <span key={`dots-${idx}`} className="px-2 text-slate-400 select-none text-sm">
+                          ...
+                        </span>
+                      ) : (
+                        <button
+                          key={page}
+                          type="button"
+                          onClick={() => handlePageChange(Number(page))}
+                          className={`h-10 min-w-10 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                            safePage === page
+                              ? "bg-[#005AA9] text-white shadow-md shadow-blue-500/20"
+                              : "bg-white border border-slate-200 text-slate-700 hover:border-[#005AA9] hover:text-[#005AA9]"
+                          }`}
+                        >
+                          {page}
+                        </button>
+                      )
+                    )}
+
+                    <button
+                      type="button"
+                      disabled={safePage === totalPages}
+                      onClick={() => handlePageChange(safePage + 1)}
+                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-[#005AA9] hover:text-[#005AA9] disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
+                      aria-label="Next page"
+                    >
+                      <ChevronRight className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
-              ))}
-            </div>
+              )}
+            </>
           )}
         </div>
       </section>

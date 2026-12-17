@@ -127,6 +127,14 @@ export const CANONICAL_SAME_AS = [
   "https://www.facebook.com/SierraFishandPets/",
   "https://www.yelp.com/biz/sierra-fish-and-pets-renton",
   "https://maps.app.goo.gl/2FGdE7AMyrQmkdrN9",
+  "https://share.google/EI7R6Z0XJGV7193jk",
+  "https://reefs.com/map/store/sierra-fish-and-pets/",
+  "https://www.fishstores.org/washington/renton/sierra-fish-and-pets",
+  "https://www.thumbtack.com/wa/renton/aquarium-service/sierra-fish-pets/service/366161260020547586",
+  "https://visitrenton.com/listing/sierra-fish-%26-pets/197/",
+  "https://www.bbb.org/us/wa/renton/profile/pet-supplies/sierra-fish-pets-inc-1296-22522931",
+  "https://www.bringfido.com/resource/36675",
+  "https://www.gingerspetrescue.org/venue/sierra-fish-and-pets/",
 ];
 
 export const CANONICAL_AGGREGATE_RATING = {
@@ -153,7 +161,6 @@ export const CANONICAL_ORGANIZATION_ENTITY = {
   geo: CANONICAL_GEO,
   openingHoursSpecification: CANONICAL_OPENING_HOURS,
   areaServed: REGIONAL_AREA_SERVED,
-  aggregateRating: CANONICAL_AGGREGATE_RATING,
   sameAs: CANONICAL_SAME_AS,
   hasMap: "https://maps.app.goo.gl/48Q7dQBbespuFhX27",
 };

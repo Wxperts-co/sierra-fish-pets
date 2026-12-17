@@ -2,6 +2,7 @@ import {
   CANONICAL_ORG_ID,
   CANONICAL_WEBSITE_ID,
   CANONICAL_ORGANIZATION_ENTITY,
+  CANONICAL_AGGREGATE_RATING,
 } from "./organizationSchema";
 import reviewsData from "@/data/reviews.json";
 
@@ -46,6 +47,7 @@ export const homeStructuredData = {
     },
     {
       ...CANONICAL_ORGANIZATION_ENTITY,
+      aggregateRating: CANONICAL_AGGREGATE_RATING,
       description:
         "Renton's premier local pet store and custom aquarium specialist, proudly serving the community with premium pet supplies and expert aquatic services since 1972.",
       knowsAbout: [

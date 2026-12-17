@@ -4,7 +4,6 @@ import CustomerStoriesClient from "@/components/customer-stories/CustomerStories
 import {
   CANONICAL_ORG_ID,
   CANONICAL_ORGANIZATION_ENTITY,
-  CANONICAL_AGGREGATE_RATING,
 } from "@/lib/organizationSchema";
 import reviewsData from "@/data/reviews.json";
 
@@ -150,7 +149,6 @@ export default function CustomerStoriesPage() {
       },
       {
         ...CANONICAL_ORGANIZATION_ENTITY,
-        "aggregateRating": CANONICAL_AGGREGATE_RATING,
         "review": reviewsData.map((rev) => ({
           "@type": "Review",
           "author": {
