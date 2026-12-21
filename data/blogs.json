@@ -1,5 +1,113 @@
 [
   {
+    "id": "blog-142",
+    "title": "Power Outage and Your Aquarium - What Fish Owners Should Do First",
+    "slug": "power-outage-and-your-aquarium-what-fish-owners-should-do-first",
+    "excerpt": "A power outage can turn into an unexpected problem for aquarium owners, especially when it lasts longer than a few minutes. Learn what to monitor first for oxygen, water temperature, filtration, and water quality.",
+    "content": "A power outage can turn into an unexpected problem for aquarium owners, especially when it lasts longer than a few minutes. The room may be perfectly fine without electricity, but an aquarium is a different story. Its filter stops running, water circulation slows down and the heater can no longer maintain the usual temperature. The first reaction is often to check whether the fish are still swimming normally. That is understandable, but there is more to watch than the fish themselves. An aquarium depends on several things working together, and losing electricity can affect that balance. Fortunately, a little preparation can make a difficult situation much easier to manage.\n\n## The Filter Is Not Just There to Keep Water Clear\n\nA filter collects waste and debris, but its role does not end there. The filter media also houses beneficial bacteria that help break down ammonia produced by fish waste and uneaten food. When the power goes out, water stops moving through the filter. If the interruption continues for a long time, the conditions inside the filter can deteriorate, particularly in enclosed canister filters where water remains trapped. This is why restarting equipment without checking it first is not always a good idea. If the filter has been stagnant for an extended period, inspect it and follow the manufacturer's guidance before returning it to normal operation.\n\n## Three Things That Deserve Attention During an Outage\n\nNot every aquarium will react to a power cut in the same way. A lightly stocked tank may cope better with a short interruption than a heavily stocked aquarium with a large number of fish.\n\nThe following are the main things worth monitoring:\n\n| Aquarium concern | What can happen | What the owner should do |\n| --- | --- | --- |\n| Oxygen levels | Reduced surface movement can limit oxygen exchange | Use a battery-operated air pump to keep water moving |\n| Water temperature | The tank may gradually become too cold or too warm | Monitor with a thermometer and insulate the tank if necessary |\n| Filtration | Beneficial bacteria may be affected by prolonged stagnation | Inspect the filter before restarting it |\n| Water quality | Waste can accumulate while normal filtration is interrupted | Test ammonia and nitrite once normal operation resumes |\n\nThe important thing is not to make several sudden changes just because the equipment has stopped. Keeping the aquarium as stable as possible is usually a better approach.\n\n## Why Fish May Start Coming to the Surface\n\nOne behaviour worth noticing is fish repeatedly swimming towards the water's surface and appearing to gasp.\n\nThis can be a sign of low dissolved oxygen, particularly when the usual water movement from the filter or air pump has stopped.\n\nA battery-operated air pump is therefore one of the more useful pieces of backup equipment for an aquarium. It can keep an air stone running and help maintain gas exchange without depending on the main electricity supply.\n\nFor anyone who owns several tanks, it is worth thinking about backup aeration before an outage happens. Waiting until the fish begin showing signs of distress leaves less room to respond.\n\n## A Few Supplies Worth Keeping Nearby\n\nMost aquarium emergencies are easier to handle when basic supplies are already available. There is no need to build an elaborate emergency station, but a few items can be useful.\n\n- Battery-operated air pump and spare batteries.\n- Air stone and airline tubing.\n- Aquarium thermometer.\n- Water testing kit for ammonia and nitrite.\n- Suitable insulation material for the sides of the tank.\n- A backup power supply for essential equipment, if appropriate.\n\nFor larger aquariums, especially saltwater and reef systems, backup power needs more planning. Circulation pumps and other essential equipment may need to remain operational, so the backup system should be selected according to the equipment's power requirements.\n\n## Is Your Aquarium Prepared for an Unexpected Outage?\n\nPower cuts are not something aquarium owners can always plan around, but the equipment and emergency supplies can be prepared in advance.\n\nSierra Fish & Pets offers aquarium consulting, installation, water testing and ongoing aquarium support. Whether it is a freshwater setup at home or a larger saltwater display, understanding how the system operates is an important part of keeping it in good condition.",
+    "coverImage": "/aquarium-care-during-power-outage.png",
+    "thumbnailAlt": "Power Outage and Your Aquarium - What Fish Owners Should Do First",
+    "author": "Mr. Jonas Sternberg",
+    "authorRole": "Sierra Fish and Pets",
+    "authorImage": "/images/team/sierra-team.jpg",
+    "category": "Aquatic",
+    "categorySlug": "aquatic",
+    "tags": [
+      "Aquarium Care",
+      "Power Outage",
+      "Water Quality",
+      "Filtration",
+      "Emergency Preparedness"
+    ],
+    "featured": true,
+    "isArrival": false,
+    "status": "published",
+    "publishedAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-22T00:00:00.000Z",
+    "readingTime": 4,
+    "relatedIds": [],
+    "seo": {
+      "title": "Power Outage and Your Aquarium | Sierra Fish & Pets",
+      "description": "Learn what fish owners should do first during a power outage to protect oxygen levels, water temperature, filtration bacteria, and water quality.",
+      "keywords": [
+        "aquarium power outage",
+        "fish tank power outage care",
+        "battery operated air pump aquarium",
+        "aquarium filter stagnation",
+        "sierra fish and pets aquarium support"
+      ]
+    },
+    "specialistQuote": {
+      "quote": "The important thing is not to make several sudden changes just because the equipment has stopped. Keeping the aquarium as stable as possible is usually a better approach.",
+      "author": "Mr. Jonas Sternberg, Sierra Fish & Pets"
+    },
+    "galleryImages": [
+      "/aquarium-care-during-power-outage.png"
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": "https://sierrafishandpets.com/blogs/power-outage-and-your-aquarium-what-fish-owners-should-do-first#blogposting",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://sierrafishandpets.com/blogs/power-outage-and-your-aquarium-what-fish-owners-should-do-first"
+      },
+      "headline": "Power Outage and Your Aquarium - What Fish Owners Should Do First",
+      "description": "Learn what aquarium owners should do during a power outage to protect fish, maintain oxygen levels, monitor water temperature, protect biological filtration, and maintain water quality.",
+      "image": [
+        "https://www.sierrafishandpets.com/aquarium-care-during-power-outage.png"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mr. Jonas Sternberg"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sierra Fish & Pets",
+        "url": "https://sierrafishandpets.com/"
+      },
+      "inLanguage": "en-US",
+      "articleSection": "Aquarium Care",
+      "keywords": [
+        "power outage aquarium",
+        "aquarium emergency preparedness",
+        "fish care during power outage",
+        "aquarium oxygen levels",
+        "battery operated aquarium air pump",
+        "aquarium filtration",
+        "aquarium water quality",
+        "fish tank temperature"
+      ],
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Aquarium care"
+        },
+        {
+          "@type": "Thing",
+          "name": "Aquarium emergency preparedness"
+        },
+        {
+          "@type": "Thing",
+          "name": "Fish health and welfare"
+        },
+        {
+          "@type": "Thing",
+          "name": "Aquarium filtration"
+        },
+        {
+          "@type": "Thing",
+          "name": "Water quality management"
+        }
+      ],
+      "isPartOf": {
+        "@type": "Blog",
+        "name": "Sierra Fish & Pets Blog",
+        "url": "https://sierrafishandpets.com/blogs"
+      }
+    }
+  },
+  {
     "id": "blog-141",
     "title": "A Home Within a Home - How to Create a Little World Your Pet Will Love",
     "slug": "a-home-within-a-home-how-to-create-a-little-world-your-pet-will-love",
@@ -114,11 +222,26 @@
             }
           ],
           "mentions": [
-            { "@type": "Thing", "name": "Dog lounge spaces" },
-            { "@type": "Thing", "name": "Puzzle feeders" },
-            { "@type": "Thing", "name": "Aquarium consulting" },
-            { "@type": "Thing", "name": "Custom glass and acrylic tanks" },
-            { "@type": "Thing", "name": "Dog adoption events" }
+            {
+              "@type": "Thing",
+              "name": "Dog lounge spaces"
+            },
+            {
+              "@type": "Thing",
+              "name": "Puzzle feeders"
+            },
+            {
+              "@type": "Thing",
+              "name": "Aquarium consulting"
+            },
+            {
+              "@type": "Thing",
+              "name": "Custom glass and acrylic tanks"
+            },
+            {
+              "@type": "Thing",
+              "name": "Dog adoption events"
+            }
           ]
         },
         {
@@ -357,15 +480,42 @@
             }
           ],
           "mentions": [
-            { "@type": "Thing", "name": "Aquarium" },
-            { "@type": "Thing", "name": "freshwater planted tank" },
-            { "@type": "Thing", "name": "saltwater reef" },
-            { "@type": "Thing", "name": "filter" },
-            { "@type": "Thing", "name": "mechanical pads" },
-            { "@type": "Thing", "name": "biological media" },
-            { "@type": "Thing", "name": "custom display" },
-            { "@type": "Thing", "name": "aquarium installation" },
-            { "@type": "Thing", "name": "aquarium service" }
+            {
+              "@type": "Thing",
+              "name": "Aquarium"
+            },
+            {
+              "@type": "Thing",
+              "name": "freshwater planted tank"
+            },
+            {
+              "@type": "Thing",
+              "name": "saltwater reef"
+            },
+            {
+              "@type": "Thing",
+              "name": "filter"
+            },
+            {
+              "@type": "Thing",
+              "name": "mechanical pads"
+            },
+            {
+              "@type": "Thing",
+              "name": "biological media"
+            },
+            {
+              "@type": "Thing",
+              "name": "custom display"
+            },
+            {
+              "@type": "Thing",
+              "name": "aquarium installation"
+            },
+            {
+              "@type": "Thing",
+              "name": "aquarium service"
+            }
           ]
         },
         {
