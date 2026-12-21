@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import ArrivalsContainer from "@/components/arrivals/ArrivalsContainer";
 import NewArrivalModel from "@/models/NewArrival";
 import { connectDB } from "@/lib/mongodb";
-import { CANONICAL_ORG_ID } from "@/lib/organizationSchema";
 import { buildInnerPageSchema } from "@/lib/pageSchema";
 
 export const dynamic = "force-dynamic";
@@ -255,25 +254,21 @@ export default async function ArrivalsCategoryPage({ params }: CategoryPageProps
           "@type": "ListItem",
           position: idx + 1,
           item: {
-            "@type": "Product",
+            "@type": "Thing",
             name: pet.name,
             ...(pet.scientificName || pet.breed
               ? { alternateName: pet.scientificName || pet.breed }
               : {}),
-            category: pet.category,
             description:
-              pet.description || `${pet.name} available at Sierra Fish & Pets in Renton, WA.`,
-            ...(pet.arrivalDate ? { releaseDate: pet.arrivalDate } : {}),
-            offers: {
-              "@type": "Offer",
-              price: pet.discountPrice ?? pet.price ?? 0,
-              priceCurrency: "USD",
-              availability:
-                pet.status === "available"
-                  ? "https://schema.org/InStock"
-                  : "https://schema.org/OutOfStock",
-              seller: { "@id": CANONICAL_ORG_ID },
-            },
+              pet.description || `${pet.name} (${pet.category || formattedCategory}) available in-store at Sierra Fish & Pets in Renton, WA.`,
+            url: `https://www.sierrafishandpets.com/arrivals/${category}`,
+            ...(pet.image
+              ? {
+                  image: pet.image.startsWith("http")
+                    ? pet.image
+                    : `https://www.sierrafishandpets.com${pet.image}`,
+                }
+              : {}),
           },
         })),
       },
