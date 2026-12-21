@@ -8,6 +8,7 @@ import { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
 import DataGrid from "@/components/admin/common/PersistentDataGrid";
 import { showErrorToast } from "@/lib/toast";
 import ActionsDropdown from "@/components/admin/common/ActionsDropdown";
+import BlogRichTextEditor from "@/components/blogs/BlogRichTextEditor";
 
 interface AdminBlogPost {
   id: string;
@@ -110,14 +111,6 @@ export default function AdminBlogPostsPage() {
   const [quoteText, setQuoteText] = useState("");
   const [quoteAuthor, setQuoteAuthor] = useState("SIERRA TEAM");
 
-  // Semantic Keynotes
-  const [semanticKeynotes, setSemanticKeynotes] = useState<{ title: string; description: string }[]>([]);
-
-  // NER Tags
-  const [nerOrganization, setNerOrganization] = useState("");
-  const [nerProductOrService, setNerProductOrService] = useState("");
-  const [nerConceptOrTheme, setNerConceptOrTheme] = useState("");
-
   // SEO
   const [seoTitle, setSeoTitle] = useState("");
   const [seoDescription, setSeoDescription] = useState("");
@@ -163,9 +156,7 @@ export default function AdminBlogPostsPage() {
 
   const handleTitleChange = (val: string) => {
     setTitle(val);
-    if (!editingPost) {
-      setSlug(slugify(val));
-    }
+    setSlug(slugify(val));
   };
 
   const handleOpenAddModal = () => {
@@ -189,10 +180,6 @@ export default function AdminBlogPostsPage() {
     setGalleryImagesInput("");
     setQuoteText("");
     setQuoteAuthor("SIERRA TEAM");
-    setSemanticKeynotes([]);
-    setNerOrganization("");
-    setNerProductOrService("");
-    setNerConceptOrTheme("");
     setSeoTitle("");
     setSeoDescription("");
     setSeoKeywords("");
@@ -220,10 +207,6 @@ export default function AdminBlogPostsPage() {
     setGalleryImagesInput((post.galleryImages || []).join(", "));
     setQuoteText(post.specialistQuote?.quote || "");
     setQuoteAuthor(post.specialistQuote?.author || "SIERRA TEAM");
-    setSemanticKeynotes(post.semanticKeynotes || []);
-    setNerOrganization((post.nerTags?.organization || []).join(", "));
-    setNerProductOrService((post.nerTags?.productOrService || []).join(", "));
-    setNerConceptOrTheme((post.nerTags?.conceptOrTheme || []).join(", "));
     setSeoTitle(post.seo?.title || "");
     setSeoDescription(post.seo?.description || "");
     setSeoKeywords((post.seo?.keywords || []).join(", "));
@@ -272,19 +255,6 @@ export default function AdminBlogPostsPage() {
         
         setQuoteText(data.specialistQuote?.quote || "");
         setQuoteAuthor(data.specialistQuote?.author || "SIERRA TEAM");
-
-        setSemanticKeynotes(
-          Array.isArray(data.semanticKeynotes)
-            ? data.semanticKeynotes.map((k: any) => ({
-                title: k.title || "",
-                description: k.description || "",
-              }))
-            : []
-        );
-
-        setNerOrganization(Array.isArray(data.nerTags?.organization) ? data.nerTags.organization.join(", ") : (data.nerTags?.organization || ""));
-        setNerProductOrService(Array.isArray(data.nerTags?.productOrService) ? data.nerTags.productOrService.join(", ") : (data.nerTags?.productOrService || ""));
-        setNerConceptOrTheme(Array.isArray(data.nerTags?.conceptOrTheme) ? data.nerTags.conceptOrTheme.join(", ") : (data.nerTags?.conceptOrTheme || ""));
 
         setSeoTitle(data.seo?.title || data.title || "");
         setSeoDescription(data.seo?.description || data.excerpt || "");
@@ -336,28 +306,6 @@ export default function AdminBlogPostsPage() {
       .map((k) => k.trim())
       .filter((k) => k.length > 0);
 
-    const nerOrgArr = nerOrganization
-      .split(",")
-      .map((s) => s.trim())
-      .filter((s) => s.length > 0);
-
-    const nerProdArr = nerProductOrService
-      .split(",")
-      .map((s) => s.trim())
-      .filter((s) => s.length > 0);
-
-    const nerConceptArr = nerConceptOrTheme
-      .split(",")
-      .map((s) => s.trim())
-      .filter((s) => s.length > 0);
-
-    const cleanedKeynotes = semanticKeynotes
-      .map((k) => ({
-        title: k.title.trim(),
-        description: k.description.trim(),
-      }))
-      .filter((k) => k.title.length > 0 || k.description.length > 0);
-
     const categoryObj = CATEGORIES.find((cat) => cat.id === category) || { label: "Dogs", id: "dog" };
 
     const payload: Partial<AdminBlogPost> = {
@@ -382,12 +330,6 @@ export default function AdminBlogPostsPage() {
       updatedAt: new Date().toISOString(),
       readingTime: Number(readingTime),
       relatedIds: editingPost?.relatedIds || [],
-      semanticKeynotes: cleanedKeynotes,
-      nerTags: {
-        organization: nerOrgArr,
-        productOrService: nerProdArr,
-        conceptOrTheme: nerConceptArr,
-      },
       seo: {
         title: seoTitle || title,
         description: seoDescription || excerpt,
@@ -431,30 +373,6 @@ export default function AdminBlogPostsPage() {
     ...post,
     serial: index + 1,
   }));
-
-  const handleAuthorImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("folder", "authors");
-
-    try {
-      const res = await axios.post("/api/upload", formData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
-
-      if (res.data?.success && res.data?.url) {
-        setAuthorImage(res.data.url);
-      }
-    } catch (err: any) {
-      console.error("Failed to upload author image:", err);
-      showErrorToast(err.response?.data?.message || "Failed to upload author image");
-    }
-  };
 
   const columns: GridColDef[] = [
     {
@@ -810,8 +728,8 @@ export default function AdminBlogPostsPage() {
                 </div>
               </div>
 
-              {/* Author, Role & Author Image */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {/* Author & Role */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-1.5">
                     Author Name
@@ -834,18 +752,6 @@ export default function AdminBlogPostsPage() {
                     value={authorRole}
                     onChange={(e) => setAuthorRole(e.target.value)}
                     className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-sm outline-none focus:border-[#005AA9]/30 focus:ring-4 focus:ring-[#005AA9]/5 font-semibold text-slate-800"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-1.5">
-                    Author Image URL / Upload
-                  </label>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleAuthorImageChange}
-                    className="w-full px-4 py-2 rounded-2xl border border-slate-200 text-xs outline-none focus:border-[#005AA9]/30 font-semibold text-slate-800 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-50 file:text-[#005AA9] hover:file:bg-sky-100"
                   />
                 </div>
               </div>
@@ -1009,16 +915,14 @@ export default function AdminBlogPostsPage() {
               {/* Content */}
               <div>
                 <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-1.5">
-                  Post Content (Markdown supported)
+                  Post Content
                 </label>
-                <textarea
-                  rows={8}
-                  required
-                  placeholder="Write post content. Use '# Heading', '## Subheading', '- Bullet points', or '[Link Text](/path)'."
-                  value={content}
-                  onChange={(e) => setContent(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-sm font-mono outline-none focus:border-[#005AA9]/30 focus:ring-4 focus:ring-[#005AA9]/5 font-semibold text-slate-800 resize-y"
-                />
+
+                <BlogRichTextEditor value={content} onChange={setContent} />
+
+                <p className="mt-2 text-[11px] font-medium text-slate-500">
+                  Use the toolbar above to format headings, bold/italic text, links, bullet lists, numbered lists, and tables, or paste formatted content directly from Word or Google Docs.
+                </p>
               </div>
 
               {/* Specialist Quote */}
@@ -1046,119 +950,6 @@ export default function AdminBlogPostsPage() {
                       placeholder="e.g. SIERRA TEAM"
                       value={quoteAuthor}
                       onChange={(e) => setQuoteAuthor(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 bg-white text-sm outline-none focus:border-[#005AA9]/30 font-semibold text-slate-800"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Semantic Keynotes */}
-              <div className="p-4.5 rounded-2xl border border-slate-100 bg-slate-50/50 space-y-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h4 className="text-xs font-black text-slate-700 uppercase tracking-widest">Semantic Keynotes</h4>
-                    <p className="text-[11px] text-slate-400 font-semibold mt-0.5">Summary takeaways displayed in accordions</p>
-                  </div>
-                  <Button
-                    type="button"
-                    onClick={() => setSemanticKeynotes([...semanticKeynotes, { title: "", description: "" }])}
-                    variant="outline"
-                    className="h-8 rounded-xl border-[#005AA9] text-[#005AA9] text-xs font-bold px-3 hover:bg-sky-50"
-                  >
-                    <Plus className="w-3.5 h-3.5 mr-1" />
-                    Add Keynote
-                  </Button>
-                </div>
-
-                {semanticKeynotes.length === 0 ? (
-                  <p className="text-xs text-slate-400 italic">No semantic keynotes added. Click &quot;Add Keynote&quot; to add one or import from JSON.</p>
-                ) : (
-                  <div className="space-y-3">
-                    {semanticKeynotes.map((keynote, idx) => (
-                      <div key={idx} className="p-3.5 bg-white border border-slate-200 rounded-2xl space-y-2 relative shadow-sm">
-                        <div className="flex items-center justify-between gap-2">
-                          <input
-                            type="text"
-                            placeholder={`Keynote #${idx + 1} Title (e.g. Tailoring Life-Stage and Breed Care)`}
-                            value={keynote.title}
-                            onChange={(e) => {
-                              const next = [...semanticKeynotes];
-                              next[idx].title = e.target.value;
-                              setSemanticKeynotes(next);
-                            }}
-                            className="flex-1 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold outline-none focus:border-[#005AA9]/30 text-slate-800"
-                          />
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setSemanticKeynotes(semanticKeynotes.filter((_, i) => i !== idx));
-                            }}
-                            className="p-1.5 text-slate-400 hover:text-red-500 rounded-lg hover:bg-red-50 transition-colors"
-                            title="Remove Keynote"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        </div>
-                        <textarea
-                          rows={2}
-                          placeholder={`Keynote #${idx + 1} Description...`}
-                          value={keynote.description}
-                          onChange={(e) => {
-                            const next = [...semanticKeynotes];
-                            next[idx].description = e.target.value;
-                            setSemanticKeynotes(next);
-                          }}
-                          className="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold outline-none focus:border-[#005AA9]/30 text-slate-700 resize-y"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* NER Tags */}
-              <div className="p-4.5 rounded-2xl border border-slate-100 bg-slate-50/50 space-y-4">
-                <div>
-                  <h4 className="text-xs font-black text-slate-700 uppercase tracking-widest">NER Tags (Named Entity Recognition)</h4>
-                  <p className="text-[11px] text-slate-400 font-semibold mt-0.5">Structured entities for enhanced AI and search indexing</p>
-                </div>
-
-                <div className="space-y-3">
-                  <div>
-                    <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-1.5">
-                      Organizations (comma separated)
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. Sierra Fish and Pets, Sierra Fish & Pets"
-                      value={nerOrganization}
-                      onChange={(e) => setNerOrganization(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 bg-white text-sm outline-none focus:border-[#005AA9]/30 font-semibold text-slate-800"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-1.5">
-                      Products or Services (comma separated)
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. Dog food, Puppy food, Dog collars, Leashes, Chew toys"
-                      value={nerProductOrService}
-                      onChange={(e) => setNerProductOrService(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 bg-white text-sm outline-none focus:border-[#005AA9]/30 font-semibold text-slate-800"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-1.5">
-                      Concepts or Themes (comma separated)
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. Responsible dog ownership, Positive reinforcement training, Coat grooming"
-                      value={nerConceptOrTheme}
-                      onChange={(e) => setNerConceptOrTheme(e.target.value)}
                       className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 bg-white text-sm outline-none focus:border-[#005AA9]/30 font-semibold text-slate-800"
                     />
                   </div>

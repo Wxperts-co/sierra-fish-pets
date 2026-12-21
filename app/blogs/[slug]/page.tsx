@@ -9,6 +9,7 @@ import { BlogItem } from "@/components/blogs/BlogCard";
 import BlogSidebar from "@/components/blogs/BlogSidebar";
 import BlogComments from "@/components/blogs/BlogComments";
 import BlogHero from "@/components/blogs/BlogHero";
+import BlogContentRenderer from "@/components/blogs/BlogContentRenderer";
 import { buildInnerPageSchema } from "@/lib/pageSchema";
 
 interface BlogPostProps {
@@ -78,118 +79,6 @@ export async function generateMetadata({
     },
   };
 }
-
-const formatInlineMarkdown = (text: string) => {
-  const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
-  const elements: React.ReactNode[] = [];
-  let lastIdx = 0;
-  let match: RegExpExecArray | null;
-
-  while ((match = linkRegex.exec(text)) !== null) {
-    if (match.index > lastIdx) {
-      elements.push(text.substring(lastIdx, match.index));
-    }
-    const [_, linkText, url] = match;
-    elements.push(
-      <Link
-        key={`link-${match.index}`}
-        href={url}
-        className="text-[#005AA9] hover:underline font-bold transition-colors"
-      >
-        {linkText}
-      </Link>
-    );
-    lastIdx = linkRegex.lastIndex;
-  }
-
-  if (lastIdx < text.length) {
-    elements.push(text.substring(lastIdx));
-  }
-
-  return elements.length > 0 ? elements : text;
-};
-
-const renderContent = (content: string, specialistQuote?: { quote: string; author: string }) => {
-  let isFirstParagraph = true;
-  let paragraphCount = 0;
-  
-  const blocks = content.split("\n\n");
-  const renderedElements = [];
-  
-  for (let idx = 0; idx < blocks.length; idx++) {
-    const trimmed = blocks[idx].trim();
-    if (!trimmed) continue;
-    
-    if (trimmed.startsWith("# ")) {
-      renderedElements.push(
-        <h2 key={idx} className="text-2xl md:text-3xl font-extrabold text-slate-900 mt-8 mb-4 border-b border-slate-100 pb-3 leading-tight tracking-tight">
-          {trimmed.replace("# ", "")}
-        </h2>
-      );
-    } else if (trimmed.startsWith("## ")) {
-      renderedElements.push(
-        <h3 key={idx} className="text-xl md:text-2xl font-bold text-slate-900 mt-6 mb-3 tracking-tight">
-          {trimmed.replace("## ", "")}
-        </h3>
-      );
-    } else if (trimmed.startsWith("### ")) {
-      renderedElements.push(
-        <h4 key={idx} className="text-lg md:text-xl font-bold text-slate-900 mt-5 mb-2">
-          {trimmed.replace("### ", "")}
-        </h4>
-      );
-    } else if (trimmed.startsWith("- ")) {
-      renderedElements.push(
-        <ul key={idx} className="list-disc pl-6 space-y-2.5 my-5 text-slate-650">
-          {trimmed.split("\n").map((li, lIdx) => (
-            <li key={lIdx} className="font-medium text-sm md:text-base leading-relaxed">
-              {formatInlineMarkdown(li.replace("- ", ""))}
-            </li>
-          ))}
-        </ul>
-      );
-    } else {
-      // Regular paragraph
-      paragraphCount++;
-      
-      if (isFirstParagraph) {
-        isFirstParagraph = false;
-        const firstLetter = trimmed.charAt(0);
-        const restText = trimmed.slice(1);
-        
-        renderedElements.push(
-          <p key={idx} className="text-slate-600 leading-relaxed font-medium mb-5 text-sm md:text-base whitespace-pre-line">
-            <span className="float-left text-4xl md:text-5xl font-black text-slate-900 border border-slate-800 w-12 h-12 flex items-center justify-center mr-3.5 mt-1 bg-white select-none">
-              {firstLetter}
-            </span>
-            {formatInlineMarkdown(restText)}
-          </p>
-        );
-      } else {
-        renderedElements.push(
-          <p key={idx} className="text-slate-600 leading-relaxed font-medium mb-5 text-sm md:text-base whitespace-pre-line">
-            {formatInlineMarkdown(trimmed)}
-          </p>
-        );
-      }
-      
-      // Inject Blockquote after paragraph 2 if specialistQuote exists
-      if (paragraphCount === 2 && specialistQuote) {
-        renderedElements.push(
-          <blockquote key={`quote-${idx}`} className="my-8 pl-6 border-l-2 border-slate-900 italic text-slate-800 text-base md:text-lg relative py-2 space-y-2">
-            <span className="absolute -left-3 -top-3 text-5xl text-slate-200 font-serif leading-none select-none">“</span>
-            <p className="leading-relaxed font-medium">"{specialistQuote.quote}"</p>
-            <cite className="block text-xs font-bold tracking-widest text-slate-400 not-italic uppercase mt-2">
-              — {specialistQuote.author}
-            </cite>
-          </blockquote>
-        );
-      }
-    }
-  }
-  
-  return renderedElements;
-};
 
 export default async function BlogPostDetailPage({ params }: BlogPostProps) {
   const { slug } = await params;
@@ -394,7 +283,7 @@ export default async function BlogPostDetailPage({ params }: BlogPostProps) {
 
             {/* Formatted body contents with Drop Caps and Specialist blockquotes */}
             <div className="prose max-w-none text-slate-600 font-medium leading-relaxed">
-              {renderContent(post.content, post.specialistQuote)}
+              <BlogContentRenderer content={post.content} specialistQuote={post.specialistQuote} />
             </div>
 
             
