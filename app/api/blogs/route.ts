@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { writeFile } from "fs/promises";
 import { join } from "path";
@@ -158,8 +159,16 @@ export async function POST(request: NextRequest) {
     const blog = new BlogModel(blogData);
     await blog.save();
 
-    // Sync file system JSON
-    await syncBlogsJson();
+    // Sync file system JSON safely
+    try {
+      await syncBlogsJson();
+    } catch (syncErr) {
+      console.warn("syncBlogsJson skipped:", syncErr);
+    }
+
+    revalidatePath("/blogs");
+    revalidatePath(`/blogs/${blog.slug}`);
+    revalidatePath(`/blogs/category/${blog.categorySlug}`);
 
     return NextResponse.json({ success: true, blog }, { status: 201 });
   } catch (error) {

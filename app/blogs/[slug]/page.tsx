@@ -4,13 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock, User, Sparkles } from "lucide-react";
-import blogsData from "@/data/blogs.json";
-import { BlogItem } from "@/components/blogs/BlogCard";
+import { getPublishedBlogs } from "@/lib/getBlogs";
 import BlogSidebar from "@/components/blogs/BlogSidebar";
 import BlogComments from "@/components/blogs/BlogComments";
 import BlogHero from "@/components/blogs/BlogHero";
 import BlogContentRenderer from "@/components/blogs/BlogContentRenderer";
 import { buildInnerPageSchema } from "@/lib/pageSchema";
+
+export const dynamic = "force-dynamic";
 
 interface BlogPostProps {
   params: Promise<{
@@ -22,7 +23,7 @@ export async function generateMetadata({
   params,
 }: BlogPostProps): Promise<Metadata> {
   const { slug } = await params;
-  const posts = blogsData as BlogItem[];
+  const posts = await getPublishedBlogs();
   const post = posts.find((p) => p.slug === slug);
 
   if (!post) {
@@ -82,7 +83,7 @@ export async function generateMetadata({
 
 export default async function BlogPostDetailPage({ params }: BlogPostProps) {
   const { slug } = await params;
-  const posts = blogsData as BlogItem[];
+  const posts = await getPublishedBlogs();
   const post = posts.find((p) => p.slug === slug);
 
   if (!post) {
@@ -319,9 +320,9 @@ export default async function BlogPostDetailPage({ params }: BlogPostProps) {
   );
 }
 
-// Generate static routes for all posts in blogs.json
+// Generate static routes for all posts
 export async function generateStaticParams() {
-  const posts = blogsData as BlogItem[];
+  const posts = await getPublishedBlogs();
   return posts.map((post) => ({
     slug: post.slug,
   }));

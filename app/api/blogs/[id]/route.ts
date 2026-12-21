@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import mongoose from "mongoose";
 import { writeFile } from "fs/promises";
@@ -181,8 +182,16 @@ export async function PATCH(
     Object.assign(blog, parsed.data);
     await blog.save();
 
-    // Sync filesystem
-    await syncBlogsJson();
+    // Sync filesystem safely
+    try {
+      await syncBlogsJson();
+    } catch (syncErr) {
+      console.warn("syncBlogsJson skipped:", syncErr);
+    }
+
+    revalidatePath("/blogs");
+    revalidatePath(`/blogs/${blog.slug}`);
+    revalidatePath(`/blogs/category/${blog.categorySlug}`);
 
     return NextResponse.json({ success: true, blog }, { status: 200 });
   } catch (error) {
@@ -214,8 +223,14 @@ export async function DELETE(
 
     await blog.deleteOne();
 
-    // Sync filesystem
-    await syncBlogsJson();
+    // Sync filesystem safely
+    try {
+      await syncBlogsJson();
+    } catch (syncErr) {
+      console.warn("syncBlogsJson skipped:", syncErr);
+    }
+
+    revalidatePath("/blogs");
 
     return NextResponse.json(
       { success: true, message: "Blog post deleted successfully." },

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import BlogsContainer from "@/components/blogs/BlogsContainer";
-import blogsData from "@/data/blogs.json";
-import { BlogItem } from "@/components/blogs/BlogCard";
+import { getPublishedBlogs } from "@/lib/getBlogs";
 import { buildInnerPageSchema } from "@/lib/pageSchema";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Pet & Aquarium Care Blog | Sierra Fish & Pets",
@@ -45,7 +46,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BlogsPage() {
+export default async function BlogsPage() {
+  const posts = await getPublishedBlogs();
   const structuredData = buildInnerPageSchema({
     url: "https://www.sierrafishandpets.com/blogs",
     pageType: "Blog",
@@ -87,7 +89,7 @@ export default function BlogsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <BlogsContainer posts={blogsData as BlogItem[]} />
+      <BlogsContainer posts={posts} />
     </>
   );
 }

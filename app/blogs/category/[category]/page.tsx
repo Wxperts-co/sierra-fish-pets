@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import BlogsContainer from "@/components/blogs/BlogsContainer";
-import blogsData from "@/data/blogs.json";
-import { BlogItem } from "@/components/blogs/BlogCard";
+import { getPublishedBlogs } from "@/lib/getBlogs";
+
+export const dynamic = "force-dynamic";
 
 interface CategoryPageProps {
   params: Promise<{
@@ -150,6 +151,7 @@ export async function generateMetadata({
 
 export default async function BlogCategoryPage({ params }: CategoryPageProps) {
   const { category } = await params;
+  const posts = await getPublishedBlogs();
   return (
     <>
       <script
@@ -206,7 +208,7 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
           ),
         }}
       />
-      <BlogsContainer initialCategory={category} posts={blogsData as BlogItem[]} />
+      <BlogsContainer initialCategory={category} posts={posts} />
     </>
   );
 }
