@@ -47,63 +47,259 @@
     ],
     "schema": {
       "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "@id": "https://sierrafishandpets.com/blogs/power-outage-aquarium-guide#blogposting",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://sierrafishandpets.com/blogs/power-outage-aquarium-guide"
-      },
-      "headline": "Power Outage and Your Aquarium - What Fish Owners Should Do First",
-      "description": "Discover what to do when a power outage hits your aquarium. Learn how to protect fish, maintain oxygen levels, and inspect filters safely with Sierra Fish & Pets.",
-      "image": [
-        "https://www.sierrafishandpets.com/aquarium-care-during-power-outage.png"
-      ],
-      "author": {
-        "@type": "Person",
-        "name": "Mr. Jonas Sternberg"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Sierra Fish & Pets",
-        "url": "https://sierrafishandpets.com/"
-      },
-      "inLanguage": "en-US",
-      "articleSection": "Aquarium Care",
-      "keywords": [
-        "aquarium power outage",
-        "fish tank power cut",
-        "aquarium emergency supplies",
-        "battery operated air pump for fish",
-        "how to keep fish alive during power outage",
-        "saltwater aquarium backup power"
-      ],
-      "about": [
+      "@graph": [
         {
-          "@type": "Thing",
-          "name": "Aquarium care"
+          "@type": "WebPage",
+          "@id": "https://www.sierrafishandpets.com/blogs/power-outage-aquarium-guide#webpage",
+          "url": "https://www.sierrafishandpets.com/blogs/power-outage-aquarium-guide",
+          "name": "Aquarium Power Outage Guide: What Fish Owners Must Do First",
+          "description": "Discover what to do when a power outage hits your aquarium. Learn how to protect fish, maintain oxygen levels, and inspect filters safely with Sierra Fish & Pets.",
+          "about": [
+            {
+              "@type": "Service",
+              "name": "Aquarium Emergency Preparedness",
+              "description": "Strategies and protocols for maintaining water quality, oxygen levels, and equipment safety during unexpected power outages."
+            },
+            {
+              "@type": "DefinedTerm",
+              "name": "Aquarium Filtration and Beneficial Bacteria",
+              "description": "Understanding how filter stagnation affects beneficial bacteria and waste breakdown during electrical interruptions."
+            },
+            {
+              "@type": "Service",
+              "name": "Battery-Operated Air Pump",
+              "description": "Emergency backup equipment utilized to maintain water movement and dissolved oxygen exchange when main power fails."
+            },
+            {
+              "@type": "DefinedTerm",
+              "name": "Water Parameter Monitoring",
+              "description": "Testing ammonia and nitrite levels to assess tank health after normal filtration operations resume."
+            }
+          ],
+          "abstract": "This guide provides aquarium owners with essential steps to manage unexpected power outages safely. It details how to monitor dissolved oxygen levels, inspect stagnant filtration equipment, and utilize emergency backup supplies to maintain aquatic ecosystem stability.",
+          "keywords": [
+            "Aquarium Power Outage Guide",
+            "Aquarium Care",
+            "Power Outage",
+            "Water Quality",
+            "Filtration",
+            "Emergency Preparedness",
+            "Mr. Jonas Sternberg",
+            "Sierra Fish & Pets"
+          ],
+          "mentions": [
+            {
+              "@type": "Organization",
+              "name": "Sierra Fish & Pets"
+            },
+            {
+              "@type": "Person",
+              "name": "Mr. Jonas Sternberg"
+            },
+            {
+              "@type": "Service",
+              "name": "Aquarium Consulting"
+            },
+            {
+              "@type": "Service",
+              "name": "Aquarium Installation"
+            },
+            {
+              "@type": "Service",
+              "name": "Aquarium Water Testing"
+            },
+            {
+              "@type": "Service",
+              "name": "Aquarium Support"
+            },
+            {
+              "@type": "Service",
+              "name": "Battery-Operated Air Pump"
+            },
+            {
+              "@type": "Thing",
+              "name": "Air Stone"
+            },
+            {
+              "@type": "Thing",
+              "name": "Airline Tubing"
+            },
+            {
+              "@type": "Thing",
+              "name": "Aquarium Thermometer"
+            },
+            {
+              "@type": "Thing",
+              "name": "Water Testing Kit"
+            },
+            {
+              "@type": "DefinedTerm",
+              "name": "Aquarium Care"
+            },
+            {
+              "@type": "DefinedTerm",
+              "name": "Power Outage"
+            },
+            {
+              "@type": "DefinedTerm",
+              "name": "Water Quality"
+            },
+            {
+              "@type": "DefinedTerm",
+              "name": "Filtration"
+            },
+            {
+              "@type": "DefinedTerm",
+              "name": "Emergency Preparedness"
+            },
+            {
+              "@type": "City",
+              "name": "Renton"
+            },
+            {
+              "@type": "State",
+              "name": "WA"
+            },
+            {
+              "@type": "AdministrativeArea",
+              "name": "Renton, WA 98057"
+            },
+            {
+              "@type": "City",
+              "name": "Kent"
+            },
+            {
+              "@type": "City",
+              "name": "Tukwila"
+            },
+            {
+              "@type": "City",
+              "name": "SeaTac"
+            },
+            {
+              "@type": "City",
+              "name": "Covington"
+            },
+            {
+              "@type": "City",
+              "name": "Newcastle"
+            },
+            {
+              "@type": "City",
+              "name": "Bellevue"
+            },
+            {
+              "@type": "City",
+              "name": "Seattle"
+            },
+            {
+              "@type": "City",
+              "name": "Des Moines"
+            },
+            {
+              "@type": "City",
+              "name": "Maple Valley"
+            },
+            {
+              "@type": "DefinedTerm",
+              "name": "Ammonia"
+            },
+            {
+              "@type": "DefinedTerm",
+              "name": "Nitrite"
+            },
+            {
+              "@type": "DefinedTerm",
+              "name": "Dissolved Oxygen"
+            },
+            {
+              "@type": "DefinedTerm",
+              "name": "Filter Media"
+            },
+            {
+              "@type": "DefinedTerm",
+              "name": "Canister Filters"
+            },
+            {
+              "@type": "DefinedTerm",
+              "name": "Gas Exchange"
+            },
+            {
+              "@type": "DefinedTerm",
+              "name": "Water Circulation"
+            },
+            {
+              "@type": "DefinedTerm",
+              "name": "Main Electricity Supply"
+            },
+            {
+              "@type": "DefinedTerm",
+              "name": "Backup Power Supply"
+            }
+          ],
+          "isPartOf": {
+            "@id": "https://www.sierrafishandpets.com/#website"
+          },
+          "publisher": {
+            "@id": "https://www.sierrafishandpets.com/#localbusiness"
+          },
+          "creator": {
+            "@type": "Organization",
+            "@id": "https://wxperts.co",
+            "name": "Wxperts Inc.",
+            "url": "https://wxperts.co"
+          },
+          "maintainer": {
+            "@type": "Organization",
+            "@id": "https://wxperts.co"
+          },
+          "breadcrumb": {
+            "@id": "https://www.sierrafishandpets.com/blogs/power-outage-aquarium-guide#breadcrumb"
+          },
+          "mainEntity": {
+            "@id": "https://www.sierrafishandpets.com/blogs/power-outage-aquarium-guide#article"
+          }
         },
         {
-          "@type": "Thing",
-          "name": "Aquarium emergency preparedness"
+          "@type": "BreadcrumbList",
+          "@id": "https://www.sierrafishandpets.com/blogs/power-outage-aquarium-guide#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.sierrafishandpets.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://www.sierrafishandpets.com/blogs/power-outage-aquarium-guide"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Power Outage and Your Aquarium - What Fish Owners Should Do First",
+              "item": "https://www.sierrafishandpets.com/blogs/power-outage-aquarium-guide"
+            }
+          ]
         },
         {
-          "@type": "Thing",
-          "name": "Fish health and welfare"
-        },
-        {
-          "@type": "Thing",
-          "name": "Aquarium filtration"
-        },
-        {
-          "@type": "Thing",
-          "name": "Water quality management"
+          "@type": "BlogPosting",
+          "@id": "https://www.sierrafishandpets.com/blogs/power-outage-aquarium-guide#article",
+          "headline": "Aquarium Power Outage Guide: What Fish Owners Must Do First",
+          "description": "Discover what to do when a power outage hits your aquarium. Learn how to protect fish, maintain oxygen levels, and inspect filters safely with Sierra Fish & Pets.",
+          "image": "https://www.sierrafishandpets.com/api/uploads/blogs/1797887382011-48613-aquarium-care-during-power-outage.png",
+          "author": {
+            "@type": "Person",
+            "name": "Mr. Jonas Sternberg"
+          },
+          "publisher": {
+            "@id": "https://www.sierrafishandpets.com/#localbusiness"
+          },
+          "mainEntityOfPage": "https://www.sierrafishandpets.com/blogs/power-outage-aquarium-guide"
         }
-      ],
-      "isPartOf": {
-        "@type": "Blog",
-        "name": "Sierra Fish & Pets Blog",
-        "url": "https://sierrafishandpets.com/blogs"
-      }
+      ]
     }
   },
   {
