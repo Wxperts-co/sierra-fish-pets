@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { useRouter, usePathname } from "next/navigation";
 import blogsData from "@/data/blogs.json";
 import BlogHero from "./BlogHero";
 import BlogGrid from "./BlogGrid";
@@ -41,6 +42,8 @@ const mapCategoryParam = (param: string): string => {
 };
 
 export default function BlogsContainer({ initialCategory, posts: propPosts }: BlogsContainerProps) {
+  const router = useRouter();
+  const pathname = usePathname();
   const [activeCategory, setActiveCategory] = useState<string>(() =>
     initialCategory ? mapCategoryParam(initialCategory) : "all"
   );
@@ -49,8 +52,18 @@ export default function BlogsContainer({ initialCategory, posts: propPosts }: Bl
   useEffect(() => {
     if (initialCategory) {
       setActiveCategory(mapCategoryParam(initialCategory));
+    } else {
+      setActiveCategory("all");
     }
   }, [initialCategory]);
+
+  const handleCategoryChange = (newCategory: string) => {
+    const targetUrl =
+      newCategory === "all" ? "/blogs" : `/blogs/category/${newCategory}`;
+    if (pathname !== targetUrl) {
+      router.push(targetUrl, { scroll: false });
+    }
+  };
 
   const posts = propPosts || (blogsData as BlogItem[]);
 
@@ -101,7 +114,7 @@ export default function BlogsContainer({ initialCategory, posts: propPosts }: Bl
       <BlogGrid
         posts={posts}
         activeCategory={activeCategory}
-        onCategoryChange={setActiveCategory}
+        onCategoryChange={handleCategoryChange}
       />
 
       {/* Auto-published Soro SEO Blog Widget (Temporarily deactivated - uncomment when needed) */}

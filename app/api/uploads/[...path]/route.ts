@@ -25,13 +25,19 @@ export async function GET(
     }
 
     const filePath = join(process.cwd(), "..", "sierra-uploads", ...pathSegments);
+    const fallbackPath = join(process.cwd(), "public", "uploads", ...pathSegments);
 
-    const fileBuffer = await readFile(filePath);
+    let fileBuffer: Buffer;
+    try {
+      fileBuffer = await readFile(filePath);
+    } catch {
+      fileBuffer = await readFile(fallbackPath);
+    }
     
     const ext = pathSegments[pathSegments.length - 1].split(".").pop()?.toLowerCase() || "";
     const contentType = MIME_TYPES[ext] || "application/octet-stream";
 
-    return new NextResponse(fileBuffer, {
+    return new NextResponse(new Uint8Array(fileBuffer), {
       headers: {
         "Content-Type": contentType,
         "Cache-Control": "public, max-age=31536000, immutable", // Cache heavily for performance

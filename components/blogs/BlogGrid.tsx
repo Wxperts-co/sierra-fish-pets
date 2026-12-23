@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { useRouter, usePathname } from "next/navigation";
 import { Search, ChevronLeft, ChevronRight, BookOpen } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -26,10 +27,25 @@ const categories = [
 ];
 
 export default function BlogGrid({ posts, activeCategory, onCategoryChange }: BlogGridProps) {
+  const router = useRouter();
+  const pathname = usePathname();
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTag, setActiveTag] = useState<string | null>(null);
   const [activeArchive, setActiveArchive] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
+
+  const updateQueryParam = (key: string, value: string | null) => {
+    if (typeof window === "undefined") return;
+    const currentPath = pathname || "/blogs";
+    const params = new URLSearchParams(window.location.search);
+    if (value) {
+      params.set(key, value);
+    } else {
+      params.delete(key);
+    }
+    const qs = params.toString();
+    router.replace(qs ? `${currentPath}?${qs}` : currentPath, { scroll: false });
+  };
 
   // Load initial filters from URL parameters on mount
   useEffect(() => {
@@ -143,27 +159,31 @@ export default function BlogGrid({ posts, activeCategory, onCategoryChange }: Bl
                 {activeTag && (
                   <span className="bg-white border border-blue-200 px-3 py-1 rounded-xl flex items-center gap-1.5 shadow-sm">
                     Tag: #{activeTag}
-                    <button onClick={() => setActiveTag(null)} className="hover:text-red-500 font-bold ml-1 cursor-pointer">×</button>
+                    <button onClick={() => { setActiveTag(null); updateQueryParam("tag", null); }} className="hover:text-red-500 font-bold ml-1 cursor-pointer">×</button>
                   </span>
                 )}
                 {activeArchive && (
                   <span className="bg-white border border-blue-200 px-3 py-1 rounded-xl flex items-center gap-1.5 shadow-sm">
                     Archive: {activeArchive}
-                    <button onClick={() => setActiveArchive(null)} className="hover:text-red-500 font-bold ml-1 cursor-pointer">×</button>
+                    <button onClick={() => { setActiveArchive(null); updateQueryParam("archive", null); }} className="hover:text-red-500 font-bold ml-1 cursor-pointer">×</button>
                   </span>
                 )}
                 {searchQuery && (
                   <span className="bg-white border border-blue-200 px-3 py-1 rounded-xl flex items-center gap-1.5 shadow-sm">
                     Search: "{searchQuery}"
-                    <button onClick={() => setSearchQuery("")} className="hover:text-red-500 font-bold ml-1 cursor-pointer">×</button>
+                    <button onClick={() => { setSearchQuery(""); updateQueryParam("search", null); }} className="hover:text-red-500 font-bold ml-1 cursor-pointer">×</button>
                   </span>
                 )}
                 <button
                   onClick={() => {
-                    onCategoryChange("all");
                     setActiveTag(null);
                     setActiveArchive(null);
                     setSearchQuery("");
+                    if (pathname !== "/blogs" || (typeof window !== "undefined" && window.location.search)) {
+                      router.push("/blogs");
+                    } else {
+                      onCategoryChange("all");
+                    }
                   }}
                   className="ml-auto text-xs text-[#005AA9] hover:text-[#002244] font-extrabold uppercase tracking-widest cursor-pointer"
                 >

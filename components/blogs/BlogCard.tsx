@@ -29,6 +29,8 @@ export interface BlogItem {
     title: string;
     description: string;
     keywords: string[];
+    ogTitle?: string;
+    ogDescription?: string;
   };
   specialistQuote?: {
     quote: string;

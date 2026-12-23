@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import BlogsContainer from "@/components/blogs/BlogsContainer";
 import { getPublishedBlogs } from "@/lib/getBlogs";
+import { buildInnerPageSchema } from "@/lib/pageSchema";
 
 export const dynamic = "force-dynamic";
 
@@ -163,7 +164,6 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
                 category.charAt(0).toUpperCase() +
                 category.slice(1).replace(/-/g, " ");
               const config = CATEGORY_BLOG_META[category.toLowerCase()];
-              const { buildInnerPageSchema } = require("@/lib/pageSchema");
               return buildInnerPageSchema({
                 url: `https://www.sierrafishandpets.com/blogs/category/${category}`,
                 name:

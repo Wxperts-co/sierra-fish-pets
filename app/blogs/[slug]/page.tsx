@@ -47,6 +47,9 @@ export async function generateMetadata({
     ? (post.coverImage.startsWith("http") ? post.coverImage : `${baseUrl}${post.coverImage}`)
     : undefined;
 
+  const ogTitle = post.seo?.ogTitle || title;
+  const ogDescription = post.seo?.ogDescription || description;
+
   return {
     title,
     description,
@@ -55,8 +58,8 @@ export async function generateMetadata({
       canonical: canonicalUrl,
     },
     openGraph: {
-      title,
-      description,
+      title: ogTitle,
+      description: ogDescription,
       url: canonicalUrl,
       type: "article",
       publishedTime: post.publishedAt,
