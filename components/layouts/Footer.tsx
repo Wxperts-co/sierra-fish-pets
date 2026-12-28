@@ -193,7 +193,7 @@ export default function Footer() {
               Renton City's premier destination for aquatic life &amp; pets.
               Family-owned, expert care .{" "}
               <a
-                href="mailto:info@sierrafishandpets.net"
+                href="mailto:info@sierrafishandpets.com"
                 className="font-medium text-[#005AA9] hover:underline"
               >
                 info@sierrafishandpets.com
