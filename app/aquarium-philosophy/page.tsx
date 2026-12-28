@@ -1,4 +1,5 @@
-import AquariumPhilosophyPage, { metadata } from "../services/aquarium/aquarium-philosophy/page";
+import { permanentRedirect } from "next/navigation";
 
-export { metadata };
-export default AquariumPhilosophyPage;
+export default function AquariumPhilosophyRedirect() {
+  permanentRedirect("/services/aquarium/aquarium-philosophy");
+}

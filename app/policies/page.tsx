@@ -273,11 +273,11 @@ export default function PoliciesPage() {
                 <span>Contact Customer Service</span>
               </Link>
               <a
-                href="tel:4252263270"
+                href="tel:4252263215"
                 className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-6 py-3 rounded-2xl text-xs transition-all"
               >
                 <Phone className="w-4 h-4" />
-                <span>(425) 226-3270</span>
+                <span>(425) 226-3215</span>
               </a>
             </div>
           </div>

@@ -170,10 +170,10 @@ export default function FaqClient() {
             </div>
             <div className="flex flex-col items-center py-4 md:py-5 px-3 text-center">
               <span className="text-xl md:text-2xl font-black text-cyan-300">
-                48 Hours
+                7-Day
               </span>
               <span className="text-xs font-semibold text-blue-100 mt-0.5">
-                Fish Guarantee
+                Freshwater Fish Guarantee
               </span>
             </div>
             <div className="flex flex-col items-center py-4 md:py-5 px-3 text-center">
@@ -311,8 +311,20 @@ export default function FaqClient() {
                     Visit Our Store
                   </h4>
                   <p className="text-xs text-blue-100/90 mt-1 leading-relaxed font-normal">
-                    601 S 3rd St, Renton, WA 98057<br />
-                    <span className="text-cyan-200/80 font-medium">Mon–Sat 10–7 · Sun 11–6</span>
+                    <a
+                      href="https://maps.app.goo.gl/48Q7dQBbespuFhX27"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-cyan-300/60 hover:text-cyan-200 transition-colors"
+                    >
+                      601 S Grady Way Suite M, Renton, WA 98057
+                    </a>
+                    <br />
+                    <span className="text-cyan-200/80 font-medium block mt-1">
+                      Mon–Fri: 11:00 AM – 7:00 PM
+                      <br />
+                      Sat: 11:00 AM – 7:00 PM · Sun: 11:00 AM – 5:00 PM
+                    </span>
                   </p>
                 </div>
               </div>

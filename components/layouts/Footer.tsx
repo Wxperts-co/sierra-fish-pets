@@ -212,7 +212,7 @@ export default function Footer() {
                 WA 98057
               </a>
               <a
-                href="tel:5306711147"
+                href="tel:4252263215"
                 className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-slate-600 transition-colors hover:border-[#005AA9] hover:text-[#005AA9]"
               >
                 <Phone className="h-3 w-3" /> 425-226-3215
