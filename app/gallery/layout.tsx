@@ -47,42 +47,146 @@ export default function GalleryLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const jsonLd = buildInnerPageSchema({
-    url: "https://www.sierrafishandpets.com/gallery",
-    name: "Gallery Pet Shop Renton & Seattle WA | Sierra Fish & Pets",
-    description:
-      "Sierra Fish and Pets invites Renton and Seattle families to explore their vibrant store gallery displaying healthy animals, custom aquariums, and quality supplies.",
-    pageType: ["WebPage", "CollectionPage"],
-    breadcrumbs: [
-      { name: "Home", item: "https://www.sierrafishandpets.com" },
-      { name: "Gallery", item: "https://www.sierrafishandpets.com/gallery" },
-    ],
-    abstract:
-      "Photo gallery showcasing Sierra Fish & Pets in Renton, Washington, featuring custom freshwater and saltwater aquariums, tropical fish walls, reptiles, birds, small animals, and in-store pet supplies.",
-    keywords: [
-      "Sierra Fish & Pets gallery",
-      "Renton pet shop photos",
-      "custom aquarium gallery",
-      "tropical fish wall Renton WA",
-      "Seattle pet shop gallery",
-    ],
-    about: [
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
       {
-        "@type": "Thing",
-        name: "Store & Livestock Photo Gallery",
+        "@type": "CollectionPage",
+        "@id": "https://www.sierrafishandpets.com/gallery#webpage",
+        url: "https://www.sierrafishandpets.com/gallery",
+        name: "Gallery Pet Shop Seattle WA | Sierra Fish & Pets",
         description:
-          "Visual tour of Sierra Fish & Pets aquarium displays, tropical fish sections, reptile terrariums, and store aisles in Renton, WA.",
+          "Sierra Fish and Pets invites Seattle families to explore their vibrant store gallery displaying healthy animals, custom aquariums, and quality supplies.",
+        about: [
+          {
+            "@type": "Thing",
+            name: "Store Gallery",
+            description:
+              "Visual showcase of the pet shop interior, healthy animals, and custom aquarium setups.",
+          },
+          {
+            "@type": "Thing",
+            name: "Aquatic Life",
+            description:
+              "Freshwater and saltwater fish displayed within the store gallery.",
+          },
+          {
+            "@type": "Thing",
+            name: "Pets and Animals",
+            description:
+              "Various pet species showcased in the retail store environment.",
+          },
+          {
+            "@type": "Thing",
+            name: "Custom Aquariums",
+            description:
+              "Display of aquatic installations and aquascaping designs.",
+          },
+          {
+            "@type": "Thing",
+            name: "Pet Supplies",
+            description:
+              "Quality retail supplies and accessories available at Sierra Fish and Pets.",
+          },
+        ],
+        abstract:
+          "The gallery page for Sierra Fish and Pets offers Seattle families a visual tour of the retail store, highlighting healthy animals, custom aquariums, freshwater and saltwater fish, and quality pet supplies. It serves as an interactive photographic showcase of the premier pet destination in Renton, WA.",
+        keywords: [
+          "Gallery",
+          "Pet Shop",
+          "Seattle WA",
+          "Sierra Fish & Pets",
+          "Aquarium",
+          "Freshwater Fish",
+          "Saltwater Fish",
+          "Reptiles",
+          "Birds",
+          "Small Animals",
+          "Store Tour",
+          "Renton",
+        ],
+        mentions: [
+          { "@type": "Organization", name: "Sierra Fish & Pets" },
+          { "@type": "City", name: "Seattle" },
+          { "@type": "City", name: "Renton" },
+          { "@type": "AdministrativeArea", name: "WA" },
+          { "@type": "Thing", name: "Gallery" },
+          { "@type": "Thing", name: "Store" },
+          { "@type": "Thing", name: "Dog" },
+          { "@type": "Thing", name: "Cat" },
+          { "@type": "Thing", name: "Fish" },
+          { "@type": "Thing", name: "Reptiles" },
+          { "@type": "Thing", name: "Bird" },
+          { "@type": "Thing", name: "Small Pet" },
+          { "@type": "Thing", name: "Gift cards" },
+          { "@type": "Thing", name: "Coupons" },
+          { "@type": "Thing", name: "Flyers" },
+          { "@type": "Thing", name: "Customer Stories" },
+          { "@type": "Thing", name: "FAQ's" },
+          { "@type": "Service", name: "Aquarium Services" },
+          { "@type": "Service", name: "Aquarium Consulting & Design" },
+          { "@type": "Thing", name: "Aquarium Philosophy" },
+          { "@type": "Service", name: "Aquarium Installation" },
+          { "@type": "Thing", name: "Aqua Jet Water Cleaning System" },
+          { "@type": "Service", name: "Aquarium Water Testing" },
+          { "@type": "Thing", name: "Fish of the Month Club" },
+          { "@type": "Service", name: "Pet Nails and Wing Trim" },
+          { "@type": "Service", name: "Store Tour & Loyalty Program" },
+          { "@type": "Event", name: "Dog Adoption Events" },
+          { "@type": "Service", name: "Special Order Animals" },
+          { "@type": "Thing", name: "Brands" },
+          { "@type": "Thing", name: "All Brands" },
+          { "@type": "Thing", name: "Dog Brands" },
+          { "@type": "Thing", name: "Cat Brands" },
+          { "@type": "Thing", name: "Aquatic Brands" },
+          { "@type": "Thing", name: "Reptile Brands" },
+          { "@type": "Organization", name: "Instagram" },
+          { "@type": "Organization", name: "Facebook" },
+          { "@type": "Organization", name: "YouTube" },
+          { "@type": "Organization", name: "Yelp" },
+          { "@type": "City", name: "Kent" },
+          { "@type": "City", name: "Tukwila" },
+          { "@type": "City", name: "SeaTac" },
+          { "@type": "City", name: "Covington" },
+          { "@type": "City", name: "Newcastle" },
+          { "@type": "City", name: "Bellevue" },
+          { "@type": "City", name: "Des Moines" },
+          { "@type": "City", name: "Maple Valley" },
+        ],
+        isPartOf: { "@id": "https://www.sierrafishandpets.com/#website" },
+        publisher: { "@id": "https://www.sierrafishandpets.com/#localbusiness" },
+        creator: {
+          "@type": "Organization",
+          "@id": "https://wxperts.co",
+          name: "Wxperts Inc.",
+          url: "https://wxperts.co",
+        },
+        maintainer: {
+          "@type": "Organization",
+          "@id": "https://wxperts.co",
+        },
+        breadcrumb: { "@id": "https://www.sierrafishandpets.com/gallery#breadcrumb" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.sierrafishandpets.com/gallery#breadcrumb",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://www.sierrafishandpets.com",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Gallery",
+            item: "https://www.sierrafishandpets.com/gallery",
+          },
+        ],
       },
     ],
-    definedTerms: [
-      "Store Photo Gallery",
-      "Aquarium Showcase",
-      "Tropical Fish Section",
-      "Saltwater Reef Displays",
-      "Reptile Terrarium Exhibits",
-      "Bird & Small Pet Habitats",
-    ],
-  });
+  };
 
   return (
     <>

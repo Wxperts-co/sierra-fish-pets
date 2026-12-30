@@ -48,41 +48,122 @@ export default function GiftCardsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const jsonLd = buildInnerPageSchema({
-    url: "https://www.sierrafishandpets.com/gift-cards",
-    name: "Gift Cards: Digital & Physical | Sierra Fish & Pets Renton",
-    description:
-      "Purchase digital e-gift cards and physical gift cards powered by Factor4 for seamless in-store use at Sierra Fish & Pets in Renton, WA.",
-    pageType: "WebPage",
-    breadcrumbs: [
-      { name: "Home", item: "https://www.sierrafishandpets.com" },
-      { name: "Gift Cards", item: "https://www.sierrafishandpets.com/gift-cards" },
-    ],
-    abstract:
-      "Digital e-gift cards and traditional physical gift cards for Sierra Fish & Pets in Renton, WA, processed through Factor4 for convenient in-store redemption on tropical fish, aquariums, pet food, and supplies.",
-    keywords: [
-      "pet gift cards Renton WA",
-      "aquarium gift card",
-      "Factor4 gift cards",
-      "Sierra Fish & Pets gift cards",
-      "pet supply gift voucher",
-    ],
-    about: [
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
       {
-        "@type": "Service",
-        name: "In-Store & Digital Gift Cards (Factor4)",
+        "@type": "CollectionPage",
+        "@id": "https://www.sierrafishandpets.com/gift-cards#webpage",
+        url: "https://www.sierrafishandpets.com/gift-cards",
+        name: "Sierra Fish & Pets Gift Cards - Sierra Fish & Pets",
         description:
-          "Physical and digital gift cards powered by Factor4 for in-store shopping at Sierra Fish & Pets in Renton, WA.",
+          "Purchase an eGift Card or Traditional Gift card from Sierra Fish & Pets. Available in denominations from $10.00 to $500.00.",
+        about: [
+          {
+            "@type": "Service",
+            name: "eGift Card",
+            description:
+              "Digital gift card delivered in minutes, available in denominations from $10.00 to $500.00.",
+          },
+          {
+            "@type": "Service",
+            name: "Traditional Gift Card",
+            description:
+              "Physical gift card sent through the mail with flexible shipping options, available in denominations from $10.00 to $500.00.",
+          },
+        ],
+        abstract:
+          "The Sierra Fish & Pets gift cards page offers customers the option to purchase digital eGift Cards delivered in minutes or physical Traditional Gift Cards shipped by mail. Both card types are available in denominations ranging from $10.00 to $500.00.",
+        keywords: [
+          "Sierra Fish & Pets",
+          "Gift Cards",
+          "eGift Card",
+          "Traditional Gift Card",
+          "shopping cart",
+        ],
+        mentions: [
+          { "@type": "Organization", name: "Sierra Fish & Pets" },
+          { "@type": "Service", name: "eGift Card" },
+          { "@type": "Service", name: "Traditional Gift Card" },
+          { "@type": "DefinedTerm", name: "shopping_cart" },
+          { "@type": "DefinedTerm", name: "My Cart" },
+          { "@type": "DefinedTerm", name: "Check Balance" },
+          { "@type": "DefinedTerm", name: "Terms & Privacy" },
+          { "@type": "DefinedTerm", name: "Sitemap" },
+          { "@type": "DefinedTerm", name: "Privacy Policy" },
+        ],
+        isPartOf: { "@id": "https://www.sierrafishandpets.com/#website" },
+        publisher: { "@id": "https://www.sierrafishandpets.com/#localbusiness" },
+        creator: {
+          "@type": "Organization",
+          "@id": "https://wxperts.co",
+          name: "Wxperts Inc.",
+          url: "https://wxperts.co",
+        },
+        maintainer: {
+          "@type": "Organization",
+          "@id": "https://wxperts.co",
+        },
+        breadcrumb: { "@id": "https://www.sierrafishandpets.com/gift-cards#breadcrumb" },
+        mainEntity: { "@id": "https://www.sierrafishandpets.com/gift-cards#productcatalog" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.sierrafishandpets.com/gift-cards#breadcrumb",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://www.sierrafishandpets.com",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Gift Cards",
+            item: "https://www.sierrafishandpets.com/gift-cards",
+          },
+        ],
+      },
+      {
+        "@type": "OfferCatalog",
+        "@id": "https://www.sierrafishandpets.com/gift-cards#productcatalog",
+        name: "Sierra Fish & Pets Gift Cards",
+        itemListElement: [
+          {
+            "@type": "Product",
+            "@id": "https://www.sierrafishandpets.com/gift-cards#egift",
+            name: "eGift Card",
+            description:
+              "Available in any denomination, choose the gift that fits the occasion. Our E-Gifts are delivered in minutes.",
+            brand: { "@id": "https://www.sierrafishandpets.com/#localbusiness" },
+            offers: {
+              "@type": "AggregateOffer",
+              priceCurrency: "USD",
+              lowPrice: "10.00",
+              highPrice: "500.00",
+              offerCount: "2",
+            },
+          },
+          {
+            "@type": "Product",
+            "@id": "https://www.sierrafishandpets.com/gift-cards#traditionalgift",
+            name: "Traditional Gift Card",
+            description:
+              "Send a physical gift card through the mail. Flexible shipping options are available and can be shipped to you or the gift recipient.",
+            brand: { "@id": "https://www.sierrafishandpets.com/#localbusiness" },
+            offers: {
+              "@type": "AggregateOffer",
+              priceCurrency: "USD",
+              lowPrice: "10.00",
+              highPrice: "500.00",
+              offerCount: "2",
+            },
+          },
+        ],
       },
     ],
-    definedTerms: [
-      "Factor4 Gift Cards",
-      "In-Store Gift Card Redemption",
-      "Digital E-Gift Cards",
-      "Physical Gift Cards",
-      "Aquarium Gift Vouchers",
-    ],
-  });
+  };
 
   return (
     <>

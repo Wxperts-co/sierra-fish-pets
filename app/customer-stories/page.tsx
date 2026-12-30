@@ -122,81 +122,140 @@ export default function CustomerStoriesPage() {
     { type: "Product", name: "Bird Nutrition & Habitats" },
   ];
 
-  const jsonLd = buildInnerPageSchema({
-    url: "https://www.sierrafishandpets.com/customer-stories",
-    name: "Customer Stories & Community Reviews | Sierra Fish & Pets",
-    description:
-      "Explore heartfelt customer stories, real aquarium setups, and verified Google reviews from our Sierra Fish & Pets family in Renton, WA.",
-    pageType: ["WebPage", "CollectionPage"],
-    breadcrumbs: [
-      { name: "Home", item: "https://www.sierrafishandpets.com" },
-      { name: "Customer Stories", item: "https://www.sierrafishandpets.com/customer-stories" },
-    ],
-    abstract:
-      "Verified customer stories, aquarium mentorship experiences, and 5-star Google reviews highlighting Sierra Fish & Pets in Renton, Washington across freshwater planted tanks, saltwater corals, rare macroalgae, and small animal care.",
-    keywords: [
-      "Sierra Fish & Pets customer stories",
-      "pet store reviews Renton WA",
-      "aquarium customer reviews Seattle",
-      "Google reviews Sierra Fish & Pets",
-      "planted tank mentorship",
-      "saltwater coral reviews",
-      "small animal care Renton",
-    ],
-    about: semanticKeynotes.map((kn) => ({
-      "@type": "Thing",
-      name: kn.title,
-      description: kn.description,
-    })),
-    definedTerms: [
-      "Customer Stories",
-      "Aquarium Mentorship",
-      "Nitrogen Cycle Guidance",
-      "Water Chemistry Support",
-      "Planted Freshwater Ecosystems",
-      "Rare Macroalgae",
-      "Saltwater Coral Frags",
-      "Small Mammal Husbandry",
-      "Verified Google Reviews",
-    ],
-    extraMentions: nerEntities.map((entity) => ({
-      "@type":
-        entity.type === "Place"
-          ? "Place"
-          : entity.type === "Person"
-            ? "Person"
-            : entity.type === "Organization"
-              ? "Organization"
-              : "Thing",
-      name: entity.name,
-    })),
-    extraGraphNodes: [
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
       {
-        ...CANONICAL_ORGANIZATION_ENTITY,
-        review: reviewsData.map((rev) => ({
-          "@type": "Review",
-          author: {
-            "@type": "Person",
-            name: rev.name,
+        "@type": "WebPage",
+        "@id": "https://www.sierrafishandpets.com/customer-stories#webpage",
+        url: "https://www.sierrafishandpets.com/customer-stories",
+        name: "Customer Stories & Reviews | Sierra Fish & Pets Renton",
+        description:
+          "Explore heartfelt customer stories, aquarium setups, and verified Google reviews from our Sierra Fish & Pets community in Renton, WA.",
+        about: [
+          {
+            "@type": "Service",
+            name: "Aquarium Mentorship and Guidance",
+            description:
+              "Patient, expert guidance provided by staff such as Alyssa to help first-time fish parents plan out tanks, select substrates, and manage water chemistry successfully.",
           },
-          reviewRating: {
-            "@type": "Rating",
-            ratingValue: "5",
-            bestRating: "5",
-            worstRating: "1",
+          {
+            "@type": "Service",
+            name: "Small Animal Care and Handling Support",
+            description:
+              "Professional advice and step-by-step guidance for raising fragile baby rabbits and small mammals with healthy habitats and feeding schedules.",
           },
-          reviewBody: rev.review,
-          publisher: {
+          {
+            "@type": "DefinedTerm",
+            name: "Aquarium Water Chemistry and Cycling",
+            description:
+              "Educational support covering nitrogen balance, tank cycling, substrate selection, and species compatibility for freshwater planted ecosystems.",
+          },
+          {
+            "@type": "Service",
+            name: "Specialized Pet Supply and Livestock Selection",
+            description:
+              "Curated selection of healthy livestock, uncommon fish varieties, live corals, rare macroalgae, and specialized equipment for aquariums, birds, and small mammals.",
+          },
+        ],
+        abstract:
+          "Sierra Fish & Pets showcases documented customer success stories and community experiences detailing how expert mentorship, specialized livestock selection, and dedicated pet care guidance elevate pet parenting. These real accounts highlight the measurable impact of customized pet care solutions on long-term animal health and customer engagement in Renton, Washington.",
+        keywords: [
+          "Customer Stories",
+          "Reviews",
+          "Sierra Fish & Pets",
+          "Renton",
+          "Aquarium Services",
+          "Cory Catfish",
+          "Water Chemistry",
+          "Small Animal Care",
+          "Pet Care Guidance",
+        ],
+        mentions: [
+          {
             "@type": "Organization",
-            name: "Google",
+            name: "Sierra Fish & Pets",
+            url: "https://www.sierrafishandpets.com",
           },
-          itemReviewed: {
-            "@id": CANONICAL_ORG_ID,
+          { "@type": "Organization", name: "Petco" },
+          { "@type": "Person", name: "Alyssa" },
+          { "@type": "Person", name: "Joe Tobin" },
+          { "@type": "Person", name: "Nathan Drysdale" },
+          { "@type": "Person", name: "Schuyler Summers" },
+          { "@type": "Person", name: "Shawnee Knight" },
+          { "@type": "Thing", name: "Cory Catfish" },
+          { "@type": "Thing", name: "shrimp" },
+          { "@type": "Thing", name: "glass suckers" },
+          { "@type": "Thing", name: "guppies" },
+          { "@type": "Thing", name: "baby rabbit" },
+          { "@type": "Thing", name: "live corals" },
+          { "@type": "Thing", name: "macroalgae" },
+          { "@type": "Thing", name: "freshwater fish" },
+          { "@type": "Thing", name: "birds" },
+          { "@type": "Thing", name: "small mammals" },
+          { "@type": "DefinedTerm", name: "Water Chemistry" },
+          { "@type": "DefinedTerm", name: "Cycling" },
+          { "@type": "DefinedTerm", name: "nitrogen balance" },
+          { "@type": "DefinedTerm", name: "substrate" },
+          { "@type": "DefinedTerm", name: "species compatibility" },
+          { "@type": "Service", name: "Aquarium Consulting & Design" },
+          { "@type": "Service", name: "Aquarium Installation" },
+          { "@type": "Service", name: "Aqua Jet Water Cleaning System" },
+          { "@type": "Service", name: "Aquarium Water Testing" },
+          { "@type": "Service", name: "Fish of the Month Club" },
+          { "@type": "Service", name: "Pet Nails and Wing Trim" },
+          { "@type": "Service", name: "Store Tour & Loyalty Program" },
+          { "@type": "City", name: "Renton" },
+          { "@type": "AdministrativeArea", name: "Washington" },
+          { "@type": "AdministrativeArea", name: "King County" },
+          { "@type": "DefinedTerm", name: "I-405" },
+          { "@type": "City", name: "Kent" },
+          { "@type": "City", name: "Tukwila" },
+          { "@type": "Organization", name: "Google Maps" },
+          { "@type": "DefinedTerm", name: "Customer Success Stories" },
+          { "@type": "DefinedTerm", name: "Case Studies" },
+          { "@type": "DefinedTerm", name: "Pet Mentorship" },
+          { "@type": "DefinedTerm", name: "Habitat Setup" },
+          { "@type": "DefinedTerm", name: "Livestock Selection" },
+          { "@type": "DefinedTerm", name: "Aquarium Tank" },
+          { "@type": "DefinedTerm", name: "Filtration System" },
+          { "@type": "DefinedTerm", name: "Substrate and Sand Subdirectory Setup" },
+        ],
+        isPartOf: { "@id": "https://www.sierrafishandpets.com/#website" },
+        publisher: { "@id": "https://www.sierrafishandpets.com/#localbusiness" },
+        creator: {
+          "@type": "Organization",
+          "@id": "https://wxperts.co",
+          name: "Wxperts Inc.",
+          url: "https://wxperts.co",
+        },
+        maintainer: {
+          "@type": "Organization",
+          "@id": "https://wxperts.co",
+        },
+        breadcrumb: { "@id": "https://www.sierrafishandpets.com/customer-stories#breadcrumb" },
+        mainEntity: { "@id": "https://www.sierrafishandpets.com/#localbusiness" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.sierrafishandpets.com/customer-stories#breadcrumb",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://www.sierrafishandpets.com",
           },
-        })),
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Customer Stories",
+            item: "https://www.sierrafishandpets.com/customer-stories",
+          },
+        ],
       },
     ],
-  });
+  };
 
   return (
     <>

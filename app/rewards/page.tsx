@@ -53,41 +53,235 @@ const PARTICIPATING_BRANDS = [
 ];
 
 export default function RewardsHubPage() {
-  const structuredData = buildInnerPageSchema({
-    url: "https://www.sierrafishandpets.com/rewards",
-    name: "Pet Rewards & Loyalty Programs | Sierra Fish & Pets",
-    description:
-      "Earn points with Sierra Fish & Pets In-Store Loyalty, Astro Loyalty Frequent Buyer punch cards, ASTRO OFFERS Pink Signs, and Astro Share the Love Adoption Rewards.",
-    breadcrumbs: [
-      { name: "Home", item: "https://www.sierrafishandpets.com" },
-      { name: "Rewards", item: "https://www.sierrafishandpets.com/rewards" },
-    ],
-    abstract:
-      "Sierra Fish & Pets offers double-stackable pet rewards combining 1 point per $1 In-Store Loyalty with Astro Loyalty digital frequent buyer cards, ASTRO OFFERS Pink Sign discounts, and Sharing The Love adoption rewards.",
-    keywords: [
-      "sierra pets rewards",
-      "astro loyalty program",
-      "frequent buyer pet food",
-      "astro share the love",
-      "pink signs astro offers",
-    ],
-    about: [
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.sierrafishandpets.com/rewards#webpage",
+        url: "https://www.sierrafishandpets.com/rewards",
+        name: "Pet Rewards & Loyalty Programs | Sierra Fish & Pets",
+        description:
+          "Learn about Sierra Fish & Pets In-Store Loyalty Program and Astro Loyalty Frequent Buyer Program. Earn points and get free pet food with every visit!",
+        about: [
+          {
+            "@type": "Service",
+            name: "In-Store Loyalty Program",
+            description:
+              "Earn 1 point for every dollar spent across all departments at Sierra Fish & Pets, redeemable for instant store credits on pet supplies, live fish, and accessories.",
+          },
+          {
+            "@type": "Service",
+            name: "Astro Loyalty Program",
+            description:
+              "Track digital frequent buyer punchcards to earn free pet food and treats, and qualify for exclusive vendor discounts and Astro Offers.",
+          },
+          {
+            "@type": "Service",
+            name: "Sharing The Love Adoption Program",
+            description:
+              "Special adoption rewards designed to celebrate and support pet adoption in local communities to help new pet owners start off strong.",
+          },
+          {
+            "@type": "DefinedTerm",
+            name: "Astro Offers",
+            description:
+              "Special vendor discounts and monthly manufacturer deals marked by Pink Signs throughout the store for active Astro Loyalty members.",
+          },
+          {
+            "@type": "Service",
+            name: "Frequent Buyer Punch Card",
+            description:
+              "Digital tracking program where purchasing 10 or 12 bags of participating pet food brands earns the next bag completely free.",
+          },
+        ],
+        abstract:
+          "Sierra Fish & Pets offers a comprehensive dual-rewards program enabling customers to stack In-Store Loyalty points with Astro Loyalty frequent buyer digital punchcards. By simply providing a phone number at checkout in Renton, WA, shoppers earn 1 point per dollar spent while tracking bag purchases across top pet food brands to secure free products and exclusive vendor discounts.",
+        keywords: [
+          "Pet Rewards",
+          "Loyalty Programs",
+          "In-Store Loyalty Program",
+          "Astro Loyalty Program",
+          "Sharing The Love",
+          "Astro Offers",
+          "Frequent Buyer Punch Card",
+          "Pink Signs",
+          "Store Points",
+          "Digital Punchcards",
+          "Taste of the Wild",
+          "Fromm Family Pet Food",
+          "Acana",
+          "Orijen",
+          "Zignature",
+          "NutriSource",
+          "Primal Pet Foods",
+          "Stella & Chewy's",
+          "Open Farm",
+          "Nulo Pet Food",
+          "Lotus Pet Food",
+          "Earthborn Holistic",
+          "Fussie Cat",
+          "Renton",
+          "WA",
+        ],
+        mentions: [
+          {
+            "@type": "Service",
+            name: "Sierra Fish & Pets",
+            url: "https://www.sierrafishandpets.com",
+          },
+          {
+            "@type": "Service",
+            name: "Astro Loyalty",
+            url: "https://astroloyalty.com",
+          },
+          { "@type": "Service", name: "In-Store Loyalty Program" },
+          { "@type": "Service", name: "Astro Loyalty Program" },
+          { "@type": "Service", name: "Sharing The Love" },
+          { "@type": "Service", name: "Frequent Buyer Punch Card" },
+          { "@type": "DefinedTerm", name: "Astro Offers" },
+          { "@type": "DefinedTerm", name: "Pink Signs" },
+          { "@type": "DefinedTerm", name: "Adoption Reward" },
+          { "@type": "Organization", name: "Taste of the Wild" },
+          { "@type": "Organization", name: "Fromm Family Pet Food" },
+          { "@type": "Organization", name: "Acana & Orijen" },
+          { "@type": "Organization", name: "Zignature" },
+          { "@type": "Organization", name: "NutriSource" },
+          { "@type": "Organization", name: "Primal Pet Foods" },
+          { "@type": "Organization", name: "Stella & Chewy's" },
+          { "@type": "Organization", name: "Open Farm" },
+          { "@type": "Organization", name: "Nulo Pet Food" },
+          { "@type": "Organization", name: "Lotus Pet Food" },
+          { "@type": "Organization", name: "Earthborn Holistic" },
+          { "@type": "Organization", name: "Fussie Cat" },
+          { "@type": "DefinedTerm", name: "Astro App" },
+          { "@type": "City", name: "Renton" },
+          { "@type": "AdministrativeArea", name: "WA" },
+          { "@type": "City", name: "Kent" },
+          { "@type": "City", name: "Tukwila" },
+          { "@type": "City", name: "SeaTac" },
+          { "@type": "City", name: "Covington" },
+          { "@type": "City", name: "Newcastle" },
+          { "@type": "City", name: "Bellevue" },
+          { "@type": "City", name: "Seattle" },
+          { "@type": "City", name: "Des Moines" },
+          { "@type": "City", name: "Maple Valley" },
+          { "@type": "DefinedTerm", name: "Digital Punchcards" },
+          { "@type": "DefinedTerm", name: "UPC" },
+          { "@type": "DefinedTerm", name: "Store Points" },
+          { "@type": "DefinedTerm", name: "Register Receipt" },
+          { "@type": "DefinedTerm", name: "Digital Tracking" },
+        ],
+        isPartOf: { "@id": "https://www.sierrafishandpets.com/#website" },
+        publisher: { "@id": "https://www.sierrafishandpets.com/#localbusiness" },
+        creator: {
+          "@type": "Organization",
+          "@id": "https://wxperts.co",
+          name: "Wxperts Inc.",
+          url: "https://wxperts.co",
+        },
+        maintainer: {
+          "@type": "Organization",
+          "@id": "https://wxperts.co",
+        },
+        breadcrumb: { "@id": "https://www.sierrafishandpets.com/rewards#breadcrumb" },
+        mainEntity: { "@id": "https://www.sierrafishandpets.com/rewards#service" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.sierrafishandpets.com/rewards#breadcrumb",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://www.sierrafishandpets.com",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Rewards & Loyalty Programs",
+            item: "https://www.sierrafishandpets.com/rewards",
+          },
+        ],
+      },
       {
         "@type": "Service",
-        name: "In-Store Loyalty & Astro Frequent Buyer Rewards",
+        "@id": "https://www.sierrafishandpets.com/rewards#service",
+        name: "Sierra Fish & Pets Rewards & Loyalty Programs",
         description:
-          "Digital frequent buyer punch cards, vendor Pink Sign discounts, and in-store point rewards.",
+          "Dual-rewards program allowing customers to earn store points on every dollar spent while simultaneously tracking digital frequent buyer punchcards through Astro Loyalty.",
+        serviceType: "Pet Store Loyalty & Rewards Program",
+        provider: { "@id": "https://www.sierrafishandpets.com/#localbusiness" },
+        areaServed: [
+          { "@type": "City", name: "Renton" },
+          { "@type": "City", name: "Kent" },
+          { "@type": "City", name: "Tukwila" },
+          { "@type": "City", name: "SeaTac" },
+          { "@type": "City", name: "Covington" },
+          { "@type": "City", name: "Newcastle" },
+          { "@type": "City", name: "Bellevue" },
+          { "@type": "City", name: "Seattle" },
+          { "@type": "City", name: "Des Moines" },
+          { "@type": "City", name: "Maple Valley" },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sierrafishandpets.com/rewards#faq",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "What are the Pink Signs throughout the store?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Pink Signs indicate ASTRO OFFERS \u2014 special vendor discounts and monthly manufacturer deals throughout the store. You must be an active Astro Loyalty member to qualify for these discounts at checkout.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How does the Astro Share the Love adoption reward work?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "If you have recently adopted a pet, Astro Loyalty's Sharing The Love program offers special Adoption Rewards to help you get started. You can claim your reward online via our Astro link or ask our team at checkout.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How do I check my current points or punch progress?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Your updated in-store points balance is printed on every register receipt. For Astro punch progress, download the free Astro app or ask any team member at checkout.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Do I need to save physical receipts or UPC cutouts?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "No! Both programs are 100% digitally tracked. No paper receipts or barcode cutouts \u2014 ever.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Can I redeem points on live animals or aquarium setups?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes! In-store loyalty points can be redeemed across all inventory including live fish, aquatic plants, reptiles, birds, and custom tank supplies.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Can I mix flavors on my Astro frequent buyer card?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes! Most manufacturers allow mixing flavors within the same brand and bag size class. Your free bag will typically equal the value of the smallest size purchased.",
+            },
+          },
+        ],
       },
     ],
-    definedTerms: [
-      "In-Store Loyalty Program",
-      "Astro Loyalty",
-      "ASTRO OFFERS",
-      "Pink Signs",
-      "Astro Share the Love",
-      "Frequent Buyer Punch Card",
-    ],
-  });
+  };
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-cyan-50/20 text-slate-800">
